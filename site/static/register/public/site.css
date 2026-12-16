@@ -168,6 +168,32 @@ h3, dt { font-size: clamp(1.15rem, 1.75vw, 1.55rem); line-height: 1.2; letter-sp
 .status-item h3 { margin-block: .7rem .45rem; }
 .status-item p:last-child, .phases p, .method dd, .future p { color: var(--muted); }
 
+.roof-study { border-bottom: 1px solid var(--rule); }
+.roof-study .eyebrow { color: var(--accent); margin: 0 0 .85rem; }
+.roof-study .section-heading p:last-child { max-width: 49rem; }
+.roof-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem clamp(1.2rem, 2.4vw, 2.6rem);
+}
+.roof-option { border-top: 2px solid var(--rule); padding-top: 1.1rem; }
+.roof-option:first-child { border-color: var(--accent); }
+.roof-label { color: #155e52; font-weight: 650; margin-top: .25rem; }
+.roof-option svg { display: block; width: 100%; max-width: 22rem; margin: .85rem auto 1rem; }
+.roof-wood { fill: #d3a26e; stroke: #754c2f; stroke-width: 1.5; }
+.roof-web { fill: none; stroke: #895b35; stroke-width: 6; stroke-linejoin: round; }
+.roof-room { fill: #cce5d8; stroke: #346658; stroke-width: 1.6; }
+.roof-tile { fill: none; stroke: var(--accent); stroke-width: 5; stroke-linejoin: round; }
+.roof-option p:last-child, .roof-check { color: var(--muted); }
+.roof-check { margin-top: 1.75rem; background: var(--tint); padding: 1.15rem 1.4rem; }
+.roof-check strong { color: var(--ink); }
+@media (max-width: 64rem) {
+  .roof-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 38rem) {
+  .roof-grid { grid-template-columns: 1fr; }
+}
+
 .phases {
   list-style: none;
   padding: 0;
