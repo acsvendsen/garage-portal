@@ -9,7 +9,7 @@
   const views = {
     start: [-10, 7, 14], front: [0, 1, 16], rear: [0, 1, -16],
     left: [-16, 1, 0], right: [16, 1, 0], top: [0, 16, .01],
-    corner: [-10, 8, -14], work: [-4, 14, 8]
+    recess: [-15, 5, -8], service: [-5, 1.4, -15], ducts: [-9, 12, 12], corner: [-10, 8, -14], work: [-4, 14, 8]
   };
   // Human labels, descriptions, detail anchors and suggested viewpoints.
   const parts = {
@@ -27,9 +27,17 @@
     rafters: ['Spær og kipbjælke', 'Den blå bjælke bærer spærene langs kippen. Ved porten følger de skrå spær valmen.', 'spaer', 'start'],
     frame: ['Vægskelet', 'Se stolperne ved porten og træet omkring vinduerne. Samlinger og bæreevne skal beregnes.', 'vaeglag', 'start'],
     floor: ['Gulv', 'Der skal være plads til gulvets afsluttende overflade ved port og døre.', 'billeder', 'work'],
+    passage: ['Bryggersåbning', 'Se åbningen under det lave tag. Det grå trin fører ned i garagen. Huset og dørbladet er udeladt.', 'hjoerne', 'service'],
+    notch: ['Indrykket hjørne', 'De lyse stolper følger indhakket i gulvet. Den blågrønne stolpe står under det lave tag.', 'hjoerne', 'recess'],
+    brace: ['Forslag til skråstøtte', 'Den skrå støtte er vist med rødt. Den skal undersøges som alternativ til en stolpe uden for gulvet.', 'hjoerne', 'recess'],
+    airI: ['Tilluft', 'Blå viser et muligt luftindtag i væggen med to vinduer. Det tredje vindue ville optage samme plads.', 'luft', 'ducts'],
+    airG: ['Rumudsugning', 'Grøn viser et muligt afkast for garagens rumluft. Luft fra garagen skal holdes adskilt fra boligen.', 'luft', 'ducts'],
+    airP: ['Filamentprinter', 'Lilla viser en mulig føring fra et lukket printerkabinet til et separat afkast.', 'luft', 'ducts'],
+    airM: ['Metalbearbejdning', 'Orange viser en mulig separat føring fra CNC-maskinen. Behovet afhænger af spåner, støv og kølemiddel.', 'luft', 'ducts'],
     work: ['Filebænk', 'Den lange bordplade ligger under vinduet mod haven.', 'billeder', 'work']
   };
   const labels = {
+    hjoerne: 'Læs om indhakket', luft: 'Se principper for ventilation',
     vaeglag: 'Se væggens lag', regnvand: 'Læs om regnvand', karme: 'Se karmmål',
     spaer: 'Sammenlign spær', tagvalg: 'Sammenlign tagene A–E', billeder: 'Se billeder og detaljer'
   };
@@ -37,6 +45,7 @@
   const roof = ['roof', 'low', 'rain'];
   const inside = ['rafters', 'work', 'floor'];
   const summary = {
+    air: 'Stiplede linjer viser mulige føringer. Vælg en farve for at se, hvad den betyder.',
     outside: 'Drej skitsen for at se alle sider. Vælg Uden tag for at se spærene.',
     open: 'Taget og tagrenderne er skjult. Vælg Ovenfra for at se kipbjælken og det lave tag.',
     frame: 'Her er beklædningen fjernet. Træet viser princippet for bæringen. Dimensionerne er foreløbige.'
@@ -134,8 +143,10 @@
   }
   function angle(key) {
     controls.target.set(0, 1.82, 0);
+    if (key === 'recess') controls.target.set(-2.51, 1.49, -2.04);
+    if (key === 'service') controls.target.set(-2.085, 1.44, -3.6);
     camera.position.set(...views[key]).add(controls.target);
-    camera.zoom = 1;
+    camera.zoom = key === 'recess' ? 2.45 : key === 'service' ? 2.15 : 1;
     camera.updateProjectionMatrix();
     controls.update();
     draw();
@@ -147,34 +158,57 @@
   }
   let mode = 'outside';
   function show(next, key = '') {
+    const wasAir = mode === 'air';
     mode = next;
+    get('#air-key').hidden = mode !== 'air';
+    const framing = mode === 'frame' || mode === 'air';
+    if (mode === "air" && (!wasAir || !key)) angle("ducts");
     selector.value = key;
     for (const b of section.querySelectorAll('[data-mode]')) b.setAttribute('aria-pressed', b.dataset.mode === mode);
     for (const mesh of items) {
       const name = mesh.name;
       mesh.visible = roof.includes(name) ? mode === 'outside'
-        : shell.includes(name) ? mode !== 'frame'
-        : name === 'frame' ? mode === 'frame'
+        : name.startsWith('air') ? mode === 'air'
+        : shell.includes(name) ? !framing
+        : ['frame','brace','notch'].includes(name) ? framing
         : name === 'rafters' ? mode !== 'outside' : true;
-      mesh.material.emissive.set(name === key ? 0x482510 : 0);
+      mesh.material.emissive.set(name === key && !name.startsWith('air') ? 0x482510 : 0);
+      if (mode === 'air') {
+        mesh.material.transparent = name !== 'floor' && (key.startsWith('air') ? key !== name : !name.startsWith('air'));
+        mesh.material.opacity = mesh.material.transparent ? .22 : 1;
+        mesh.material.depthWrite = !mesh.material.transparent;
+      } else {
+        mesh.material.transparent = false;
+        mesh.material.opacity = 1;
+        mesh.material.depthWrite = true;
+      }
     }
     description.textContent = key ? parts[key][1] : summary[mode];
-    const link = key ? parts[key][2] : {outside:'tagvalg',open:'spaer',frame:'vaeglag'}[mode];
+    const link = key ? parts[key][2] : {outside:'tagvalg',open:'spaer',frame:'hjoerne',air:'luft'}[mode];
     more.href = '#' + link;
     more.textContent = labels[link] + ' →';
     renderer.shadowMap.needsUpdate = true;
     draw();
   }
   for (const button of section.querySelectorAll('[data-mode]')) {
-    button.onclick = () => show(button.dataset.mode);
+    button.onclick = () => {
+      if (["passage","brace","notch"].includes(selector.value) || mode === "air") angle("start");
+      show(button.dataset.mode);
+    };
   }
   for (const button of section.querySelectorAll('[data-angle]')) {
     button.onclick = () => angle(button.dataset.angle);
   }
+  for (const button of section.querySelectorAll('[data-detail], [data-route]')) {
+    button.onclick = () => {
+      selector.value = button.dataset.detail || button.dataset.route;
+      selector.onchange();
+    };
+  }
   selector.onchange = () => {
     const key = selector.value;
     if (!key) return show(mode);
-    const next = key === 'frame' ? 'frame' : inside.includes(key) ? 'open'
+    const next = key.startsWith('air') ? 'air' : key === 'passage' ? 'outside' : ['notch','brace','frame'].includes(key) ? 'frame' : inside.includes(key) ? 'open'
       : shell.includes(key) || roof.includes(key) ? 'outside' : mode;
     show(next,key);
     angle(parts[key][3]);
@@ -212,7 +246,7 @@
     ray.setFromCamera(new T.Vector2(
       2*(e.clientX-box.left)/box.width-1, 1-2*(e.clientY-box.top)/box.height
     ),camera);
-    const hit = ray.intersectObjects(items.filter(m => m.visible), false)[0];
+    const hit = ray.intersectObjects(items.filter(m => m.visible && (mode !== 'air' || m.name.startsWith('air'))), false)[0];
     show(mode, hit ? hit.object.name : '');
   });
   canvas.addEventListener('webglcontextlost', () => section.classList.remove('interactive'));

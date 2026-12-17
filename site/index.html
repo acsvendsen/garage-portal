@@ -10,6 +10,7 @@
   <script defer src="./static/register/public/three.js"></script>
   <script defer src="./static/register/public/model.js"></script>
   <script defer src="./static/register/public/viewer.js"></script>
+  <script defer src="./static/register/public/costs.js"></script>
 </head>
 <body id="top">
   <a class="skip" href="#indhold">Gå til indhold</a>
@@ -21,6 +22,7 @@
         <a href="#tagvalg">Tag A–E</a>
         <a href="#billeder">Billeder</a>
         <a href="#spaer">Spær</a>
+        <a href="#oekonomi">Økonomi</a>
         <a href="#fremdrift">Status</a>
         
       </nav>
@@ -61,9 +63,20 @@
         <button data-mode="outside" aria-pressed="true">Udvendigt</button>
         <button data-mode="open" aria-pressed="false">Uden tag</button>
         <button data-mode="frame" aria-pressed="false">Skelet</button>
+        <button data-mode="air" aria-pressed="false">Luft</button>
+      </div>
+      <div id="air-key" hidden>
+        <button data-route="airI">Tilluft</button>
+        <button data-route="airG">Rumudsugning</button>
+        <button data-route="airP">3D-printer</button>
+        <button data-route="airM">CNC</button>
       </div>
       <label for="part">Tryk på garagen eller vælg en del</label>
       <select id="part"><option value="">Hele garagen</option></select>
+      <div class="shortcuts">
+        <button data-detail="passage">Bryggersåbning</button>
+        <button data-detail="brace">Indhak og støtte</button>
+      </div>
       <p id="explanation" aria-live="polite"></p>
       <a id="more" href="#tagvalg">Sammenlign tagene A–E →</a>
     </div>
@@ -264,13 +277,13 @@
 <label class="choice" id="label-have" for="view-have">Have</label>
 <figure>
   <div class="scene">
-    <img src="./static/register/public/garage/have.webp" width="1280" height="904" alt="Vindue i bagvæggen og en mørk dør i sidevæggen." loading="lazy">
+    <img src="./static/register/public/garage/have.webp" width="1280" height="904" alt="Gavlvindue, åbning til bryggerset under det lave tag og en mørk havedør i siden." loading="lazy">
     
     
       <label class="hot center" for="view-have-trae" aria-hidden="true">Se træet</label>
     
   </div>
-  <figcaption id="caption-have"><strong>Fra haven</strong> Vinduet giver lys til filebænken. Adgangen til haven er vist i siden, så bordet kan gå i ét stykke.</figcaption>
+  <figcaption id="caption-have"><strong>Fra haven</strong> Åbningen til højre på billedet fører til bryggerset. Hus og dørblad er skjult. Havedøren er i sidevæggen.</figcaption>
 </figure>
 
     <input type="radio" name="garage-view" id="view-bord" aria-labelledby="label-bord" aria-describedby="caption-bord">
@@ -369,12 +382,24 @@
         <li>Gips mod rummet <b>12,5 mm</b></li>
         </ol>
       </div>
+      <p>Mineralulden ligger mellem træstolperne. Vi undersøger også en indvendig plade med en forstærket gipskerne, Ultra Board. De tunge ophæng skal stadig have egnet støtte.</p>
       <p>Vi undersøger pladsen ved dørene og filebænken. Ved tagspringet og den smalle væg tæt på huset kræves andre detaljer. Samlinger, underlag, fastgørelse, bæreevne og brand skal eftervises.</p>
       <p>På det skrå tag undersøger vi isolering mellem og under spærene. På den lave del undersøger vi isolering over det bærende underlag. Plads, fugt, brand og varmetab skal kontrolleres for hver løsning.</p>
     </details>
+    <details id="hjoerne">
+      <summary>Hvad bærer taget ved indhakket?</summary>
+      <p>Her er garagevæggen trukket ind ved indgangen. Den brune bjælke fortsætter mod huset forbi hjørnestolpen. Vi afprøver en skrå støtte fra stolpen op til bjælken. Den blågrønne stolpe længere inde bærer det lave tag. Bæreevne, samlinger og fundament er åbne.</p>
+      <p>Over vinduer og døre viser skitsen en overligger. Den fører belastning ud til siderne af åbningen, så vindueskarmen eller dørkarmen ikke skal bære taget.</p>
+      <p>Åbningen under det lave tag viser forbindelsen til bryggerset. Der skal tages stilling til trin, dør og brandadskillelse.</p>
+    </details>
+    <details id="luft">
+      <summary>Hvordan ventileres garagen og værkstedet?</summary>
+      <p>Vælg Luft i 3D-modellen. Blå viser frisk luft ind i garagen, grøn viser rumluft ud. Med tre vinduer skal indtaget flyttes. De stiplede linjer er forslag til placering. Der er endnu ikke skåret huller i væg eller tag.</p>
+      <p>Lilla og orange viser hver sin mulige udsugning fra værkstedet. Maskinerne skal kunne køre samtidig. Behov, filtre, luftmængder, støj og afstand til vinduer og luftindtag skal afklares før placering og dimensionering.</p>
+    </details>
     <details id="regnvand">
       <summary>Hvor løber regnvandet hen?</summary>
-      <p>De lange tagrender leder vand til to nedløb på forsiden. Det lave tag har sin egen rende. Vi undersøger muligheden for at nedsive vandet i en faskine. Placering, kapacitet og sikker afledning ved kraftig regn er åbne spørgsmål.</p>
+      <p>De lange tagrender leder vand til to nedløb på forsiden. Her friholder de passagen langs siderne. Rørene skal beskyttes mod påkørsel og sluttes til en egnet afledning. Det lave tag har sin egen rende. Vi undersøger muligheden for at nedsive vandet i en faskine. Placering, kapacitet og sikker afledning ved kraftig regn er åbne spørgsmål.</p>
     </details>
   </div>
 </section>
@@ -510,6 +535,87 @@
       </div>
       <p class="roof-check"><strong>Det afgørende mål</strong> er afstanden fra det færdige gulv til den laveste del over arbejdspladsen. Vi skal også have plads til isolering, lys og den åbne garageport. Skitserne viser principper uden mål. Spærtypen er endnu ikke valgt.</p>
     </section>
+
+    <section id="oekonomi" class="section costs" aria-labelledby="cost-heading">
+  <div class="shell">
+    <header class="section-heading">
+      <p class="eyebrow">Prisoverslag · 17. december 2026</p>
+      <h2 id="cost-heading">Hvad koster garagen?</h2>
+      <p>Vi har priseksempler på porten og vægpladerne. Resten af byggeriet mangler priser. Prøv dine egne tal i hele kroner inkl. moms. Beregningen bliver i denne fane.</p>
+    </header>
+    <div class="cost-grid">
+      <aside aria-label="Overslag for byggeriet">
+        <p id="estimate-label">Delsum for 3 priseksempler</p>
+        <p id="estimate-value">31.743 kr.</p>
+        <div id="estimate-status" aria-live="polite">
+          <p>Samlet pris afventer 10 poster.</p>
+        </div>
+        <hr>
+        <h3>Årlig drift</h3>
+        <p>Ca. 2.300 kr. for varme alene i et regneeksempel med luft-til-luft-varmepumpe. Service, filtre, ventilation og maskinernes elforbrug kommer oveni.</p>
+        <button id="clear-costs" hidden>Gendan priseksempler</button>
+      </aside>
+      <div>
+        <div class="cost-inputs" hidden>
+          <label>Port med motor og montage
+            <select id="port-cost">
+              <option value="22365">Uden glas · 22.365 kr.</option>
+              <option value="25460">Panoramaglas · 25.460 kr.</option>
+              <option value="25880">Glas med sprosser · 25.880 kr.</option>
+            </select>
+          </label>
+          <label>Indvendige vægplader
+            <select id="board-cost">
+              <option value="4788">Ultra Board · 4.788 kr.</option>
+              <option value="7916">OSB og gips · 7.916 kr.</option>
+            </select>
+          </label>
+          <p>Udvendig vindgips <strong>4.590 kr.</strong></p>
+        </div>
+        <noscript>Port uden glas 22.365 kr., Ultra Board 4.788 kr. og vindgips 4.590 kr. Brug JavaScript for at afprøve andre tal.</noscript>
+        <details id="extras">
+          <summary>Resten af byggeriet · 10 poster</summary>
+          <p>Medtag arbejde, fragt og materialer under hver post. Lad ukendte priser stå tomme. Skriv kun 0 ved en kendt nuludgift.</p>
+          <div class="extras-body">
+            
+              <label>Rådgivning, opmåling og byggesag <input type="text" inputmode="numeric" autocomplete="off" placeholder="Ukendt" maxlength="11"></label>
+            
+              <label>Nedrivning og bortskaffelse <input type="text" inputmode="numeric" autocomplete="off" placeholder="Ukendt" maxlength="11"></label>
+            
+              <label>Jordarbejde, fundament, gulv og overflade <input type="text" inputmode="numeric" autocomplete="off" placeholder="Ukendt" maxlength="11"></label>
+            
+              <label>Træskelet, isolering, facade og øvrigt vægarbejde <input type="text" inputmode="numeric" autocomplete="off" placeholder="Ukendt" maxlength="11"></label>
+            
+              <label>Tag, tagrender og samling mod huset <input type="text" inputmode="numeric" autocomplete="off" placeholder="Ukendt" maxlength="11"></label>
+            
+              <label>Vinduer, døre, brand og tilpasning ved porten <input type="text" inputmode="numeric" autocomplete="off" placeholder="Ukendt" maxlength="11"></label>
+            
+              <label>Regnvand, ledninger og belægning <input type="text" inputmode="numeric" autocomplete="off" placeholder="Ukendt" maxlength="11"></label>
+            
+              <label>El, belysning, opladning og værkstedsindretning <input type="text" inputmode="numeric" autocomplete="off" placeholder="Ukendt" maxlength="11"></label>
+            
+              <label>Varme, ventilation og maskinudsugning <input type="text" inputmode="numeric" autocomplete="off" placeholder="Ukendt" maxlength="11"></label>
+            
+              <label>Reserve til uforudsete udgifter <input type="text" inputmode="numeric" autocomplete="off" placeholder="Ukendt" maxlength="11"></label>
+            
+          </div>
+          <p id="cost-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+        </details>
+        <details>
+          <summary>Hvad dækker priserne?</summary>
+          <p>Porten er et 4 m bredt NASSAU-eksempel fra 16. december med levering og montage. Glasvalgene er priseksempler. Ruderne i 3D-skitsen kan afvige. El og bygningsarbejde ligger udenfor.</p>
+          <p>Pladepriser hos 10-4 fra 17. december. Ca. 55 m² plus 10 % spild afrundet til hele plader. Ultra Board er en skruefast, glasfiberforstærket gipsplade til indvendig brug. Skruer, forstærkninger og montage hører under øvrigt vægarbejde.</p>
+          <p>Varmeeksemplet bruger 3.887 kWh varme pr. år ved 20 °C, en årsvirkningsgrad på 3,5 og en elpris på 2,07 kr./kWh. Den endelige isolering og ventilation kan ændre resultatet. Drift indgår ikke i byggesummen.</p>
+        </details>
+        <details>
+          <summary>Hvad skal afklares før byggeansøgningen?</summary>
+          <p>Vi undersøger skel, adgang, højde, materialer og behov for dispensation. Plan, facader og snit skal stemme med hinanden. Forbindelsen til huset, brand, bæring, regnvand og ventilation kan ændre både tegninger og pris.</p>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
 
     <section id="fremdrift" class="section status-section" aria-labelledby="status-heading">
       <div class="shell">
