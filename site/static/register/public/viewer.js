@@ -7,8 +7,10 @@
   const description = get('#explanation');
   const more = get('#more');
   const views = {
+    swing: [12, 8, -8], porch: [-13, 7, 7], workshop: [-6, 9, 15], rail: [-12, 12, 11],
+    rearOpen: [7, 6, -13], step: [6, 14, 8], power: [0, 16, .3], frontPipe: [6, 3, 14], pipe: [4, 2, -15],
     start: [-10, 7, 14], front: [0, 1, 16], rear: [0, 1, -16],
-    left: [-16, 1, 0], right: [16, 1, 0], top: [0, 16, .01],
+    left: [-16, 1, 0], right: [16, 1, 0], top: [0, 16, .01], outlets: [4, 5, -14],
     recess: [-15, 5, -8], service: [-5, 1.4, -15], ducts: [-9, 12, 12], corner: [-10, 8, -14], work: [-4, 14, 8]
   };
   // Human labels, descriptions, detail anchors and suggested viewpoints.
@@ -27,26 +29,33 @@
     rafters: ['Spær og kipbjælke', 'Den blå bjælke bærer spærene langs kippen. Ved porten følger de skrå spær valmen.', 'spaer', 'start'],
     frame: ['Vægskelet', 'Se stolperne ved porten og træet omkring vinduerne. Samlinger og bæreevne skal beregnes.', 'vaeglag', 'start'],
     floor: ['Gulv', 'Der skal være plads til gulvets afsluttende overflade ved port og døre.', 'billeder', 'work'],
-    passage: ['Bryggersåbning', 'Se åbningen under det lave tag. Det grå trin fører ned i garagen. Huset og dørbladet er udeladt.', 'hjoerne', 'service'],
+    passage: ['Bryggersåbning', 'Se åbningen under det lave tag. Det grå trin fører ned i garagen. Dørbladet viser åbningsretningen. Huset er udeladt.', 'hjoerne', 'service'],
     notch: ['Indrykket hjørne', 'De lyse stolper følger indhakket i gulvet. Den blågrønne stolpe står under det lave tag.', 'hjoerne', 'recess'],
     brace: ['Forslag til skråstøtte', 'Den skrå støtte er vist med rødt. Den skal undersøges som alternativ til en stolpe uden for gulvet.', 'hjoerne', 'recess'],
     airI: ['Tilluft', 'Blå viser et muligt luftindtag i væggen med to vinduer. Det tredje vindue ville optage samme plads.', 'luft', 'ducts'],
     airG: ['Rumudsugning', 'Grøn viser et muligt afkast for garagens rumluft. Luft fra garagen skal holdes adskilt fra boligen.', 'luft', 'ducts'],
-    airP: ['Filamentprinter', 'Lilla viser en mulig føring fra et lukket printerkabinet til et separat afkast.', 'luft', 'ducts'],
+    airP: ['Printer og laser', 'Lilla viser en mulig føring fra et lukket printerkabinet til et separat afkast.', 'luft', 'ducts'],
     airM: ['Metalbearbejdning', 'Orange viser en mulig separat føring fra CNC-maskinen. Behovet afhænger af spåner, støv og kølemiddel.', 'luft', 'ducts'],
+    plug: ['Stik inde', '14 dobbeltstik i forslaget. Fire ved bænken, fire på hver langvæg og to ved porten.', 'el', 'power'],
+    external: ['Stik ude', 'Tre udendørs stik. Ét ved hver sidedør og ét ved porten.', 'el', 'power'],
+    machinePower: ['Maskiner', 'Tre tilslutningssteder til to fræsere og en printer med laser. Kapacitet og grupper skal beregnes.', 'el', 'workshop'],
+    carPower: ['Ladeboks', 'Forslag mellem bryggersdøren og filebænken. Kontrollér kablets vej ved både bil og trailer.', 'el', 'workshop'],
+    lamp: ['Lys', 'To rækker langs bilen, arbejdslys over bænken og udelys ved port og sidedøre.', 'el', 'power'],
     work: ['Filebænk', 'Den lange bordplade ligger under vinduet mod haven.', 'billeder', 'work']
   };
   const labels = {
-    hjoerne: 'Læs om indhakket', luft: 'Se principper for ventilation',
+    el: 'Læs om strøm og lys', hjoerne: 'Læs om indhakket', luft: 'Se principper for ventilation',
     vaeglag: 'Se væggens lag', regnvand: 'Læs om regnvand', karme: 'Se karmmål',
     spaer: 'Sammenlign spær', tagvalg: 'Sammenlign tagene A–E', billeder: 'Se billeder og detaljer'
   };
   const shell = ['front', 'left', 'right', 'back'];
   const roof = ['roof', 'low', 'rain'];
   const inside = ['rafters', 'work', 'floor'];
+  const power = ['plug','external','machinePower','carPower','lamp'];
   const summary = {
-    air: 'Stiplede linjer viser mulige føringer. Vælg en farve for at se, hvad den betyder.',
-    outside: 'Drej skitsen for at se alle sider. Vælg Uden tag for at se spærene.',
+    power: 'Vælg en farve for at se placeringerne. Symbolerne er forslag. Kabler og grupper er endnu ikke tegnet.',
+    air: 'Lilla og orange går op gennem taget. Vælg Via gavl for at se de korte rør.',
+    outside: 'Tryk på porten, en dør eller et vindue for at åbne og lukke. Træk for at dreje garagen.',
     open: 'Taget og tagrenderne er skjult. Vælg Ovenfra for at se kipbjælken og det lave tag.',
     frame: 'Her er beklædningen fjernet. Træet viser princippet for bæringen. Dimensionerne er foreløbige.'
   };
@@ -96,15 +105,61 @@
   ground.receiveShadow = true;
   scene.add(ground);
 
+  // Pivots are measured in mm in the same local X, s system as the sketch.
+  // Mesh buffers are centred on the garage and use metres above its floor.
+  const swings = {
+    gardenLeaf: ['garden','door',3580,2200,-90], entryLeaf: ['entry','glass',-2420,2237,-90],
+    serviceLeaf: ['utility','passage',-1055,0,90],
+    side00: ['middle','glass',-2420,4812,-60], side01: ['middle','glass',-2420,5738,60],
+    side10: ['near','glass',-2420,6237,-60], side11: ['near','glass',-2420,7163,60],
+    backLight0: ['rear','window',1382,100,60], backLight1: ['rear','window',2858,100,-60]
+  };
+  const drainParts = {rainFront:['round','square'], rainRound:['round'], rainSquare:['square'], rainGarden:['garden']};
   const items = [];
+  const movers = [];
+  const panels = Array.from({length:5}, () => []);
+  const panelHeight = .425, vertical = panelHeight * panels.length, radius = .24, railZ = 3.44;
+  const bendEnd = vertical + radius * Math.PI / 2;
+  function rail(t) {
+    if (t <= vertical) return [t, railZ];
+    if (t >= bendEnd) return [vertical+radius, railZ-radius-(t-bendEnd)];
+    const angle = (t-vertical)/radius;
+    return [vertical + radius*Math.sin(angle), railZ - radius*(1-Math.cos(angle))];
+  }
+  // Solve the chord to the next hinge, keeping each section rigid around the bend.
+  function lift(progress) {
+    let t = progress * bendEnd;
+    let [y,z] = rail(t);
+    for (const section of panels) {
+      let lo = t, hi = t + 2*panelHeight;
+      for (let i=0; i<26; i++) {
+        const mid = (lo+hi)/2, [u,v] = rail(mid);
+        if (Math.hypot(u-y,v-z) < panelHeight) lo = mid;
+        else hi = mid;
+      }
+      t = (lo+hi)/2;
+      const [u,v] = rail(t);
+      for (const obj of section) {
+        obj.position.set(0,(y+u)/2,(z+v)/2);
+        obj.rotation.x = Math.atan2(v-z,u-y);
+      }
+      y=u; z=v;
+    }
+  }
   function unpack(data, type) {
     return new type(Uint8Array.from(atob(data), c => c.charCodeAt(0)).buffer);
   }
-  for (const [key, [title]] of Object.entries(parts)) {
-    selector.add(new Option(title, key));
-    for (const [color, points, indices] of garageSketch[key]) {
+  for (const [key, [title]] of Object.entries(parts)) selector.add(new Option(title, key));
+  // Both alternatives select the same machine. Only one pair is visible.
+  for (const [id, buffers] of Object.entries(garageSketch)) {
+    const swing = swings[id], panel = id.startsWith('panel') ? Number(id.slice(5)) : -1;
+    const key = swing ? swing[1] : panel >= 0 ? 'gate' : drainParts[id] ? 'rain' : id.replace(/^wall/, 'air');
+    const pivot = swing ? [(swing[2]-580)/1000,0,(swing[3]-3850)/1000]
+      : panel >= 0 ? [0,(panel+.5)*panelHeight,railZ] : null;
+    for (const [color, points, indices] of buffers) {
       const geometry = new T.BufferGeometry();
       const p = Float32Array.from(unpack(points, Int16Array), v => v / 487);
+      if (pivot) for (let i=0; i<p.length; i++) p[i] -= pivot[i%3];
       geometry.setAttribute('position', new T.Float32BufferAttribute(p, 3));
       geometry.setIndex(Array.from(unpack(indices, Uint16Array)));
       const material = new T.MeshStandardMaterial({
@@ -112,6 +167,12 @@
       });
       const obj = new T.Mesh(geometry, material);
       obj.name = key;
+      obj.userData.drain = drainParts[id];
+      obj.userData.move = swing ? swing[0] : panel >= 0 ? 'gate' : '';
+      if (pivot) obj.position.set(...pivot);
+      if (panel >= 0) panels[panel].push(obj);
+      if (swing) movers.push([obj,swing[0],swing[4]*Math.PI/180]);
+      if (key === 'airP' || key === 'airM') obj.userData.exit = id === key ? 'roof' : 'wall';
       obj.castShadow = obj.receiveShadow = true;
       items.push(obj);
       scene.add(obj);
@@ -145,8 +206,15 @@
     controls.target.set(0, 1.82, 0);
     if (key === 'recess') controls.target.set(-2.51, 1.49, -2.04);
     if (key === 'service') controls.target.set(-2.085, 1.44, -3.6);
+    if (key === 'outlets') controls.target.set(1.37, 2.4, -3.06);
+    const focus = {
+      power: [0,1.3,0,1.02], frontPipe: [2.48,1.45,3.8,2.45], rail: [0,1.25,2.2,1.24],
+      swing: [2.4,1.3,-1.7,1.68], porch: [-2,1.4,.15,1.32], rearOpen: [1.4,1.4,-3.3,1.58],
+      step: [-2.08,.97,-3.17,2.25], pipe: [2.2,1.59,-3.7,2], workshop: [.41,1.3,-2.62,1.55]
+    }[key];
+    if (focus) controls.target.set(...focus.slice(0,3));
     camera.position.set(...views[key]).add(controls.target);
-    camera.zoom = key === 'recess' ? 2.45 : key === 'service' ? 2.15 : 1;
+    camera.zoom = focus ? focus[3] : key === 'recess' ? 2.45 : key === 'service' ? 2.15 : key === 'outlets' ? 1.55 : 1;
     camera.updateProjectionMatrix();
     controls.update();
     draw();
@@ -156,24 +224,113 @@
     camera.updateProjectionMatrix();
     draw();
   }
-  let mode = 'outside';
+  let mode = 'outside', drain = 'round', cutaway = false;
+  const drainage = {
+    round: 'To runde nedløb ved porten. Lavtaget har sit eget udløb.',
+    square: 'To firkantede nedløb i mørk zink ved porten. 80 × 80 mm er en formprøve. Overgange og kapacitet skal tjekkes.',
+    garden: 'Set fra haven står røret til venstre for vinduet. Der er ca. 40 cm mellem karm og lige rør. Højre rende falder nu mod haven.'
+  };
+  const moves = {
+    gate: ['rail','Fem led følger skinnerne ind under loftet. Træk i skyderen for at standse undervejs. Beslag og motor er uafklarede.'],
+    garden: ['swing','Havedøren åbner ud med hængsler ved porten. Kun 20 mm til det antagne stakit ved 90°. Pladsen skal efterprøves.'],
+    entry: ['porch','Forslag til glasdøren i venstre væg. Den åbner ud med hængsler mod huset. Trappen skal kontrolleres.'],
+    utility: ['step','Bryggersdøren åbner ind i garagen med hængsler til højre, set fra garagen. Bladbredden er et skøn.'],
+    middle: ['porch','Vinduet nærmest glasdøren. Begge rammer åbner ud til 60° i dette forslag.'],
+    near: ['porch','Vinduet nærmest porten. Begge rammer åbner ud til 60° i dette forslag.'],
+    rear: ['rearOpen','Forslag til gavlvinduet. Begge rammer åbner ud til 60°. Undgå røgafkast tæt ved vinduet.']
+  };
+  function tools(name) {
+    for (const [panel,button] of [['motion','movement'],['drains','drainage']]) {
+      get('#'+panel).hidden = name !== panel;
+      get('#'+button).setAttribute('aria-expanded', name === panel);
+    }
+  }
+  const motionButtons = [...section.querySelectorAll('[data-move]')];
+  const amounts = Object.fromEntries(Object.keys(moves).map(key => [key,0]));
+  const targets = {...amounts};
+  let frame, last;
+  function pose() {
+    lift(amounts.gate);
+    for (const [object,key,angle] of movers) object.rotation.y = amounts[key]*angle;
+    for (const b of motionButtons) b.setAttribute('aria-pressed',targets[b.dataset.move] > 0);
+    const percent = Math.round(amounts.gate*100);
+    get('#height').value = percent;
+    get('#travel output').textContent = percent + ' %';
+    renderer.shadowMap.needsUpdate = true;
+    draw();
+  }
+  function advance(now) {
+    const dt = Math.max(0,now-last);
+    last = now;
+    let running = false;
+    for (const key of Object.keys(amounts)) {
+      const remaining = targets[key]-amounts[key];
+      const delta = dt/(key === 'gate' ? 2100 : 780);
+      if (Math.abs(remaining) <= delta) amounts[key] = targets[key];
+      else { amounts[key] += Math.sign(remaining)*delta; running = true; }
+    }
+    pose();
+    frame = running ? requestAnimationFrame(advance) : null;
+  }
+  function animate() {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      Object.assign(amounts,targets);
+      pose();
+    } else if (!frame) {
+      last = performance.now();
+      frame = requestAnimationFrame(advance);
+    }
+  }
+  function closeAll(immediate) {
+    for (const key of Object.keys(targets)) targets[key] = 0;
+    if (immediate) {
+      cancelAnimationFrame(frame);
+      frame = null;
+      Object.assign(amounts,targets);
+      pose();
+    } else animate();
+  }
+  let exit = 'roof';
+  const wallNotes = {
+    airP: 'Printeren kan få et kort rør gennem gavlen. Afkastet er tæt på vinduet.',
+    airM: 'CNC-røret skal til siden for at gå fri af vinduet. Behovet afhænger af metal og kølevæske.',
+    all: 'De korte rør ender tæt på vinduet, hvor luften kan komme ind igen.'
+  };
   function show(next, key = '') {
     const wasAir = mode === 'air';
+    const isPower = next === 'power';
+    if (next === 'air' || isPower || (next !== 'outside' && !get('#drains').hidden)) tools('');
+    cutaway = next === 'open' && !get('#motion').hidden;
+    get('#power-key').hidden = !isPower;
+    for (const b of section.querySelectorAll('[data-power]')) b.setAttribute('aria-pressed', b.dataset.power === key);
+    for (const b of section.querySelectorAll('[data-drain]')) b.setAttribute('aria-pressed', b.dataset.drain === drain);
     mode = next;
     get('#air-key').hidden = mode !== 'air';
+    get('#outlets').hidden = mode !== 'air';
+    for (const b of section.querySelectorAll('[data-exit]')) b.setAttribute('aria-pressed', b.dataset.exit === exit);
+    for (const b of section.querySelectorAll('[data-route]')) b.setAttribute('aria-pressed', b.dataset.route === key);
     const framing = mode === 'frame' || mode === 'air';
-    if (mode === "air" && (!wasAir || !key)) angle("ducts");
+    if (mode === 'air' && (!wasAir || !key)) angle(exit === 'wall' ? 'outlets' : 'ducts');
+    if (isPower) angle(key ? parts[key][3] : 'power');
     selector.value = key;
     for (const b of section.querySelectorAll('[data-mode]')) b.setAttribute('aria-pressed', b.dataset.mode === mode);
     for (const mesh of items) {
       const name = mesh.name;
-      mesh.visible = roof.includes(name) ? mode === 'outside'
-        : name.startsWith('air') ? mode === 'air'
+      mesh.visible = power.includes(name) ? isPower && (!key || key === name)
+        : roof.includes(name) ? mode === 'outside'
+        : name.startsWith('air') ? mode === 'air' && (!mesh.userData.exit || mesh.userData.exit === exit)
         : shell.includes(name) ? !framing
         : ['frame','brace','notch'].includes(name) ? framing
-        : name === 'rafters' ? mode !== 'outside' : true;
-      mesh.material.emissive.set(name === key && !name.startsWith('air') ? 0x482510 : 0);
-      if (mode === 'air') {
+        : name === 'rafters' ? mode !== 'outside' && !cutaway && !isPower : true;
+      mesh.castShadow = !isPower;
+      if (mesh.userData.drain && !mesh.userData.drain.includes(drain)) mesh.visible = false;
+      mesh.material.emissive.set(!isPower && name !== 'rain' && name === key && !name.startsWith('air') ? 0x482510 : 0);
+      if (isPower) {
+        mesh.material.transparent = name !== 'floor' && !power.includes(name);
+        mesh.material.opacity = mesh.material.transparent ? .125 : 1;
+        if (power.includes(name)) mesh.material.emissive.copy(mesh.material.color).multiplyScalar(.28);
+        mesh.material.depthWrite = !mesh.material.transparent;
+      } else if (mode === 'air') {
         mesh.material.transparent = name !== 'floor' && (key.startsWith('air') ? key !== name : !name.startsWith('air'));
         mesh.material.opacity = mesh.material.transparent ? .22 : 1;
         mesh.material.depthWrite = !mesh.material.transparent;
@@ -184,15 +341,82 @@
       }
     }
     description.textContent = key ? parts[key][1] : summary[mode];
-    const link = key ? parts[key][2] : {outside:'tagvalg',open:'spaer',frame:'hjoerne',air:'luft'}[mode];
+    if (mode === 'air' && exit === 'wall' && (!key || wallNotes[key])) description.textContent = wallNotes[key || 'all'];
+    if (cutaway && !key) description.textContent = 'Tag og spær er skjult, så du kan se bevægelserne. Luk panelet for at se spærene igen.';
+    if (key === 'rain') description.textContent = drainage[drain];
+    const link = key ? parts[key][2] : {outside:'tagvalg',open:'spaer',frame:'hjoerne',air:'luft',power:'el'}[mode];
     more.href = '#' + link;
     more.textContent = labels[link] + ' →';
     renderer.shadowMap.needsUpdate = true;
     draw();
   }
+  function focusMove(key, changeAngle) {
+    tools('motion');
+    if (!changeAngle && mode === 'open' && !cutaway) show(mode);
+    const [view,note] = moves[key];
+    const next = key === 'utility' || key === 'gate' ? 'open' : 'outside';
+    if (changeAngle) {
+      show(next);
+      angle(view);
+    }
+    description.textContent = note;
+    const link = key === 'gate' ? 'billeder' : key === 'utility' ? 'hjoerne' : 'karme';
+    more.href = '#' + link;
+    more.textContent = labels[link] + ' →';
+  }
+  function toggle(key, changeAngle) {
+    focusMove(key,changeAngle);
+    targets[key] = targets[key] === 1 ? 0 : 1;
+    animate();
+  }
+  for (const button of motionButtons) button.onclick = () => toggle(button.dataset.move,true);
+  get('#height').oninput = e => {
+    const value = Number(e.target.value)/100;
+    focusMove('gate', mode !== 'open');
+    targets.gate = amounts.gate = value;
+    pose();
+  };
+  get('#close-all').onclick = () => { closeAll(false); description.textContent = 'Alle døre, vinduer og porten lukkes.'; };
+  get('#movement').onclick = () => {
+    const open = get('#motion').hidden;
+    tools(open ? 'motion' : '');
+    if (['air','power'].includes(mode)) { show('outside'); angle('start'); }
+    else show(mode);
+    description.textContent = open ? 'Vælg en del for at åbne den. Tryk igen for at lukke. Du kan også trykke direkte på døre, vinduer og port.' : summary[mode];
+  };
+  function chooseDrain(choice) {
+    tools('drains');
+    drain = choice;
+    show('outside','rain');
+    angle(choice === 'garden' ? 'pipe' : 'frontPipe');
+  }
+  get('#drainage').onclick = () => {
+    if (get('#drains').hidden) chooseDrain(drain);
+    else { tools(''); show('outside'); angle('start'); }
+  };
+  for (const b of section.querySelectorAll('[data-drain]')) b.onclick = () => chooseDrain(b.dataset.drain);
+  for (const b of section.querySelectorAll('[data-power]')) b.onclick = () => show('power',b.dataset.power);
+  function compare(choice) {
+    exit = choice;
+    const key = ['airP','airM'].includes(selector.value) ? selector.value : '';
+    show('air',key);
+    angle('outlets');
+  }
+  for (const button of section.querySelectorAll('[data-exit]')) {
+    button.onclick = () => compare(button.dataset.exit);
+  }
+  for (const button of document.querySelectorAll('#luft [data-compare]')) {
+    button.onclick = () => {
+      selector.value = '';
+      compare(button.dataset.compare);
+      get('[data-exit="' + exit + '"]').focus({preventScroll:true});
+      section.scrollIntoView();
+    };
+  }
   for (const button of section.querySelectorAll('[data-mode]')) {
     button.onclick = () => {
-      if (["passage","brace","notch"].includes(selector.value) || mode === "air") angle("start");
+      if (button.dataset.mode === 'frame') tools('');
+      if (["passage","brace","notch"].includes(selector.value) || mode === "air" || mode === "power") angle("start");
       show(button.dataset.mode);
     };
   }
@@ -208,14 +432,17 @@
   selector.onchange = () => {
     const key = selector.value;
     if (!key) return show(mode);
+    if (key === 'rafters' || key === 'frame') tools('');
+    if (power.includes(key)) return show('power',key);
+    if (key === 'rain') return chooseDrain(drain);
     const next = key.startsWith('air') ? 'air' : key === 'passage' ? 'outside' : ['notch','brace','frame'].includes(key) ? 'frame' : inside.includes(key) ? 'open'
-      : shell.includes(key) || roof.includes(key) ? 'outside' : mode;
+      : shell.includes(key) || roof.includes(key) ? 'outside' : ['power','air'].includes(mode) ? 'outside' : mode;
     show(next,key);
-    angle(parts[key][3]);
+    angle(['airP','airM'].includes(key) ? 'outlets' : parts[key][3]);
   };
   get('#bigger').onclick = () => zoom(1.2);
   get('#smaller').onclick = () => zoom(1/1.2);
-  get('#reset').onclick = () => { angle('start'); show('outside'); };
+  get('#reset').onclick = () => { closeAll(true); drain = 'round'; tools(''); exit = 'roof'; angle('start'); show('outside'); };
   canvas.onkeydown = event => {
     const key = event.key;
     if (key === 'Home') angle('start');
@@ -246,8 +473,13 @@
     ray.setFromCamera(new T.Vector2(
       2*(e.clientX-box.left)/box.width-1, 1-2*(e.clientY-box.top)/box.height
     ),camera);
-    const hit = ray.intersectObjects(items.filter(m => m.visible && (mode !== 'air' || m.name.startsWith('air'))), false)[0];
-    show(mode, hit ? hit.object.name : '');
+    const hit = ray.intersectObjects(items.filter(m => m.visible && (mode !== 'air' || m.name.startsWith('air')) && (mode !== 'power' || power.includes(m.name))), false)[0];
+    const mesh = hit?.object;
+    if (mesh?.userData.move) {
+      show(mode,mesh.name);
+      toggle(mesh.userData.move,false);
+    } else if (mesh?.name === 'rain') chooseDrain(drain);
+    else show(mode, mesh ? mesh.name : '');
   });
   canvas.addEventListener('webglcontextlost', () => section.classList.remove('interactive'));
   canvas.addEventListener('webglcontextrestored', () => {

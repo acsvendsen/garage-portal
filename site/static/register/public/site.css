@@ -480,10 +480,10 @@ nav a[aria-current] { color: var(--accent); box-shadow: inset 0 -2px; }
   font-size: .84rem; padding: 0; min-height: 2.55rem; text-decoration: underline; text-underline-offset: .23em;
 }
 #air-key button::before { content:""; display:inline-block; width:.74rem; height:.74rem; margin-right:.26rem; background:var(--swatch); }
-[data-route="airI"] { --swatch: #127e97; }
-[data-route="airG"] { --swatch: #307259; }
-[data-route="airP"] { --swatch: #80489e; }
-[data-route="airM"] { --swatch: #c45011; }
+[data-route="airI"], [data-flow="airI"] { --swatch: #127e97; }
+[data-route="airG"], [data-flow="airG"] { --swatch: #307259; }
+[data-route="airP"], [data-flow="airP"] { --swatch: #80489e; }
+[data-route="airM"], [data-flow="airM"] { --swatch: #c45011; }
 .costs { border-top: 1px solid var(--rule); }
 .cost-grid { display:grid; grid-template-columns: minmax(0,.84fr) minmax(0,1.16fr); gap:clamp(2rem,6vw,6rem); align-items:start; }
 .cost-grid aside { padding:clamp(1rem,3vw,2.4rem); border-radius:1rem; background:#243c34; color:white; }
@@ -523,4 +523,64 @@ nav a[aria-current] { color: var(--accent); box-shadow: inset 0 -2px; }
   nav { display:grid; grid-template-columns:repeat(3,1fr); }
   nav a { font-size:.84rem; min-height:2rem; justify-content:center; }
   section[id], .study-notes details, main { scroll-margin-block-start:6.25rem; }
+}
+
+/* The legend and the controls use the same colours as the model. */
+#outlets:not([hidden]) { display:flex; flex-wrap:wrap; gap:.3rem; align-items:center; font-size:.86rem; font-weight:600; }
+#outlets button { font-size:.84rem; padding:.3rem .55rem; min-height:2.4rem; border-color:var(--rule); }
+#outlets span { margin-right:auto; }
+#air-key button[aria-pressed=true] { color:var(--ink); background:var(--tint); outline:2px solid var(--swatch); }
+.facts, .flows { list-style:none; margin:1rem 0 0; padding:0; color:var(--muted); line-height:1.45; }
+.facts { max-width:49rem; display:grid; gap:.65rem; }
+.facts li { position:relative; padding-left:1rem; }
+.facts li::before { content:""; position:absolute; left:0; top:.51em; width:.4rem; height:.4rem; border-radius:50%; background:var(--swatch,var(--muted)); }
+.facts b, .flows b, .compare b { color:var(--ink); margin-right:.25em; }
+.timber li:first-child { --swatch:#925628; }
+.timber li:nth-child(2) { --swatch:#c44c22; }
+.timber li:nth-child(3) { --swatch:#237377; }
+.water li:nth-child(-n+2) { --swatch:#135478; }
+.flows, .compare { display:grid; grid-template-columns:1fr 1fr; gap:1.15rem 2rem; max-width:60rem; }
+.flows li { padding-left:.9rem; border-left:.35rem solid var(--swatch); }
+.flows b { display:block; margin-bottom:.12em; }
+#luft h3 { font-size:1.1rem; letter-spacing:normal; margin:1.6rem 0 .75rem; }
+.compare { background:#eee9de; padding:1.1rem 1.25rem; border-radius:.6rem; }
+.compare > div { display:flex; flex-direction:column; align-items:start; }
+.compare p { margin:.25rem 0; }
+.compare button { display:none; color:var(--accent); background:none; border:none; font:inherit; font-weight:650; padding:.5rem 0; margin-top:auto; text-align:left; cursor:pointer; text-decoration:underline; text-underline-offset:.25em; }
+.model.interactive ~ .gallery .compare button { display:block; }
+@media (max-width:42rem) {
+  .flows, .compare { grid-template-columns:1fr; gap:.85rem; }
+  .compare { padding:1rem; }
+  .compare > div + div { border-top:1px solid var(--rule); padding-top:.85rem; }
+}
+
+/* Interaktive forsøg. Farverne suppleres af tekst og knaptilstand. */
+#actions, .switches, #drains:not([hidden]), #power-key:not([hidden]) {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.32rem; margin-top:.5rem;
+}
+#actions button, .switches button, #drains button, #power-key button {
+  font-size:.86rem; padding:.32rem; min-height:2.55rem; border-color:var(--rule);
+}
+#actions button { background:var(--paper); }
+#actions button::after { content:" +"; }
+#actions button[aria-expanded=true] { color:white; background:#26473d; }
+#actions button[aria-expanded=true]::after { content:" −"; }
+#drains button:last-child { grid-column:1/-1; }
+#travel { display:flex; gap:.6rem; align-items:center; font-size:.87rem; min-height:2.75rem; }
+#travel label { margin:0; }
+#travel input { min-width:0; flex:1; accent-color:var(--accent); height:2rem; }
+#travel output { min-width:3.3rem; text-align:right; font-variant-numeric:tabular-nums; }
+#power-key button:not(:last-child)::before {
+  content:""; display:inline-block; width:.8rem; height:.8rem; background:var(--power); margin-right:.45rem;
+}
+#power-key button[aria-pressed=true] { color:var(--ink); background:var(--tint); border-color:var(--ink); }
+[data-power=plug] { --power:#1776b6; }
+[data-power=external] { --power:#028073; }
+[data-power=machinePower] { --power:#cd4a25; }
+[data-power=carPower] { --power:#993fa8; }
+[data-power=lamp] { --power:#faad21; }
+#motion:not([hidden]) ~ label, #drains:not([hidden]) ~ label { margin-top:.32rem; }
+@media (max-width:55rem) {
+  .model-stage:has(~ .model-panel #motion:not([hidden])) .ready { height:clamp(17rem, 76vw, 29rem); }
+  .switches button { font-size:.8rem; }
 }

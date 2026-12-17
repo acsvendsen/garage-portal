@@ -37,7 +37,7 @@
   </div>
   <div class="model-stage">
     <div class="fallback">
-      <img src="./static/register/public/garage/port.webp" alt="Garagen fra vejen med træfacade, mørk port og rødt tag." width="1280" height="904">
+      <img src="./static/register/public/garage/port.webp" alt="Garagen fra vejen med træfacade, mørk port, husnummer og rødt tag." width="1280" height="904">
       <p>Her ser du et billede. Drejning kræver JavaScript og WebGL 2. <a href="#billeder">Se alle vinkler</a></p>
     </div>
     <div class="ready">
@@ -64,14 +64,50 @@
         <button data-mode="open" aria-pressed="false">Uden tag</button>
         <button data-mode="frame" aria-pressed="false">Skelet</button>
         <button data-mode="air" aria-pressed="false">Luft</button>
+        <button data-mode="power" aria-pressed="false">El</button>
+      </div>
+      <div id="actions">
+        <button id="movement" aria-expanded="false" aria-controls="motion">Åbn og luk</button>
+        <button id="drainage" aria-expanded="false" aria-controls="drains">Nedløb</button>
+      </div>
+      <div id="motion" hidden>
+        <div class="switches" role="group" aria-label="Åbn eller luk en del af garagen">
+          <button data-move="gate" aria-pressed="false">Port</button>
+          <button data-move="garden" aria-pressed="false">Havedør</button>
+          <button data-move="entry" aria-pressed="false">Glasdør</button>
+          <button data-move="utility" aria-pressed="false">Bryggersdør</button>
+          <button data-move="middle" aria-pressed="false">Vindue ved glasdør</button>
+          <button data-move="near" aria-pressed="false">Vindue ved port</button>
+          <button data-move="rear" aria-pressed="false">Gavlvindue</button>
+          <button id="close-all">Luk alle</button>
+        </div>
+        <div id="travel"><label for="height">Port</label><input id="height" type="range" min="0" max="100" value="0" aria-label="Portens åbning i procent"><output for="height">0 %</output></div>
+      </div>
+      <div id="drains" role="group" aria-label="Nedløb på det høje tag" hidden>
+        <button data-drain="round" aria-pressed="true">Runde ved port</button>
+        <button data-drain="square" aria-pressed="false">Firkantet zink</button>
+        <button data-drain="garden" aria-pressed="false">Ét mod haven</button>
+      </div>
+      <div id="power-key" role="group" aria-label="Forslag til placering af el" hidden>
+        <button data-power="plug">Stik inde</button>
+        <button data-power="external">Stik ude</button>
+        <button data-power="machinePower">Maskiner</button>
+        <button data-power="carPower">Ladeboks</button>
+        <button data-power="lamp">Lys</button>
+        <button data-power="">Vis alle</button>
       </div>
       <div id="air-key" hidden>
         <button data-route="airI">Tilluft</button>
         <button data-route="airG">Rumudsugning</button>
-        <button data-route="airP">3D-printer</button>
+        <button data-route="airP">Printer og laser</button>
         <button data-route="airM">CNC</button>
       </div>
-      <label for="part">Tryk på garagen eller vælg en del</label>
+      <div id="outlets" role="group" aria-label="Udsugning fra begge maskiner" hidden>
+        <span>Fra maskinerne</span>
+        <button data-exit="roof" aria-pressed="true">Via tag</button>
+        <button data-exit="wall" aria-pressed="false">Via gavl</button>
+      </div>
+      <label for="part">Vælg en del for at læse mere</label>
       <select id="part"><option value="">Hele garagen</option></select>
       <div class="shortcuts">
         <button data-detail="passage">Bryggersåbning</button>
@@ -351,7 +387,10 @@
   <div class="study-notes">
     <details id="karme">
       <summary>Hvilke karmmål undersøger vi?</summary>
-      <p>Tabellen viser karmens udvendige mål. Bundstykket tæller med i dørens højde. Den frie passage skal kontrolleres på leverandørens tegning.</p>
+      <ul class="facts">
+        <li><b>Karmmål</b> Udvendig bredde og højde. Dørens bundstykke tæller med.</li>
+        <li><b>Fri passage</b> Aflæses på leverandørens tegning.</li>
+      </ul>
       <table>
         <caption>Eksempler fra producenternes tabeller · bredde × højde i mm</caption>
         <thead><tr><th scope="col">Del</th><th scope="col">Producent</th><th scope="col">Karmmål</th></tr></thead>
@@ -363,11 +402,14 @@
           <tr><th scope="row">Gavlvindue</th><td>Outline</td><td>1600 × 800</td></tr>
         </tbody>
       </table>
-      <p>Vi sammenligner mål fra Outlines prisliste 2026, side 3–4 og 8, og Swedoors måltabel for yderdøre. Billederne viser foreløbige karme. Leverandøren skal bekræfte glas, farve, fri passage og pris uden specialtillæg.</p>
+      <p>Outline 2026, s. 3–4 og 8 · Swedoors måltabel for yderdøre. Glas, farve, fri passage og pris uden specialtillæg skal bekræftes.</p>
     </details>
     <details id="vaeglag">
       <summary>Hvordan er ydervæggen bygget op?</summary>
-      <p>Målet er en ydervæg på højst <strong>250 mm</strong>. Billedet viser en tidligere prøve på <strong>360,2 mm</strong>. Vi undersøger, hvilke lag der kan gøres tyndere. Lister og luft deler plads, ligesom stolper og isolering. Hvert lag tælles én gang.</p>
+      <ul class="facts">
+        <li><b>Mål for væggen</b> Højst 250 mm. Vi undersøger en tyndere opbygning.</li>
+        <li><b>Tidligere prøve</b> Billedet viser 360,2 mm. Træ og isolering deler plads.</li>
+      </ul>
       <div class="wall-example">
         <img src="./static/register/public/garage/vaeg.webp" width="1280" height="904" loading="lazy" alt="Venstre væg med en døråbning og to vinduesåbninger. De ni lag er trukket fra hinanden fra træet til venstre til gipsen til højre.">
         <ol class="wall-layers">
@@ -382,24 +424,70 @@
         <li>Gips mod rummet <b>12,5 mm</b></li>
         </ol>
       </div>
-      <p>Mineralulden ligger mellem træstolperne. Vi undersøger også en indvendig plade med en forstærket gipskerne, Ultra Board. De tunge ophæng skal stadig have egnet støtte.</p>
-      <p>Vi undersøger pladsen ved dørene og filebænken. Ved tagspringet og den smalle væg tæt på huset kræves andre detaljer. Samlinger, underlag, fastgørelse, bæreevne og brand skal eftervises.</p>
-      <p>På det skrå tag undersøger vi isolering mellem og under spærene. På den lave del undersøger vi isolering over det bærende underlag. Plads, fugt, brand og varmetab skal kontrolleres for hver løsning.</p>
+      <ul class="facts">
+        <li><b>Isolering</b> Mineraluld mellem stolperne og mellem de indvendige lægter.</li>
+        <li><b>Ultra Board</b> Skruefast gips til indersiden. Tunge skabe kræver egnet støtte.</li>
+        <li><b>Tag</b> Isolering mellem og under spærene på skråtaget. På lavtaget undersøger vi isolering over det bærende underlag.</li>
+        <li><b>Skal afklares</b> Plads ved døre, bord og tagspring. Samlinger, fastgørelse, fugt, varmetab, brand og bæring.</li>
+      </ul>
     </details>
     <details id="hjoerne">
       <summary>Hvad bærer taget ved indhakket?</summary>
-      <p>Her er garagevæggen trukket ind ved indgangen. Den brune bjælke fortsætter mod huset forbi hjørnestolpen. Vi afprøver en skrå støtte fra stolpen op til bjælken. Den blågrønne stolpe længere inde bærer det lave tag. Bæreevne, samlinger og fundament er åbne.</p>
-      <p>Over vinduer og døre viser skitsen en overligger. Den fører belastning ud til siderne af åbningen, så vindueskarmen eller dørkarmen ikke skal bære taget.</p>
-      <p>Åbningen under det lave tag viser forbindelsen til bryggerset. Der skal tages stilling til trin, dør og brandadskillelse.</p>
+      <ul class="facts timber">
+        <li><b>Brun bjælke</b> Rækker forbi hjørnestolpen hen mod huset.</li>
+        <li><b>Rød skråstøtte</b> Forslag til at støtte bjælken uden en ekstra stolpe ved trappen.</li>
+        <li><b>Blågrøn stolpe</b> Står længere inde under det lave tag.</li>
+        <li><b>Overligger</b> Bjælken over døren eller vinduet leder lasten ud til træet på hver side.</li>
+        <li><b>Bryggers</b> Åbningen er under det lave tag. Trin, dør og brandadskillelse er uafklarede.</li>
+        <li><b>Skal beregnes</b> Bæreevne, samlinger og fundament.</li>
+      </ul>
     </details>
     <details id="luft">
       <summary>Hvordan ventileres garagen og værkstedet?</summary>
-      <p>Vælg Luft i 3D-modellen. Blå viser frisk luft ind i garagen, grøn viser rumluft ud. Med tre vinduer skal indtaget flyttes. De stiplede linjer er forslag til placering. Der er endnu ikke skåret huller i væg eller tag.</p>
-      <p>Lilla og orange viser hver sin mulige udsugning fra værkstedet. Maskinerne skal kunne køre samtidig. Behov, filtre, luftmængder, støj og afstand til vinduer og luftindtag skal afklares før placering og dimensionering.</p>
+      <ul class="flows" aria-label="Farverne i 3D-modellen">
+        <li data-flow="airI"><b>Frisk luft ind</b>Gennem venstre væg. Tre vinduer kræver en ny placering.</li>
+        <li data-flow="airG"><b>Luft fra garagen ud</b>Gennem taget. Hold garagens luft adskilt fra boligen.</li>
+        <li data-flow="airP"><b>Printer og laser</b>Eget aftræk til partikler, dampe og røg fra kabinettet.</li>
+        <li data-flow="airM"><b>Metalfræser · CNC</b>Opsaml spåner i maskinen. Undersøg også støv og køletåge.</li>
+      </ul>
+      <h3>Hvor skal luften fra maskinerne ud?</h3>
+      <div class="compare">
+        <div><b>Gennem gavlen</b>
+          <p>Korte rør på hver side af havevinduet. Et åbent vindue kan trække luften ind igen.</p>
+          <button data-compare="wall">Vis gavl i 3D →</button>
+        </div>
+        <div><b>Gennem taget</b>
+          <p>Udløb højere oppe. Rørene er længere, og begge huller i taget skal tætnes.</p>
+          <button data-compare="roof">Vis tag i 3D →</button>
+        </div>
+      </div>
+      <ul class="facts">
+        <li><b>Laserarbejde</b> Brug kun laseregnet krydsfiner. Hold opsyn hele tiden. Vi undersøger først afkast over tag, væk fra vinduet.</li>
+        <li><b>Samtidig drift</b> Printer og metalbearbejdning har hver sit aftræk. De to fræseres behov skal afklares.</li>
+        <li><b>Stiplede linjer</b> Forslag til placering. Der er endnu ingen huller i væg eller tag.</li>
+        <li><b>Før vi vælger</b> Tjek filtre, luftmængde, støj og afstand til vinduer, luftindtag og naboer.</li>
+      </ul>
+    </details>
+    <details id="el">
+      <summary>Hvor skal der være strøm og lys?</summary>
+      <ul class="facts">
+        <li><b>14 dobbeltstik inde</b> Fire ved bænken, fire på hver langvæg og ét på hver side af porten.</li>
+        <li><b>Tre udendørs stik</b> Ét ved hver sidedør og ét ved porten.</li>
+        <li><b>Maskiner</b> Tre særskilte tilslutningssteder ved bænken. Reservér også strøm til udsugning, kompressor, varme og portmotor.</li>
+        <li><b>Ladeboks</b> Prøv pladsen mellem bryggersdøren og bænken. Hold kablet fri af dør, trin og gangareal.</li>
+        <li><b>Lys</b> To rækker langs bilen, særskilt lys over bænken og udelys ved port og begge sidedøre.</li>
+        <li><b>Før udførelse</b> En autoriseret elinstallatørvirksomhed skal kontrollere kapacitet, grupper, beskyttelse og føringsveje. Modellen viser kun forslag til placering.</li>
+      </ul>
     </details>
     <details id="regnvand">
       <summary>Hvor løber regnvandet hen?</summary>
-      <p>De lange tagrender leder vand til to nedløb på forsiden. Her friholder de passagen langs siderne. Rørene skal beskyttes mod påkørsel og sluttes til en egnet afledning. Det lave tag har sin egen rende. Vi undersøger muligheden for at nedsive vandet i en faskine. Placering, kapacitet og sikker afledning ved kraftig regn er åbne spørgsmål.</p>
+      <ul class="facts water">
+        <li><b>Ved porten</b> Et nedløb på hver side holder gangarealet langs garagen frit.</li>
+        <li><b>Mod haven</b> Vend faldet på højre rende. Før den rundt om hjørnet og ned til venstre for vinduet, set fra haven.</li>
+        <li><b>Ved indhakket</b> Lavtaget har sin egen rende og sit eget nedløb.</li>
+        <li><b>Under jorden</b> Vi undersøger, om vandet kan nedsives i en faskine.</li>
+        <li><b>Skal afklares</b> Placering, kapacitet, beskyttelse mod påkørsel og afløb ved kraftig regn.</li>
+      </ul>
     </details>
   </div>
 </section>
@@ -603,13 +691,20 @@
         </details>
         <details>
           <summary>Hvad dækker priserne?</summary>
-          <p>Porten er et 4 m bredt NASSAU-eksempel fra 16. december med levering og montage. Glasvalgene er priseksempler. Ruderne i 3D-skitsen kan afvige. El og bygningsarbejde ligger udenfor.</p>
-          <p>Pladepriser hos 10-4 fra 17. december. Ca. 55 m² plus 10 % spild afrundet til hele plader. Ultra Board er en skruefast, glasfiberforstærket gipsplade til indvendig brug. Skruer, forstærkninger og montage hører under øvrigt vægarbejde.</p>
-          <p>Varmeeksemplet bruger 3.887 kWh varme pr. år ved 20 °C, en årsvirkningsgrad på 3,5 og en elpris på 2,07 kr./kWh. Den endelige isolering og ventilation kan ændre resultatet. Drift indgår ikke i byggesummen.</p>
+          <ul class="facts">
+            <li><b>Port</b> NASSAU, 4 m, med motor, levering og montage. Priser fra 16. december. Glas kan afvige fra skitsen. El og bygningsarbejde kommer oveni.</li>
+            <li><b>Plader</b> 10-4, 17. december. Ca. 55 m² plus 10 % spild afrundet til hele plader. Ultra Board er glasfiberforstærket, skruefast gips til indvendig brug.</li>
+            <li><b>Øvrigt vægarbejde</b> Husk skruer, forstærkninger og montage.</li>
+            <li><b>Varme</b> 3.887 kWh varme pr. år ved 20 °C, årsvirkningsgrad 3,5 og elpris 2,07 kr./kWh. Isolering og luftskifte påvirker forbruget. Drift er uden for byggesummen.</li>
+          </ul>
         </details>
         <details>
           <summary>Hvad skal afklares før byggeansøgningen?</summary>
-          <p>Vi undersøger skel, adgang, højde, materialer og behov for dispensation. Plan, facader og snit skal stemme med hinanden. Forbindelsen til huset, brand, bæring, regnvand og ventilation kan ændre både tegninger og pris.</p>
+          <ul class="facts">
+            <li><b>Placering</b> Skel, adgang, højde, materialer og behov for dispensation.</li>
+            <li><b>Tegninger</b> Plan, facader og snit skal stemme overens.</li>
+            <li><b>Mulige ekstraudgifter</b> Forbindelsen til huset, brand, bæring, regnvand og ventilation.</li>
+          </ul>
         </details>
       </div>
     </div>
