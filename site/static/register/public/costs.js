@@ -430,6 +430,21 @@
   for (const button of buttons) button.onclick = () => show(button);
   switches.hidden = false;
   show(buttons[0]);
+  for (const link of document.querySelectorAll('[data-budget-line]')) {
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      const row = block.querySelector('[data-line="' + link.dataset.budgetLine + '"]');
+      if (!row) return;
+      event.preventDefault();
+      const budget = row.closest('.cost-grid');
+      show(buttons[budgets.indexOf(budget)]);
+      const search = budget.querySelector('input[type=search]');
+      search.value = row.dataset.line;
+      search.dispatchEvent(new Event('input', {bubbles:true}));
+      budget.querySelector('.cost-search').scrollIntoView({block:'center'});
+      search.focus({preventScroll:true});
+    });
+  }
   function visitScenario() {
     if (location.hash !== '#usikkerhed') return;
     show(buttons[0]);

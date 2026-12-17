@@ -82,9 +82,94 @@
     };
     draft.after(copy, status);
   }
+  const checks = document.getElementById('risici');
+  const checkpoints = [...checks.querySelectorAll('.checkpoint')];
+  const gate = checks.querySelector('#check-gate');
+  const owner = checks.querySelector('#check-owner');
+  const change = checks.querySelector('#check-change');
+  const search = checks.querySelector('input[type=search]');
+  const total = checks.querySelector('.check-bar p');
+  const moreChecks = checks.querySelector('.check-more');
+  const normalize = s => s.trim().toLocaleLowerCase('da-DK');
+  const texts = checkpoints.map(card => normalize([...card.querySelectorAll(':scope>summary,.check-story')]
+    .map(node => node.textContent).join(' ')));
+  let limit = 6;
+  function showChecks(reset = true) {
+    if (reset) limit = 6;
+    let matches = 0;
+    const terms = normalize(search.value).split(/\s+/);
+    checkpoints.forEach((card, i) => {
+      const match = (!gate.value || card.dataset.gates.split(' ').includes(gate.value)) &&
+        (!owner.value || card.dataset.owner === owner.value) &&
+        (!change.value || card.dataset.changes.split(' ').includes(change.value)) &&
+        terms.every(term => texts[i].includes(term));
+      if (match) matches++;
+      card.hidden = !match || matches > limit;
+      const stage = card.querySelector('.check-stage');
+      stage.textContent = gate.value ? gate.selectedOptions[0].textContent : stage.dataset.first;
+    });
+    total.textContent = matches ? 'Viser ' + Math.min(matches, limit) + ' af ' + matches + ' punkter' :
+      'Ingen match. Prøv et andet ord eller nulstil filtre.';
+    moreChecks.hidden = matches <= limit;
+    moreChecks.textContent = 'Vis alle ' + matches + ' punkter';
+  }
+  function resetChecks() {
+    gate.value = owner.value = change.value = search.value = '';
+    showChecks();
+  }
+  function revealCheck() {
+    const card = document.getElementById(location.hash.slice(1));
+    if (!card?.classList.contains('checkpoint')) return;
+    if (card.hidden) { resetChecks(); limit = checkpoints.length; showChecks(false); }
+    card.open = true;
+    card.scrollIntoView();
+  }
+  checks.querySelector('.check-tools').hidden = checks.querySelector('.check-bar').hidden = false;
+  checks.querySelector('.check-reset').onclick = resetChecks;
+  checks.querySelector('.check-now').onclick = () => {
+    resetChecks();
+    gate.value = 'nu';
+    limit = checkpoints.length;
+    showChecks(false);
+  };
+  for (const select of [gate, owner, change]) select.onchange = showChecks;
+  search.oninput = showChecks;
+  moreChecks.onclick = () => {
+    const shown = checkpoints.filter(card => !card.hidden);
+    limit = checkpoints.length;
+    showChecks(false);
+    checkpoints.find(card => !card.hidden && !shown.includes(card))?.querySelector('summary').focus();
+  };
+  for (const card of checkpoints) {
+    const stage = card.querySelector('.check-stage');
+    stage.dataset.first = stage.textContent;
+  }
+  for (const card of document.querySelectorAll('.task-launch')) {
+    const buttons = card.querySelector('.check-buttons');
+    const preview = card.querySelector('.check-preview');
+    const text = preview.querySelector('p');
+    // Only the approved text from the static snapshot. No local paths, user input or estimates.
+    buttons.querySelector('a').href = 'codex://new?prompt=' + encodeURIComponent(text.textContent);
+    buttons.hidden = false;
+    buttons.querySelector('button').onclick = async () => {
+      const status = card.querySelector('[role=status]');
+      try {
+        await navigator.clipboard.writeText(text.textContent);
+        status.textContent = 'Opgave kopieret. Indsæt den i projektchatten og tryk Send.';
+      } catch {
+        preview.open = true;
+        window.getSelection().selectAllChildren(text);
+        status.textContent = 'Kopiér den markerede opgave til projektchatten.';
+      }
+    };
+  }
+  resetChecks();
+  revealCheck();
+  window.addEventListener('hashchange', revealCheck);
   function markSection() {
     const edge = document.querySelector('.site-header').getBoundingClientRect().bottom + 45;
-    const active = nav.filter(a => document.querySelector(a.hash).getBoundingClientRect().top <= edge);
+    const active = nav.filter(a => document.querySelector(a.hash).getBoundingClientRect().top <= edge)
+      .sort((a, b) => document.querySelector(a.hash).getBoundingClientRect().top - document.querySelector(b.hash).getBoundingClientRect().top);
     const inGuide = document.querySelector('#teknik').getBoundingClientRect();
     const current = inGuide.top <= edge && inGuide.bottom > edge
       ? nav.find(a => a.hash === '#emner') : active.pop() || nav[0];
