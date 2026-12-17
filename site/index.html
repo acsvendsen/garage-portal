@@ -73,72 +73,297 @@
   <header class="section-heading">
     <p class="eyebrow">Fra skitse til rum</p>
     <h2 id="gallery-heading">Garagen i 3D</h2>
-    <p>Vælg en vinkel, eller sammenlign fire forslag til taget ved huset. Det grå felt er det lave tag. Billederne viser et forslag under udvikling.</p>
+    <p>Vælg A–E og slå husets tag til eller fra. På facaderne kan du trykke på markørerne for at se konstruktionen. Billederne er skitser.</p>
   </header>
-  <div class="views" role="radiogroup" aria-label="Vælg et billede af garagen">
-    <input type="radio" name="garage-view" id="view-port" aria-describedby="caption-port" checked>
-<label for="view-port">Port</label>
+  <div class="views" role="group" aria-label="Vælg en visning af garagen">
+    <p class="group-title">Fra vejen · farve på tagrender</p>
+    <input type="radio" name="garage-view" id="view-port" aria-labelledby="label-port" aria-describedby="caption-port" checked>
+<label class="choice" id="label-port" for="view-port">Antracit</label>
 <figure>
-  <img src="./static/register/public/garage/port.webp" width="1280" height="904" alt="Træbeklædt garage med mørk port og tegltag." loading="lazy">
-  <figcaption id="caption-port"><strong>Fra vejen</strong> Taget skråner ned mod porten. Ruder i det øverste led giver dagslys fra vejsiden.</figcaption>
+  <div class="scene">
+    <img src="./static/register/public/garage/port.webp" width="1280" height="904" alt="Træbeklædt garage med mørke tagrender, nedløb og port med glas i det øverste led." loading="lazy">
+    
+    
+      <label class="hot roof" for="view-kip" aria-hidden="true">Spær</label>
+      <label class="hot side" for="view-trae" aria-hidden="true">Sidevæg</label>
+      <label class="hot gate" for="view-port-trae" aria-hidden="true">Portvæg</label>
+    
+  </div>
+  <figcaption id="caption-port"><strong>Fra vejen</strong> Mørke tagrender følger kanten af det røde ståltag og har samme farve som port, døre og vinduer.</figcaption>
 </figure>
 
-    <input type="radio" name="garage-view" id="view-side" aria-describedby="caption-side">
-<label for="view-side">Venstre</label>
+    <input type="radio" name="garage-view" id="view-zink" aria-labelledby="label-zink" aria-describedby="caption-zink">
+<label class="choice" id="label-zink" for="view-zink">Zinkgrå</label>
 <figure>
-  <img src="./static/register/public/garage/side.webp" width="1280" height="904" alt="Venstre væg med en lys dør og tre vinduer." loading="lazy">
-  <figcaption id="caption-side"><strong>Fra huset til porten</strong> Døren sidder nær huset. De tre vinduer er placeret højt, så der er vægplads under dem.</figcaption>
+  <div class="scene">
+    <img src="./static/register/public/garage/zink.webp" width="1280" height="904" alt="Garagen fra vejen med zinkgrå tagrender og nedløb." loading="lazy">
+    
+    
+      <label class="hot roof" for="view-kip" aria-hidden="true">Spær</label>
+      <label class="hot side" for="view-trae" aria-hidden="true">Sidevæg</label>
+      <label class="hot gate" for="view-port-trae" aria-hidden="true">Portvæg</label>
+    
+  </div>
+  <figcaption id="caption-zink"><strong>Grå tagrender</strong> Den lysere grå farve gør nedløbene mere synlige mod træet.</figcaption>
 </figure>
 
-    <input type="radio" name="garage-view" id="view-have" aria-describedby="caption-have">
-<label for="view-have">Have</label>
+    <input type="radio" name="garage-view" id="view-hvid" aria-labelledby="label-hvid" aria-describedby="caption-hvid">
+<label class="choice" id="label-hvid" for="view-hvid">Hvid</label>
 <figure>
-  <img src="./static/register/public/garage/have.webp" width="1280" height="904" alt="Vindue i bagvæggen og en mørk dør i sidevæggen." loading="lazy">
-  <figcaption id="caption-have"><strong>Set fra haven</strong> Vinduet giver lys til filebænken. Adgangen til haven er vist i siden, så bordet kan gå i ét stykke.</figcaption>
+  <div class="scene">
+    <img src="./static/register/public/garage/hvid.webp" width="1280" height="904" alt="Garagen fra vejen med hvide tagrender og nedløb." loading="lazy">
+    
+    
+      <label class="hot roof" for="view-kip" aria-hidden="true">Spær</label>
+      <label class="hot side" for="view-trae" aria-hidden="true">Sidevæg</label>
+      <label class="hot gate" for="view-port-trae" aria-hidden="true">Portvæg</label>
+    
+  </div>
+  <figcaption id="caption-hvid"><strong>Hvide tagrender</strong> De hvide render tegner en lys kant mellem taget og træet.</figcaption>
 </figure>
 
-    <input type="radio" name="garage-view" id="view-kip" aria-describedby="caption-kip">
-<label for="view-kip">Kip</label>
+    <p class="group-title">Venstre væg · fra indgang til port</p>
+    <input type="radio" name="garage-view" id="view-side" aria-labelledby="label-side" aria-describedby="caption-side">
+<label class="choice" id="label-side" for="view-side">To vinduer</label>
 <figure>
-  <img src="./static/register/public/garage/kip.webp" width="1280" height="904" alt="Taget er taget af, så man kan se den turkise bjælke og to lyse rammer." loading="lazy">
-  <figcaption id="caption-kip"><strong>Under taget</strong> Én lige bjælke følger kippen. Vi undersøger, hvordan den kan bæres uden en stolpe midt på gulvet.</figcaption>
+  <div class="scene">
+    <img src="./static/register/public/garage/side.webp" width="1280" height="904" alt="Mørk glasdør og to vinduer med fælles overkant." loading="lazy">
+    
+    
+      <label class="hot center" for="view-trae" aria-hidden="true">Se træet</label>
+    
+  </div>
+  <figcaption id="caption-side"><strong>Glas øverst i døren</strong> Det ekstra vægstykke ved døren giver plads til indretning. Døren og vinduerne flugter foroven.</figcaption>
 </figure>
 
-    <input type="radio" name="garage-view" id="view-bord" aria-describedby="caption-bord">
-<label for="view-bord">Værksted</label>
+    <input type="radio" name="garage-view" id="view-side-tre" aria-labelledby="label-side-tre" aria-describedby="caption-side-tre">
+<label class="choice" id="label-side-tre" for="view-side-tre">Tre vinduer</label>
 <figure>
-  <img src="./static/register/public/garage/bord.webp" width="1280" height="904" alt="Lang bordplade med skuffer, skruestik, værktøjstavle og vindue." loading="lazy">
-  <figcaption id="caption-bord"><strong>Dagslys ved filebænken</strong> Værktøjet hænger til venstre for vinduet. Til højre er der plads på bordet til en maskine.</figcaption>
+  <div class="scene">
+    <img src="./static/register/public/garage/side-tre.webp" width="1280" height="904" alt="Mørk dør uden glas og tre ens vinduer." loading="lazy">
+    
+    
+      <label class="hot center" for="view-trae-tre" aria-hidden="true">Se træet</label>
+    
+  </div>
+  <figcaption id="caption-side-tre"><strong>Lukket dør</strong> Et ekstra vindue giver mere glas i væggen. Døren vises her uden rude.</figcaption>
 </figure>
 
-    <input type="radio" name="garage-view" id="view-tag-a" aria-describedby="caption-tag-a">
-<label for="view-tag-a">Tag A</label>
+    <input type="radio" name="garage-view" id="view-trae" aria-labelledby="label-trae" aria-describedby="caption-trae">
+<label class="choice" id="label-trae" for="view-trae">Skelet · 2 vinduer</label>
 <figure>
-  <img src="./static/register/public/garage/tag-a.webp" width="1280" height="904" alt="Bredt gråt felt langs husets side af taget." loading="lazy">
-  <figcaption id="caption-tag-a"><strong>Det oprindelige forslag</strong> Det lave tag giver plads til husets udhæng. Her fylder det mest af de fire forslag.</figcaption>
+  <div class="scene">
+    <img src="./static/register/public/garage/trae.webp" width="1280" height="904" alt="Bjælker over åbningerne, stolper langs karmene og korte stolper under to vinduer." loading="lazy">
+    
+    
+      <label class="hot close" for="view-side" aria-hidden="true">Luk igen</label>
+    
+  </div>
+  <figcaption id="caption-trae"><strong>To vinduer og glasdør</strong> Træet på hver side bærer bjælken over åbningen. Under vinduerne står klodser på et vandret stykke træ med korte stolper ned til bundremmen.</figcaption>
 </figure>
 
-    <input type="radio" name="garage-view" id="view-tag-b" aria-describedby="caption-tag-b">
-<label for="view-tag-b">Tag B</label>
+    <input type="radio" name="garage-view" id="view-trae-tre" aria-labelledby="label-trae-tre" aria-describedby="caption-trae-tre">
+<label class="choice" id="label-trae-tre" for="view-trae-tre">Skelet · 3 vinduer</label>
 <figure>
-  <img src="./static/register/public/garage/tag-b.webp" width="1280" height="904" alt="Det røde tag når lidt længere ind over det grå felt." loading="lazy">
-  <figcaption id="caption-tag-b"><strong>Lige overgang</strong> En kortere lav del giver mere højde inde i garagen. Den lige tagrende skal stadig gå fri af udhænget.</figcaption>
+  <div class="scene">
+    <img src="./static/register/public/garage/trae-tre.webp" width="1280" height="904" alt="Hvert af de tre vinduer har sin egen understøtning." loading="lazy">
+    
+    
+      <label class="hot close" for="view-side-tre" aria-hidden="true">Luk igen</label>
+    
+  </div>
+  <figcaption id="caption-trae-tre"><strong>Tre vinduer og lukket dør</strong> Det tredje vindue får også støtte under karmen. Beslag, fastgørelse og bæring skal stadig projekteres.</figcaption>
 </figure>
 
-    <input type="radio" name="garage-view" id="view-tag-c" aria-describedby="caption-tag-c">
-<label for="view-tag-c">Tag C</label>
+    <p class="group-title">Rundt om garagen</p>
+    <input type="radio" name="garage-view" id="view-have" aria-labelledby="label-have" aria-describedby="caption-have">
+<label class="choice" id="label-have" for="view-have">Have</label>
 <figure>
-  <img src="./static/register/public/garage/tag-c.webp" width="1280" height="904" alt="Det grå felt er blevet smallere i hele sin bredde." loading="lazy">
-  <figcaption id="caption-tag-c"><strong>Tættere på huset</strong> Her kommer tagrenden så tæt på indgangen, at vi skal kontrollere højderne, før vi går videre.</figcaption>
+  <div class="scene">
+    <img src="./static/register/public/garage/have.webp" width="1280" height="904" alt="Vindue i bagvæggen og en mørk dør i sidevæggen." loading="lazy">
+    
+    
+      <label class="hot center" for="view-have-trae" aria-hidden="true">Se træet</label>
+    
+  </div>
+  <figcaption id="caption-have"><strong>Fra haven</strong> Vinduet giver lys til filebænken. Adgangen til haven er vist i siden, så bordet kan gå i ét stykke.</figcaption>
 </figure>
 
-    <input type="radio" name="garage-view" id="view-tag-d" aria-describedby="caption-tag-d">
-<label for="view-tag-d">Tag D</label>
+    <input type="radio" name="garage-view" id="view-bord" aria-labelledby="label-bord" aria-describedby="caption-bord">
+<label class="choice" id="label-bord" for="view-bord">Filebænk</label>
 <figure>
-  <img src="./static/register/public/garage/tag-d.webp" width="1280" height="904" alt="Den grå del danner et L omkring hjørnet af det røde tag." loading="lazy">
-  <figcaption id="caption-tag-d"><strong>Et indhak ved indgangen</strong> Indhakket giver mest plads i højden. Vandet fra en del af det skrå tag skal opsamles langs den korte kant.</figcaption>
+  <div class="scene">
+    <img src="./static/register/public/garage/bord.webp" width="1280" height="904" alt="Lang bordplade med skuffer, skruestik, værktøjstavle og vindue." loading="lazy">
+    
+    
+  </div>
+  <figcaption id="caption-bord"><strong>Lys på bordet</strong> Værktøjet hænger til venstre for vinduet. Til højre er der plads på bordet til en maskine.</figcaption>
 </figure>
 
+    <input type="radio" name="garage-view" id="view-port-trae" aria-labelledby="label-port-trae" aria-describedby="caption-port-trae">
+<label class="choice" id="label-port-trae" for="view-port-trae">Portvæg</label>
+<figure>
+  <div class="scene">
+    <img src="./static/register/public/garage/port-trae.webp" width="1280" height="904" alt="Overligger over garageporten og stolper på begge sider." loading="lazy">
+    
+    
+      <label class="hot close" for="view-port" aria-hidden="true">Luk igen</label>
+    
+  </div>
+  <figcaption id="caption-port-trae"><strong>Hen over porten</strong> Bjælken skal spænde over hele porten. Der skal også være plads til skinner og portmotor.</figcaption>
+</figure>
+
+    <input type="radio" name="garage-view" id="view-have-trae" aria-labelledby="label-have-trae" aria-describedby="caption-have-trae">
+<label class="choice" id="label-have-trae" for="view-have-trae">Gavl og side</label>
+<figure>
+  <div class="scene">
+    <img src="./static/register/public/garage/have-trae.webp" width="1280" height="904" alt="Åbne vægge med en stolpe under kippen, træ omkring gavlvinduet og støtte ved havedøren." loading="lazy">
+    
+    
+      <label class="hot close" for="view-have" aria-hidden="true">Luk igen</label>
+    
+  </div>
+  <figcaption id="caption-have-trae"><strong>Gavl og havedør</strong> Stolpen under kippen står ved siden af vinduet. Over havedøren undersøger vi en bjælke med en støtte i hver side.</figcaption>
+</figure>
+
+    <input type="radio" name="garage-view" id="view-kip" aria-labelledby="label-kip" aria-describedby="caption-kip">
+<label class="choice" id="label-kip" for="view-kip">Spær</label>
+<figure>
+  <div class="scene">
+    <img src="./static/register/public/garage/kip.webp" width="1280" height="904" alt="Spærene mødes langs kipbjælken. Skrå bjælker går ud til hvert forhjørne." loading="lazy">
+    
+    
+      <label class="hot close" for="view-port" aria-hidden="true">Luk igen</label>
+    
+  </div>
+  <figcaption id="caption-kip"><strong>Under ståltaget</strong> Kipbjælken og den skrå afslutning over porten er vist med taget løftet af. Samlinger og bæreevne skal beregnes.</figcaption>
+</figure>
+
+    <input type="radio" name="garage-view" id="view-spring" aria-labelledby="label-spring" aria-describedby="caption-spring">
+<label class="choice" id="label-spring" for="view-spring">Tagspring</label>
+<figure>
+  <div class="scene">
+    <img src="./static/register/public/garage/spring.webp" width="1280" height="904" alt="Mørke, lodrette metalplader på de to sider, der mødes over det grå tag." loading="lazy">
+    
+    
+  </div>
+  <figcaption id="caption-spring"><strong>Over det lave tag</strong> Forslag C set fra huset med husets tag skjult. Vi undersøger falset metal på begge sider af hjørnet og en inddækning mod det lave tag. Underlag, tætning og afløb er åbne.</figcaption>
+</figure>
+
+    <p class="group-title roof-heading">Det lave tag · set ovenfra</p>
+    <input id="show-house" type="checkbox" role="switch" checked aria-label="Vis husets tag">
+    <input type="radio" name="garage-view" id="view-tag-a" aria-labelledby="label-tag-a" aria-describedby="caption-tag-a">
+<label class="choice" id="label-tag-a" for="view-tag-a">A</label>
+<figure>
+  <div class="scene">
+    <img src="./static/register/public/garage/tag-a.webp" width="1280" height="904" alt="Et bredt gråt felt langs husets side af taget." loading="lazy">
+    
+      <img class="with-house" src="./static/register/public/garage/hus-a.webp" width="1280" height="904" alt="Husets forenklede tag med hvid kant øverst til venstre. Et bredt gråt felt langs husets side af taget." loading="lazy">
+      <label class="context" for="show-house" aria-hidden="true">Husets tag</label>
+    
+    
+  </div>
+  <figcaption id="caption-tag-a"><strong>Bred overgang</strong> Det lave tag giver plads til udhænget. Her fylder det mest af de fem forslag.<span class="roof-key"><span class="roof-on">Den hvide kant øverst til venstre viser husets udhæng og rende.</span><span class="roof-off">Husets tag er skjult.</span> Det grå felt er garagens lave tag.</span></figcaption>
+</figure>
+
+    <input type="radio" name="garage-view" id="view-tag-b" aria-labelledby="label-tag-b" aria-describedby="caption-tag-b">
+<label class="choice" id="label-tag-b" for="view-tag-b">B</label>
+<figure>
+  <div class="scene">
+    <img src="./static/register/public/garage/tag-b.webp" width="1280" height="904" alt="Det røde tag når længere ind over det grå felt." loading="lazy">
+    
+      <img class="with-house" src="./static/register/public/garage/hus-b.webp" width="1280" height="904" alt="Husets forenklede tag med hvid kant øverst til venstre. Det røde tag når længere ind over det grå felt." loading="lazy">
+      <label class="context" for="show-house" aria-hidden="true">Husets tag</label>
+    
+    
+  </div>
+  <figcaption id="caption-tag-b"><strong>Lige overgang</strong> En kortere lav del giver mere højde inde i garagen. Den lige rende skal gå fri af udhænget.<span class="roof-key"><span class="roof-on">Den hvide kant øverst til venstre viser husets udhæng og rende.</span><span class="roof-off">Husets tag er skjult.</span> Det grå felt er garagens lave tag.</span></figcaption>
+</figure>
+
+    <input type="radio" name="garage-view" id="view-tag-c" aria-labelledby="label-tag-c" aria-describedby="caption-tag-c">
+<label class="choice" id="label-tag-c" for="view-tag-c">C</label>
+<figure>
+  <div class="scene">
+    <img src="./static/register/public/garage/tag-c.webp" width="1280" height="904" alt="Det grå felt er smallere i hele sin bredde." loading="lazy">
+    
+      <img class="with-house" src="./static/register/public/garage/hus-c.webp" width="1280" height="904" alt="Husets forenklede tag med hvid kant øverst til venstre. Det grå felt er smallere i hele sin bredde." loading="lazy">
+      <label class="context" for="show-house" aria-hidden="true">Husets tag</label>
+    
+    
+  </div>
+  <figcaption id="caption-tag-c"><strong>Tættere på huset</strong> Vi undersøger, om den lige rende kan rykkes endnu tættere på indgangen. Der skal være plads til at rense den.<span class="roof-key"><span class="roof-on">Den hvide kant øverst til venstre viser husets udhæng og rende.</span><span class="roof-off">Husets tag er skjult.</span> Det grå felt er garagens lave tag.</span></figcaption>
+</figure>
+
+    <input type="radio" name="garage-view" id="view-tag-d" aria-labelledby="label-tag-d" aria-describedby="caption-tag-d">
+<label class="choice" id="label-tag-d" for="view-tag-d">D</label>
+<figure>
+  <div class="scene">
+    <img src="./static/register/public/garage/tag-d.webp" width="1280" height="904" alt="Den grå del danner et L omkring hjørnet af det røde tag." loading="lazy">
+    
+      <img class="with-house" src="./static/register/public/garage/hus-d.webp" width="1280" height="904" alt="Husets forenklede tag med hvid kant øverst til venstre. Den grå del danner et L omkring hjørnet af det røde tag." loading="lazy">
+      <label class="context" for="show-house" aria-hidden="true">Husets tag</label>
+    
+    
+  </div>
+  <figcaption id="caption-tag-d"><strong>Et indhak</strong> Et indhak giver mere højde inde. Vand fra det skrå tag skal opsamles langs den korte kant.<span class="roof-key"><span class="roof-on">Den hvide kant øverst til venstre viser husets udhæng og rende.</span><span class="roof-off">Husets tag er skjult.</span> Det grå felt er garagens lave tag.</span></figcaption>
+</figure>
+
+    <input type="radio" name="garage-view" id="view-tag-e" aria-labelledby="label-tag-e" aria-describedby="caption-tag-e">
+<label class="choice" id="label-tag-e" for="view-tag-e">E</label>
+<figure>
+  <div class="scene">
+    <img src="./static/register/public/garage/tag-e.webp" width="1280" height="904" alt="Det røde tag når længst tilbage ved indhakket." loading="lazy">
+    
+      <img class="with-house" src="./static/register/public/garage/hus-e.webp" width="1280" height="904" alt="Husets forenklede tag med hvid kant øverst til venstre. Det røde tag når længst tilbage ved indhakket." loading="lazy">
+      <label class="context" for="show-house" aria-hidden="true">Husets tag</label>
+    
+    
+  </div>
+  <figcaption id="caption-tag-e"><strong>Mindre lavt tag</strong> Her går det røde tag længst ind mod huset. Mere regnvand samles ved indhakket. Udløb og overløb mangler stadig en løsning.<span class="roof-key"><span class="roof-on">Den hvide kant øverst til venstre viser husets udhæng og rende.</span><span class="roof-off">Husets tag er skjult.</span> Det grå felt er garagens lave tag.</span></figcaption>
+</figure>
+
+  </div>
+  <div class="study-notes">
+    <details>
+      <summary>Hvilke karmmål undersøger vi?</summary>
+      <p>Tabellen viser karmens udvendige mål. Bundstykket tæller med i dørens højde. Den frie passage skal kontrolleres på leverandørens tegning.</p>
+      <table>
+        <caption>Eksempler fra producenternes tabeller · bredde × højde i mm</caption>
+        <thead><tr><th scope="col">Del</th><th scope="col">Producent</th><th scope="col">Karmmål</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Glasdør</th><td>Outline Vidar 1005</td><td>950 × 2100</td></tr>
+          <tr><th scope="row" rowspan="2">Yderdør</th><td rowspan="2">Swedoor Clever-line</td><td>948 × 2050</td></tr>
+          <tr><td>948 × 2115</td></tr>
+          <tr><th scope="row">Sidevindue</th><td>Outline</td><td>1000 × 1000</td></tr>
+          <tr><th scope="row">Gavlvindue</th><td>Outline</td><td>1600 × 800</td></tr>
+        </tbody>
+      </table>
+      <p>Vi sammenligner mål fra Outlines prisliste 2026, side 3–4 og 8, og Swedoors måltabel for yderdøre. Billederne viser foreløbige karme. Leverandøren skal bekræfte glas, farve, fri passage og pris uden specialtillæg.</p>
+    </details>
+    <details>
+      <summary>Hvordan er ydervæggen bygget op?</summary>
+      <p>Fra træet udenfor til gipsen inde i garagen fylder denne prøve <strong>360,2 mm</strong>. Lister og luft deler plads, ligesom stolper og isolering. Hvert lag tælles én gang.</p>
+      <div class="wall-example">
+        <img src="./static/register/public/garage/vaeg.webp" width="1280" height="904" loading="lazy" alt="Venstre væg med en døråbning og to vinduesåbninger. De ni lag er trukket fra hinanden fra træet til venstre til gipsen til højre.">
+        <ol class="wall-layers">
+        <li>Profilbrædder <b>22,5 mm</b></li>
+        <li>Vandrette bærelægter <b>38 mm</b></li>
+        <li>Lodret luftspalte og lister <b>25 mm</b></li>
+        <li>Vindgips <b>9,5 mm</b></li>
+        <li>Stolper og mineraluld <b>195 mm</b></li>
+        <li>Lufttæt PE-dampspærre <b>0,2 mm</b></li>
+        <li>Installationslægter og mineraluld <b>45 mm</b></li>
+        <li>Inderste gipslag mod lægter <b>12,5 mm</b></li>
+        <li>Gips mod rummet <b>12,5 mm</b></li>
+        </ol>
+      </div>
+      <p>Vi undersøger pladsen ved dørene og filebænken. Ved tagspringet og den smalle væg tæt på huset kræves andre detaljer. Samlinger, underlag, fastgørelse, bæreevne og brand skal eftervises.</p>
+      <p>På det skrå tag undersøger vi isolering mellem og under spærene. På den lave del undersøger vi isolering over det bærende underlag. Plads, fugt, brand og varmetab skal kontrolleres for hver løsning.</p>
+    </details>
+    <details>
+      <summary>Hvor løber regnvandet hen?</summary>
+      <p>De lange tagrender leder vand til to nedløb på forsiden. Det lave tag har sin egen rende. Vi undersøger muligheden for at nedsive vandet i en faskine. Placering, kapacitet og sikker afledning ved kraftig regn er åbne spørgsmål.</p>
+    </details>
   </div>
 </section>
 
