@@ -270,3 +270,39 @@ h3, dt { font-size: clamp(1.15rem, 1.75vw, 1.55rem); line-height: 1.2; letter-sp
   nav a { font-size: .85rem; }
   .hero { padding-top: 2.55rem; }
 }
+
+.gallery { border-bottom: 1px solid var(--rule); }
+.gallery .eyebrow { color: var(--accent); margin: 0 0 .7rem; }
+.views {
+  display: grid;
+  position: relative;
+  grid-template-columns: minmax(0, 1fr) minmax(13rem, 27%);
+  gap: .3rem clamp(1.4rem, 4vw, 4rem);
+  align-items: center;
+}
+.views input {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  clip-path: inset(50%);
+}
+.views label {
+  grid-column: 2;
+  padding: .67rem 1rem;
+  border-bottom: 1px solid var(--rule);
+  font-weight: 650;
+  cursor: pointer;
+}
+.views label:hover { background: var(--tint); }
+.views input:checked + label { background: var(--accent); color: white; }
+.views input:focus-visible + label { outline: 2px solid var(--ink); outline-offset: 2px; }
+.views figure { display: none; grid-area: 1 / 1 / 10 / 2; }
+.views input:checked + label + figure { display: block; }
+.views img { width: 100%; height: auto; display: block; }
+.views figcaption { font: inherit; padding: 0; color: var(--muted); margin-top: 1rem; max-width: 46rem; min-height: 4.65em; }
+.views strong { color: var(--ink); margin-right: .25rem; }
+@media (max-width: 55rem) {
+  .views { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .3rem; }
+  .views label { grid-column: auto; text-align: center; padding-inline: .1rem; font-size: .92rem; }
+  .views figure { grid-area: 4 / 1 / 5 / -1; margin-top: .8rem; }
+}
