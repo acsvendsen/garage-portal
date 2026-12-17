@@ -61,6 +61,27 @@
     frame: 'Her er beklædningen fjernet. Træet viser princippet for bæringen. Dimensionerne er foreløbige.'
   };
   const nav = [...document.querySelectorAll('.masthead a[href^="#"]:not(.wordmark)')];
+  for (const draft of document.querySelectorAll('.contact-guide blockquote')) {
+    const copy = document.createElement('button');
+    copy.type = 'button';
+    copy.textContent = 'Kopiér udkast';
+    const status = document.createElement('span');
+    status.setAttribute('role', 'status');
+    copy.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(draft.textContent);
+        status.textContent = 'Kopieret. Husk at udfylde felterne i [ ].';
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(draft);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        status.textContent = 'Brug Kopiér på den markerede tekst.';
+      }
+    };
+    draft.after(copy, status);
+  }
   function markSection() {
     const edge = document.querySelector('.site-header').getBoundingClientRect().bottom + 45;
     const active = nav.filter(a => document.querySelector(a.hash).getBoundingClientRect().top <= edge);
@@ -299,8 +320,8 @@
   let mode = 'outside', drain = 'flat', cutaway = false;
   const drainage = {
     round: 'To runde nedløb ved porten. Lavtaget har sit eget udløb.',
-    flat: 'Flad mørk zink ved porten. Set fra vejen er rørene 100 mm brede og 50 mm dybe. Med 30 mm bag røret ligger forsiden 80 mm fra væggen. Beslag og tragt rager længere ud. Kapaciteten skal kontrolleres.',
-    garden: 'Set fra haven står røret til venstre for vinduet. Der er ca. 40 cm mellem karm og lige rør. Højre rende falder nu mod haven.'
+    flat: 'Ønsket form i skitsen er ca. 100 mm bred og 50 mm dyb. Vi mangler en dansk vare med dokumenteret kapacitet og mål inklusive beslag.',
+    garden: 'Venstre rør bliver ved porten. Det højre flyttes om på gavlen, til venstre for vinduet set fra haven. Lavtaget har sit eget udløb.'
   };
   const moves = {
     gate: ['rail','Fem led følger skinnerne ind under loftet. Træk i skyderen for at standse undervejs. Beslag og motor er uafklarede.'],

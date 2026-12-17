@@ -4,8 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="En moderne dobbeltgarage med privat teknikværksted, projekteret digitalt fra de første undersøgelser til de færdige tegninger.">
-  <title>Garage og værksted · Garageprojektet · RC9</title>
-  <link rel="icon" href="data:,">
+  <title>Garage og værksted · Garageprojektet · RC12</title>
+    <link rel="icon" href="./static/register/public/byg.svg" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="./static/register/public/byg-180.png" sizes="180x180">
+
   <link rel="stylesheet" href="./static/register/public/site.css">
   <script defer src="./static/register/public/three.js"></script>
   <script defer src="./static/register/public/model.js"></script>
@@ -16,7 +18,7 @@
   <a class="skip" href="#indhold">Gå til indhold</a>
   <header class="site-header">
     <div class="shell masthead">
-      <a class="wordmark" href="#top"><span class="mark" aria-hidden="true"></span>Garage<span class="wordmark-dot">.</span><span class="site-version" title="Hjemmesidens version · garage-20261217-rc9">RC9</span></a>
+      <a class="wordmark" href="#top"><img class="mark" src="./static/register/public/byg.svg" alt="" width="32" height="32">Garage<span class="wordmark-dot">.</span><span class="site-version" title="Hjemmesidens version · garage-20261217-rc12">RC12</span></a>
       <nav aria-label="Hovedmenu">
         <a href="#garage-3d">3D-model</a>
         <a href="#emner">Emner</a>
@@ -36,6 +38,9 @@
   <div class="model-title">
     <p class="eyebrow"><span class="ready">Interaktiv 3D-model</span><span class="fallback">Garageskitse</span> · Forslag C</p>
     <h1 id="sidetitel">Garage og<br> værksted<span>.</span></h1>
+    
+      <a class="ground-prompt" href="#grundtjek">Tjek rør og kabler før placering <span aria-hidden="true">↓</span></a>
+    
   </div>
   <div class="model-stage">
     <div class="fallback">
@@ -96,7 +101,7 @@
       <div id="drains" role="group" aria-label="Nedløb på det høje tag" hidden>
         <button data-drain="round" aria-pressed="false">Runde ved port</button>
         <button data-drain="flat" aria-pressed="true">Flad zink</button>
-        <button data-drain="garden" aria-pressed="false">Ét mod haven</button>
+        <button data-drain="garden" aria-pressed="false">Ét foran, ét bagtil</button>
       </div>
       <div id="power-key" role="group" aria-label="Forslag til placering af el" hidden>
         <button data-power="plug">Stik inde</button>
@@ -138,6 +143,33 @@
   <div class="shell">
     <p class="eyebrow">Overblik over projektet</p>
     <h2 id="topics-title">Find et emne</h2>
+    
+  <aside class="ground-check" id="grundtjek" aria-labelledby="ground-title">
+    <div>
+      <p class="eyebrow">Udgravning · Ikke afklaret</p>
+      <h3 id="ground-title">Hvad ligger der i jorden?</h3>
+      
+        <p><b>Kan fundamentet graves her?</b> Vent med udgravningen. Når vi lægger skitse C over den gamle afløbsplan, krydser et regnvandsrør to vægge. Det vigtigste sted er under den foreslåede stolpe, der skal bære kipbjælken.</p>
+        <p>Røret kan være flyttet siden. Dets dybde er ukendt.</p>
+      
+    </div>
+    <ol>
+      <li><b>Læg planerne oven på hinanden.</b> Brug fælles faste punkter. Medtag hele graveområdet og aktuelle svar fra Ledningsejerregistret (LER). Private rør og kabler kan mangle på kortet.</li>
+      <li><b>Få placering og dybde kontrolleret.</b> Bed fagfolk markere de usikre stræk på stedet og på tegningen. Husk faskiner, dræn og gamle fundamenter.</li>
+      
+        <li><b>Tjek fundament og gulv.</b> Bed den projekterende vise et snit hvert sted, hvor noget kan være i vejen. Kan røret bevares og repareres? Ellers skal I sammenligne ændret fundering med at flytte røret.</li>
+      
+    </ol>
+    <p class="ground-stop"><b>Vent med at grave i det berørte område</b>, hvis placeringen er usikker. Stop arbejdet dér, hvis du finder en ukendt ledning, eller kortet ikke passer.</p>
+    <div class="ground-links">
+      <a href="#ledninger">Se de to steder i skitse C</a>
+      <a href="#sporing">Få en tekst til kloakmesteren</a>
+      <a href="#kontakt">Hvem skal jeg spørge?</a>
+      <a href="#fundament">Se fundamentets dele</a>
+    </div>
+  </aside>
+
+
     <div class="topic-grid">
       <div>
         <h3>Bygningen</h3>
@@ -164,7 +196,7 @@
         <a href="#placering">Skel og lokalplan</a>
         <a href="#ledninger">Eksisterende stikledninger</a>
         <a href="#regnvand">Tagrender og nedløb</a>
-        <a href="#faskine">Faskine og nedgravning</a>
+        <a href="#faskine">Faskiner og nedgravning</a>
       </div>
     </div>
   </div>
@@ -176,6 +208,8 @@
     <h2 id="permit-title">Byggetilladelse</h2>
     <p class="intro">Byggelederen udarbejder ansøgningen. Start med placeringen, brugen af værkstedet og forbindelsen til huset. De tre forhold afgør, hvad vi skal dokumentere.</p>
     
+    <a href="#grundtjek">Afklar rør og kabler før placeringen fastlægges</a>
+    <p><a href="#kontakt">Hvem skal jeg spørge? Vælg emne og se et udkast</a></p>
     <ol class="permit-steps">
       <li><div><h3>Beskriv arbejdet</h3><span>Udkast</span></div>
         <p>Den nuværende carport skal fjernes. Forslaget er en isoleret garage med privat værksted og adgang fra bryggerset. Beskriv også opvarmning, maskiner, udsugning og hvor længe personer opholder sig i værkstedet.</p></li>
@@ -189,6 +223,51 @@
         <p>Afklar relevante tekniske kapitler, brand- og konstruktionsklasse samt hvilke bilag der skal med nu og ved færdigmelding. Afstem ejerens underskrift eller fuldmagt. Efter ejerens accept indsendes ansøgningen via Byg og Miljø.</p></li>
     </ol>
     <p class="permit-note">Her vises arbejdsgrundlaget. Sagsbilag, spørgsmål og ansøgningskladder hører til i den private del af projektet.</p>
+    <section class="contact-guide" id="kontakt" aria-labelledby="contact-title">
+  <p class="eyebrow">Før du skriver</p>
+  <h3 id="contact-title">Hvem skal jeg spørge?</h3>
+  <p>Vælg dit emne. Brug kommunen for byggeadressen, også hvis du bor i en anden kommune. Kontrollér modtageren på den officielle side.</p>
+  <details>
+    <summary>Gamle tegninger og tilladelser</summary>
+    <p><b>Kommunens byggesagsarkiv.</b> Søg først på adressen. Spørg Byggesag om manglende bilag, låste sager og papirarkivet. Oplys sagsnummer, hvis du har det.</p>
+    <blockquote>Har I reviderede ledningsplaner, kloakanmeldelse eller tegninger af de udførte afløb for [byggeadresse] i sag [sagsnummer]? Jeg søger især placering og dybde af rør, brønde og faskiner.</blockquote>
+  </details>
+  <details>
+    <summary>Rør og kabler før udgravning</summary>
+    <p><b>Den, der graver, og de relevante ledningsejere.</b> Brug Ledningsejerregistret til at finde berørte ledningsejere. Aftal påvisning, hvis der er tvivl. Få private rør og kabler sporet særskilt.</p>
+    <blockquote>Kan I bekræfte, hvilke ledninger I ejer ved [byggeadresse], hvor jeres ansvar slutter, og hvilke anvisninger der gælder ved udgravningen? Hvordan aftaler vi påvisning?</blockquote>
+    <a href="https://ler.dk/Portal/P.6.Spoergsmaal_Svar.aspx" target="_blank" rel="noopener noreferrer">Se vejledningen hos LER</a>
+  </details>
+  <details>
+    <summary>Faskiner og tilslutning til kloak</summary>
+    <p><b>Kommunens spildevandsafdeling</b> kan oplyse om nedsivning og tilladelser. <b>Spildevandsforsyningen</b> kan oplyse om sit regnvandsstik. En kloakmester kan spore, hvor de private nedløb ender.</p>
+    <blockquote>Findes der en sag om nedsivning af tagvand på [byggeadresse]? Hvilken dokumentation skal I bruge, hvis vi ændrer tagareal eller genbruger en eksisterende faskine?</blockquote>
+  </details>
+  <details id="sporing">
+    <summary>Sporing af private afløb ved fundamentet</summary>
+    <p><b>Autoriseret kloakmestervirksomhed.</b> Vedlæg en plan med de mulige krydsninger, når du har valgt modtager. Begynd med en pris på undersøgelsen.</p>
+    <blockquote>Hvad koster det at spore de private regnvandsrør fra nedløb til brønd og videre til udløb eller faskine på [byggeadresse]? Vis rør og grene ved [mulige krydsninger] på en plan med dybder, højder i forhold til et fast punkt og usikkerhed. Markér, hvad der stadig mangler. Oplys prisen før eventuelle ekstra undersøgelser. Dette er alene en forespørgsel.</blockquote>
+  </details>
+  <details>
+    <summary>Adgang fra vej, vejret og skel</summary>
+    <p><b>Vejmyndigheden</b> kan oplyse om vejadgang og vejbyggelinjer. Start hos kommunens vejafdeling ved en lokal vej. Privat ret til at færdes på en andens grund skal undersøges særskilt i bl.a. servitutter og aftaler. En beskikket landinspektør fastlægger et usikkert skel.</p>
+    <blockquote>Har I en godkendt adgangsplan, vejakter eller vejbyggelinjer for [byggeadresse]? Hvem er vejmyndighed for den berørte strækning?</blockquote>
+    <a href="https://www.tinglysning.dk/" target="_blank" rel="noopener noreferrer">Søg efter tinglyste rettigheder</a>
+  </details>
+  <details>
+    <summary>Lokalplan og beskyttede træer</summary>
+    <p><b>Kommunens planafdeling</b> kan forklare lokalplan og kortbilag. For en tidligere afgørelse skal du bruge sagens nummer hos kommunen. Afklar hvilket træ og hvilke vilkår den gælder.</p>
+    <blockquote>Hvilke bestemmelser og kortbilag gælder for træerne ved [byggeadresse]? Kan jeg få den relevante afgørelse med kort og vilkår?</blockquote>
+  </details>
+  <details>
+    <summary>Selve byggeansøgningen</summary>
+    <p><b>Byg og Miljø.</b> Brug den officielle ansøgningsløsning. Afklar fuldmagt, hvis en anden skal søge for dig. En forespørgsel om gamle tegninger opretter ingen byggeansøgning.</p>
+    <a href="https://www.bygogmiljoe.dk/" target="_blank" rel="noopener noreferrer">Åbn Byg og Miljø</a>
+  </details>
+  <p>Tilpas teksten i den officielle løsning. Brug sikker post til personoplysninger. Herfra bliver intet sendt.</p>
+  <a href="https://www.borger.dk/hjaelp-og-vejledning/hvad-har-du-brug-for-hjaelp-til/digital-post/Post" target="_blank" rel="noopener noreferrer">Sådan bruger du Digital Post</a>
+</section>
+
   </div>
 </section>
 
@@ -590,10 +669,10 @@
     <details id="regnvand">
       <summary>Hvor løber regnvandet hen?</summary>
       <ul class="facts water">
-        <li><b>Ved porten</b> To flade zinkrør med den 100 mm brede side mod vejen. Røret er 50 mm dybt. Med 30 mm luft bagved er der 80 mm fra facade til rørfront, ca. 84 mm ved bøjlerne. Tragten fylder mere.</li>
-        <li><b>Mod haven</b> Vend faldet på højre rende. Før den rundt om hjørnet og ned til venstre for vinduet, set fra haven.</li>
+        <li><b>Ved porten</b> To flade nedløb i mørk zink er et ønske. Ca. 100 mm bredde og 50 mm dybde er skitsemål. En passende dansk vare og afstanden fra væggen til yderste beslag mangler at blive bekræftet.</li>
+        <li><b>Mod haven</b> Behold det venstre nedløb ved porten. Vend faldet på højre rende. Før den rundt om hjørnet og ned til venstre for vinduet, set fra haven.</li>
         <li><b>Ved indhakket</b> Lavtaget har sin egen rende og sit eget nedløb.</li>
-        <li><b>Under jorden</b> Vi undersøger, om vandet kan nedsives i en faskine.</li>
+        <li><b>Under jorden</b> Flere nedløb kan lede til samme faskine. Antal og placering af anlæg er uafklaret.</li>
         <li><b>Skal afklares</b> Placering, kapacitet, beskyttelse mod påkørsel og afløb ved kraftig regn.</li>
       </ul>
       <div class="back-topics">
@@ -660,8 +739,12 @@
       <summary>Fundament, terrændæk og gulv</summary>
       <ul class="facts">
         <li><b>Før udgravning</b> Undersøg jordens bæreevne, grundvand, frostsikring og dybden på husets og stolpens fundamenter.</li>
+        <li><b>Hvis et rør ligger i vejen</b> Få vurderet om det kan blive liggende med beskyttelse og adgang til reparation. Ellers sammenlignes et tilpasset fundament, en ændret placering og en aftalt omlægning.</li>
+        <li><b>Skal der bores?</b> BR18 §§ 342 og 350 kræver sikker fundering. Lad den projekterende vurdere, hvad der mangler om jorden lige her. Antallet af boringer i priseksemplet er ikke et fast krav.</li>
         <li><b>Gulvet</b> Afstem trin ved bryggers, portens bundtætning og afvanding med det færdige gulv inklusive epoxy.</li>
-        <li><b>Åben beregning</b> Fundament, kapillarbrydende lag, isolering, fugt- og radonsikring, beton, armering og punktlaster fra maskiner.</li>
+        <li><b>Under væggene</b> Vis bredde og dybde i et snit for hver del. Dybden fra det færdige terræn ved væggen til fundamentets underside er endnu ukendt.</li>
+        <li><b>Under stolperne</b> Beregn understøtning ved port og kip. Undersøg, om den eksisterende stolpes fundament ved huset ligger i vejen.</li>
+        <li><b>Under gulvet</b> Fastlæg tykkelsen af beton, isolering og kapillarbrydende lag. Vis armering, fugt- og radonsikring og gennemføringer. Kontrollér belastningen fra maskinerne særskilt.</li>
       </ul>
       <a href="#ledninger">Se hvad der skal findes i jorden</a>
       <div class="back-topics">
@@ -673,10 +756,16 @@
     <details id="ledninger">
       <summary>Eksisterende stikledninger under og ved garagen</summary>
       <ul class="facts">
-        <li><b>Mulig konflikt</b> Kortet viser et regnvandsstik nær garagen. Det faktiske forløb og dybden er uafklarede.</li>
+        <li><b>1 · Ved stolpen under kippen</b> Se fra vejen mod huset. Til højre for husets højre facadehjørne krydser det tegnede rør garagens bagvæg. Det går ind over et hjørne af stolpens plads på skitse C. Få denne del sporet først.</li>
+        <li><b>2 · Ved trappen</b> Røret krydser den indrykkede venstre garagevæg lige til venstre for bryggersdøren. Det fortsætter under det planlagte gulv foran døren. Tjek også trappestolpens fundament og nedløb.</li>
+        <li><b>Ved husets højre hjørne</b> En kort sidegren ligger tæt på bagvæggen. Den gamle tegning viser et vindue, hvor bryggersdøren er i dag. Tegningen kan ikke bruges til at grave efter.</li>
+        <li><b>Ved vejen</b> En tilslutning er markeret ud for den gamle bilplads. Tegningen viser ikke ruten videre ind på grunden.</li>
+        <li><b>Ved porten</b> Set fra vejen ligger det kortlagte regnvandsstik til venstre for garagen i skitse C. Dybden og en eventuel privat fortsættelse er ukendte.</li>
         <li><b>Spor hver forsyning</b> El og ladekabel, vand, fjernvarme, spildevand, regnvand samt eventuelt fiber og tele. Sammenhold ledningsejernes oplysninger med private tegninger og sporing på stedet.</li>
-        <li><b>Før gravning</b> Private stik kan mangle i Ledningsejerregistret. Få placering og dybde på samme plan som fundamenter, udgravning og adgang til reparation. Markér eksisterende, omlagte og nye ledninger hver for sig.</li>
+        <li><b>Før gravning</b> Den, der graver, skal afklare sin pligt til at spørge i Ledningsejerregistret (LER). Indhent de nødvendige svar for hele graveområdet, og følg ledningsejernes anvisninger. Private stik kan mangle.</li>
+        <li><b>Hvor dybt?</b> Markér rør og kabler med dybde i et snit gennem hver mulig krydsning. Medtag plads til afstivning eller skrå sider i udgravningen og adgang til senere reparation.</li>
       </ul>
+      <a href="#sporing">Se, hvad kloakmesteren skal undersøge</a> · <a href="#usikkerhed">Prøv prisen på en omlægning</a>
       <div class="back-topics">
   <a href="#emner">↑ Alle emner</a>
   
@@ -684,13 +773,15 @@
 
     </details>
     <details id="faskine">
-      <summary>Faskine og nedgravning</summary>
+      <summary>Faskiner og nedgravning</summary>
       <ul class="facts">
-        <li><b>Find udløbet</b> Følg hvert eksisterende nedløb. Ældre dokumenter nævner en faskine. Placering, tilstand og nuværende tilslutning er ukendte.</li>
-        <li><b>Hvor meget vand?</b> 20 mm regn på tag C giver cirka 892 liter før tab, alene fra garagen. Den nødvendige størrelse afhænger også af jordens evne til at optage vand.</li>
+        <li><b>Hvad viser tegningerne?</b> De gamle vilkår for hus og carport henviser til faskine. Husets tegning viser fem nedløb og en regnvandsbrønd. Den viser ikke, hvor vandet ender.</li>
+        <li><b>Hvad ligger der i dag?</b> Spor hvert nedløb fra både hus og carport. De kan dele anlæg. Find placering og dybde, og kontrollér tilstand og kapacitet før genbrug eller opgravning.</li>
+        <li><b>Hvor mange nye?</b> 20 mm regn på tag C giver cirka 892 liter før tab alene fra garagen. Medregn alle tilsluttede flader pr. anlæg. Flere kassetter kan tilsammen udgøre én faskine.</li>
+        <li><b>Hvis noget skal væk</b> Sammenhold placeringen med fundament og udgravning. Sørg for, at huset stadig kan komme af med regnvandet under arbejdet.</li>
         <li><b>Før nedgravning</b> Undersøg nedsivning, grundvand, rørfald, afstande, jorddække og trafiklast. Vis sandfang, rensning og hvor vandet løber hen ved skybrud. Indhent nødvendig tilladelse før etablering.</li>
       </ul>
-      <a href="#regnvand">Se nedløbene</a>
+      <a href="#regnvand">Se nedløbene</a> · <a href="#usikkerhed">Regn på nye og gamle faskiner</a>
       <div class="back-topics">
   <a href="#emner">↑ Alle emner</a>
   
@@ -891,11 +982,12 @@
     <header class="section-heading">
       <p class="eyebrow">Budget · 17. december 2026 · inkl. moms</p>
       <h2 id="cost-heading">Hvad koster garagen?</h2>
-      <p>Her er priseksempler og åbne poster fra ansøgning til færdigt værksted. Den samlede pris vises først, når alle poster er afklaret.</p>
+      <p>Brug listen til at gennemgå et tilbud. En åben post er et spørgsmål. Tjek først, om du har brug for arbejdet, og om det er med i prisen. Et priseksempel er hverken et krav eller et tilbud.</p>
+      <p><a href="#grundtjek">Tjek jorden</a> før du regner med en fast pris. Omlægning af ledninger kan koste ekstra.</p>
     </header>
     <div class="budget-switch" role="group" aria-label="Vælg budget" hidden>
       
-        <button type="button" aria-controls="budget-build" aria-pressed="true">Byggeri · 94</button>
+        <button type="button" aria-controls="budget-build" aria-pressed="true">Byggeri · 97</button>
       
         <button type="button" aria-controls="budget-annual" aria-pressed="false">Årlig drift · 13</button>
       
@@ -905,15 +997,16 @@
       <div id="budget-build" class="cost-grid">
         <aside aria-label="Byggeri">
           <div class="cost-totals" aria-live="polite" aria-atomic="true">
-            <h3>Byggeri · 94 poster</h3>
+            <h3>Byggeri · 97 poster</h3>
             <p class="cost-headline">Samlet pris åben</p>
-            <p class="cost-status">69 poster mangler en pris.</p>
+            <p class="cost-status">74 poster mangler en pris.</p>
             <div class="cost-partial" hidden>
               <p class="cost-label"></p>
               <strong class="cost-value"></strong>
             </div>
           </div>
           
+            <button type="button" class="show-risk" aria-controls="usikkerhed" hidden>Kendte usikkerheder</button>
             <details class="cost-context">
               <summary>Hvad koster en lignende garage?</summary>
               <p>ByggeriBudget angiver 330.000–500.000 kr. for en enkel, isoleret trægarage på ca. 50 m² med opførelse, fundament, gulv, tag og standardport.</p>
@@ -923,26 +1016,68 @@
           <button type="button" class="clear-costs" hidden>Gendan priseksempler</button>
         </aside>
         <div class="cost-list">
+          <details class="uncertainty" id="usikkerhed" hidden>
+  <summary>Kendte usikkerheder · Hvad nu hvis?</summary>
+  <p>Sæt flueben ved det, du vil regne på. Slå “Vis” fra for at fjerne en post fra både listen og regnestykket. Grundbudgettet er uændret.</p>
+  <details class="removed-risks" hidden>
+    <summary></summary>
+    <div></div>
+  </details>
+  <div class="risk-list"></div>
+  <template class="risk-template">
+    <div class="risk">
+      <label class="risk-pick"><input type="checkbox" autocomplete="off"><span></span></label>
+      <span class="risk-note"></span>
+      <label class="risk-visible"><input type="checkbox" role="switch" checked autocomplete="off">Vis</label>
+      <div class="risk-fields" hidden>
+        <p></p>
+        <div class="risk-pricing">
+          <label hidden><span></span><input type="text" inputmode="numeric" maxlength="3" autocomplete="off"></label>
+          <select autocomplete="off"></select>
+        </div>
+        <div class="risk-length" hidden>
+          <label>Ekstra kloakrør i meter<input type="text" inputmode="decimal" maxlength="6" autocomplete="off"></label>
+          <p>Kun det nye rør i jorden. Tilslutning, afkobling og ny belægning mangler. Brug dit eget skøn for en komplet omlægning.</p>
+        </div>
+        <div class="risk-range">
+          <label><span>Lavt beløb i kr.</span><input type="text" inputmode="numeric" maxlength="11" autocomplete="off"></label>
+          <label><span>Højt beløb i kr.</span><input type="text" inputmode="numeric" maxlength="11" placeholder="Valgfrit" autocomplete="off"></label>
+        </div>
+        <span class="risk-error" hidden></span>
+      </div>
+    </div>
+  </template>
+  <label class="add-risk">Tilføj en anden åben byggepost
+    <select autocomplete="off"></select>
+  </label>
+  <p>Brug ét beløb eller et interval inkl. moms. Tæl et samlet tilbud én gang. Dine valg og tal gælder kun i denne fane, indtil du genindlæser siden.</p>
+  <div class="risk-result" role="status" aria-atomic="true"></div>
+  <p>En særskilt reserve i SLUT-05 dækker merudgiften først. Åbne poster forbliver åbne, indtil de får en pris i budgettet.</p>
+  <button type="button" class="reset-risk">Ryd scenariet</button>
+</details>
+
           <div class="cost-search" hidden>
             <input type="search" aria-label="Søg i byggeri" placeholder="Find fx fundament, lader eller tag" autocomplete="off">
             <button type="button">Ryd søgning</button>
           </div>
-          <p class="cost-help">Åbn et fag for at se priser og omfang. Tjek om montage er med i hver pris. Dine tal bliver i fanen og forsvinder ved genindlæsning.</p>
+          <p class="cost-help">Åbn et fag for at se, hvad du skal tjekke før køb. Vælg “Indgår i en anden post” for arbejde i et samlet tilbud. Dine tal bliver i fanen og forsvinder ved genindlæsning.</p>
           <p class="cost-empty" role="status" hidden>Ingen poster i denne visning. Prøv et andet ord.</p>
           
             <details class="cost-group">
-              <summary><span class="cost-name">Rådgivning og byggetilladelse</span><span class="cost-count">6 åbne</span></summary>
+              <summary><span class="cost-name">Rådgivning og byggetilladelse</span><span class="cost-count">10 åbne</span></summary>
               <p class="group-value" hidden></p>
               
                 <div class="cost-row" data-line="SAG-01">
                   <div class="line-name"><span>SAG-01</span> <b>Skelpåvisning</b></div>
-                  <p id="note-SAG-01">Landinspektør. Husetspapirer, prisinterval for påvisning. Afklar vejret separat.</p>
+                  <div class="cost-advice" data-purpose="check" id="advice-SAG-01"><strong>Afklar først</strong> Hvis der er tvivl om skellets placering, skal en beskikket landinspektør fastlægge det. Hegnet kan stå forskudt.</div>
+                  <p id="note-SAG-01">Skellet er grænsen for din grund. Husetspapirers priseksempel dækker skelpåvisning. Aftal om afsætning af garagen er med.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Skelpåvisning · prisgrundlag" aria-describedby="note-SAG-01" autocomplete="off">
+                    <select aria-label="Skelpåvisning · prisgrundlag" aria-describedby="advice-SAG-01 note-SAG-01" autocomplete="off">
                       
-                        <option value="5000" data-high="15000" selected>Skel · 5.000–15.000 kr.</option>
+                        <option value="5000" data-high="15000">Eksempel, skel · 5.000–15.000 kr.</option>
                       
-                      <option value="open">Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -951,22 +1086,24 @@
                     <select class="covered-by" aria-label="Skelpåvisning · dækket af" autocomplete="off" hidden></select>
                     <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
                   </div>
-                  <noscript>Skel · 5.000–15.000 kr. </noscript>
+                  <noscript>Mangler pris. Eksempel, skel · 5.000–15.000 kr. </noscript>
                 </div>
               
                 <div class="cost-row" data-line="SAG-02">
-                  <div class="line-name"><span>SAG-02</span> <b>Opmåling, koter og afsætning</b></div>
-                  <p id="note-SAG-02">Mål hus, grund, vej og terræn. Afsæt fundamentet og kontrollér højder.</p>
+                  <div class="line-name"><span>SAG-02</span> <b>Egne mål af hus og terræn</b></div>
+                  <div class="cost-advice" data-purpose="self" id="advice-SAG-02"><strong>Det kan du selv</strong> Brug dine egne mål til skitsen. Vælg 0 kr., hvis det kan klares med dit målebånd og din laser.</div>
+                  <p id="note-SAG-02">En kote er en højde i forhold til et fast nulpunkt. Afsætning af fundamentet og en eventuel attest har egne poster længere nede.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Opmåling, koter og afsætning · prisgrundlag" aria-describedby="note-SAG-02" autocomplete="off">
+                    <select aria-label="Egne mål af hus og terræn · prisgrundlag" aria-describedby="advice-SAG-02 note-SAG-02" autocomplete="off">
                       
-                      <option value="open" selected>Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      <option value="self">Klarer selv · 0 kr.</option>
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
                     </select>
-                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Opmåling, koter og afsætning · eget beløb i hele kroner" placeholder="Hele kr." hidden>
-                    <select class="covered-by" aria-label="Opmåling, koter og afsætning · dækket af" autocomplete="off" hidden></select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Egne mål af hus og terræn · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Egne mål af hus og terræn · dækket af" autocomplete="off" hidden></select>
                     <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
                   </div>
                   <noscript>Mangler pris. </noscript>
@@ -974,13 +1111,15 @@
               
                 <div class="cost-row" data-line="SAG-03">
                   <div class="line-name"><span>SAG-03</span> <b>Geoteknik og grundvand</b></div>
-                  <p id="note-SAG-03">Husetspapirer, eksempel med én til to boringer ved en tilbygning. Aftal rapport og funderingsråd.</p>
+                  <div class="cost-advice" data-purpose="check" id="advice-SAG-03"><strong>Afklar først</strong> Få den, der beregner fundamentet, til at vurdere eksisterende data. Bed kun om pris på de undersøgelser og den dokumentation, der mangler.</div>
+                  <p id="note-SAG-03">BR18 §§ 342 og 350 handler om sikker fundering. Husetspapirers eksempel med én til to boringer gælder en tilbygning. Antal og pris for garagen er åbne.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Geoteknik og grundvand · prisgrundlag" aria-describedby="note-SAG-03" autocomplete="off">
+                    <select aria-label="Geoteknik og grundvand · prisgrundlag" aria-describedby="advice-SAG-03 note-SAG-03" autocomplete="off">
                       
-                        <option value="6500" data-high="11000" selected>Geoteknik · 6.500–11.000 kr.</option>
+                        <option value="6500" data-high="11000">Eksempel, jord · 6.500–11.000 kr.</option>
                       
-                      <option value="open">Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -989,22 +1128,24 @@
                     <select class="covered-by" aria-label="Geoteknik og grundvand · dækket af" autocomplete="off" hidden></select>
                     <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
                   </div>
-                  <noscript>Geoteknik · 6.500–11.000 kr. </noscript>
+                  <noscript>Mangler pris. Eksempel, jord · 6.500–11.000 kr. </noscript>
                 </div>
               
                 <div class="cost-row" data-line="SAG-04">
-                  <div class="line-name"><span>SAG-04</span> <b>Servitutter, vejret og træer</b></div>
-                  <p id="note-SAG-04">Akter, kort, rettigheder, eventuel juridisk bistand og vurdering af bevaringskrav.</p>
+                  <div class="line-name"><span>SAG-04</span> <b>Servitutter, ret til adgang og beskyttede træer</b></div>
+                  <div class="cost-advice" data-purpose="check" id="advice-SAG-04"><strong>Afklar først</strong> Du kan gennemgå papirerne med byggelederen. Betal kun for manglende bilag eller konkret hjælp, hvis en rettighed er uklar.</div>
+                  <p id="note-SAG-04">Tjek tinglyste regler for grunden, hvem der må bruge adgangsvejen, og hvilke træer kommunen har beskyttet. Selve fældningen står i PL-04.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Servitutter, vejret og træer · prisgrundlag" aria-describedby="note-SAG-04" autocomplete="off">
+                    <select aria-label="Servitutter, ret til adgang og beskyttede træer · prisgrundlag" aria-describedby="advice-SAG-04 note-SAG-04" autocomplete="off">
                       
-                      <option value="open" selected>Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
                     </select>
-                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Servitutter, vejret og træer · eget beløb i hele kroner" placeholder="Hele kr." hidden>
-                    <select class="covered-by" aria-label="Servitutter, vejret og træer · dækket af" autocomplete="off" hidden></select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Servitutter, ret til adgang og beskyttede træer · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Servitutter, ret til adgang og beskyttede træer · dækket af" autocomplete="off" hidden></select>
                     <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
                   </div>
                   <noscript>Mangler pris. </noscript>
@@ -1012,13 +1153,15 @@
               
                 <div class="cost-row" data-line="SAG-05">
                   <div class="line-name"><span>SAG-05</span> <b>Tegninger og byggeansøgning</b></div>
+                  <div class="cost-advice" data-purpose="offer" id="advice-SAG-05"><strong>Tjek tilbuddet</strong> Du kan selv søge eller lade byggelederen stå for det med fuldmagt. Tjek hvad hans pris dækker, før du køber en ansøgningspakke.</div>
                   <p id="note-SAG-05">Husetspapirer, garageeksempel med scanning, ansøgning, kommunens svar, færdigmelding og BBR. Kommunens gebyr, dispensation og arbejdstegninger ligger udenfor.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Tegninger og byggeansøgning · prisgrundlag" aria-describedby="note-SAG-05" autocomplete="off">
+                    <select aria-label="Tegninger og byggeansøgning · prisgrundlag" aria-describedby="advice-SAG-05 note-SAG-05" autocomplete="off">
                       
                         <option value="9895" data-high="9895" selected>Ansøgningspakke · 9.895 kr.</option>
                       
-                      <option value="open">Mangler pris</option>
+                      <option value="open">Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -1032,13 +1175,15 @@
               
                 <div class="cost-row" data-line="SAG-06">
                   <div class="line-name"><span>SAG-06</span> <b>Statik og lastveje</b></div>
+                  <div class="cost-advice" data-purpose="offer" id="advice-SAG-06"><strong>Tjek tilbuddet</strong> Få den projekterende til at vise, hvordan vægten føres fra tag til jord. Træk beregninger fra, som leverandøren allerede leverer.</div>
                   <p id="note-SAG-06">Husetspapirer, enkel garage med opmåling og beregningsgrundlag. Afklar omfang og modregn fælles opmåling.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Statik og lastveje · prisgrundlag" aria-describedby="note-SAG-06" autocomplete="off">
+                    <select aria-label="Statik og lastveje · prisgrundlag" aria-describedby="advice-SAG-06 note-SAG-06" autocomplete="off">
                       
                         <option value="8990" data-high="8990" selected>Enkel statik · 8.990 kr.</option>
                       
-                      <option value="open">Mangler pris</option>
+                      <option value="open">Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -1052,11 +1197,13 @@
               
                 <div class="cost-row" data-line="SAG-07">
                   <div class="line-name"><span>SAG-07</span> <b>Brand og energi</b></div>
+                  <div class="cost-advice" data-purpose="check" id="advice-SAG-07"><strong>Afklar først</strong> Få afklaret kravene for en opvarmet garage ved huset. Spørg først, hvilke beregninger ansøgeren allerede leverer.</div>
                   <p id="note-SAG-07">Klassifikation, brandadskillelse, fugt, varmetab, ventilation, eventuel klimaberegning og certificeret kontrol.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Brand og energi · prisgrundlag" aria-describedby="note-SAG-07" autocomplete="off">
+                    <select aria-label="Brand og energi · prisgrundlag" aria-describedby="advice-SAG-07 note-SAG-07" autocomplete="off">
                       
-                      <option value="open" selected>Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -1070,11 +1217,13 @@
               
                 <div class="cost-row" data-line="SAG-08">
                   <div class="line-name"><span>SAG-08</span> <b>Udførelsestegninger og tilsyn</b></div>
+                  <div class="cost-advice" data-purpose="offer" id="advice-SAG-08"><strong>Tjek tilbuddet</strong> Bed byggelederen skelne mellem tegninger til kommunen og de detaljer, håndværkerne bygger efter.</div>
                   <p id="note-SAG-08">Detaljer, fagkoordinering, udbud, byggeledelse og kontrol før lukning. Hold kun ekstra rådgivning her.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Udførelsestegninger og tilsyn · prisgrundlag" aria-describedby="note-SAG-08" autocomplete="off">
+                    <select aria-label="Udførelsestegninger og tilsyn · prisgrundlag" aria-describedby="advice-SAG-08 note-SAG-08" autocomplete="off">
                       
-                      <option value="open" selected>Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -1088,15 +1237,17 @@
               
                 <div class="cost-row" data-line="SAG-09">
                   <div class="line-name"><span>SAG-09</span> <b>Kommunale gebyrer</b></div>
+                  <div class="cost-advice" data-purpose="check" id="advice-SAG-09"><strong>Afklar først</strong> Brug kommunens takst for sagen. Gebyret afhænger af behandlingen og er adskilt fra rådgiverens honorar.</div>
                   <p id="note-SAG-09">Afklar dato og klassifikation. Eksempler på lokale satser for en byggesag. Fra 2027 gælder 410 kr./time for øvrige ansøgninger, fx integreret byggeri. Vælg kun én ordning.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Kommunale gebyrer · prisgrundlag" aria-describedby="note-SAG-09" autocomplete="off">
+                    <select aria-label="Kommunale gebyrer · prisgrundlag" aria-describedby="advice-SAG-09 note-SAG-09" autocomplete="off">
                       
                         <option value="1230" data-high="1230">2026 · 1.230 kr.</option>
                       
                         <option value="1263" data-high="1263">2027, separat · 1.263 kr.</option>
                       
-                      <option value="open" selected>Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -1110,13 +1261,15 @@
               
                 <div class="cost-row" data-line="SAG-10">
                   <div class="line-name"><span>SAG-10</span> <b>Dispensation og helhedsvurdering</b></div>
+                  <div class="cost-advice" data-purpose="extra" id="advice-SAG-10"><strong>Kun ved behov</strong> Afklar først om projektet afviger fra reglerne. Betal kun ekstra, hvis ansøgerens aftale ikke dækker begrundelsen.</div>
                   <p id="note-SAG-10">Afklar forhåndsdialog, lokalplan og naboer. Husetspapirer angiver et rådgivertillæg, hvis det bliver nødvendigt.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Dispensation og helhedsvurdering · prisgrundlag" aria-describedby="note-SAG-10" autocomplete="off">
+                    <select aria-label="Dispensation og helhedsvurdering · prisgrundlag" aria-describedby="advice-SAG-10 note-SAG-10" autocomplete="off">
                       
                         <option value="1995" data-high="1995">Rådgivertillæg · 1.995 kr.</option>
                       
-                      <option value="open" selected>Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -1128,6 +1281,46 @@
                   <noscript>Mangler pris. Rådgivertillæg · 1.995 kr. </noscript>
                 </div>
               
+                <div class="cost-row" data-line="SAG-11">
+                  <div class="line-name"><span>SAG-11</span> <b>Afsætning af fundamentet</b></div>
+                  <div class="cost-advice" data-purpose="offer" id="advice-SAG-11"><strong>Tjek tilbuddet</strong> Spørg betonentreprenøren, hvem der markerer og kontrollerer hjørner og højder før støbning. Undgå dobbelt betaling med SAG-01.</div>
+                  <p id="note-SAG-11">Afsætning betyder at markere på grunden, hvor garagens hjørner skal ligge, og hvor højt der skal støbes. Kontrollér placeringen mod skel og hus.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Afsætning af fundamentet · prisgrundlag" aria-describedby="advice-SAG-11 note-SAG-11" autocomplete="off">
+                      
+                      <option value="open" selected>Ikke afklaret</option>
+                      
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Afsætning af fundamentet · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Afsætning af fundamentet · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="SAG-12">
+                  <div class="line-name"><span>SAG-12</span> <b>Eventuel landinspektørattest</b></div>
+                  <div class="cost-advice" data-purpose="extra" id="advice-SAG-12"><strong>Kun ved behov</strong> Se efter et konkret vilkår fra kommunen. Tjek derefter om landinspektørens pris allerede omfatter attesten.</div>
+                  <p id="note-SAG-12">Kommunen kan efter BR18 § 10, stk. 8 kræve en landinspektørs bekræftelse af grundens størrelse eller byggeriets afsætning. Intet konkret krav er påvist her.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Eventuel landinspektørattest · prisgrundlag" aria-describedby="advice-SAG-12 note-SAG-12" autocomplete="off">
+                      
+                      <option value="open" selected>Ikke afklaret</option>
+                      
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Eventuel landinspektørattest · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Eventuel landinspektørattest · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. </noscript>
+                </div>
+              
             </details>
           
             <details class="cost-group">
@@ -1136,11 +1329,13 @@
               
                 <div class="cost-row" data-line="PL-01">
                   <div class="line-name"><span>PL-01</span> <b>Miljø og byggeaffald</b></div>
+                  <div class="cost-advice" data-purpose="check" id="advice-PL-01"><strong>Afklar først</strong> Afklar affaldstype og omfang før carporten rives ned. Bestil målrettede prøver, hvis materialerne giver anledning til det.</div>
                   <p id="note-PL-01">Screening, prøver, anmeldelse og eventuel sanering før nedrivning.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Miljø og byggeaffald · prisgrundlag" aria-describedby="note-PL-01" autocomplete="off">
+                    <select aria-label="Miljø og byggeaffald · prisgrundlag" aria-describedby="advice-PL-01 note-PL-01" autocomplete="off">
                       
-                      <option value="open" selected>Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -1154,13 +1349,15 @@
               
                 <div class="cost-row" data-line="PL-02">
                   <div class="line-name"><span>PL-02</span> <b>Nedrivning af carport</b></div>
+                  <div class="cost-advice" data-purpose="offer" id="advice-PL-02"><strong>Tjek tilbuddet</strong> Bed om pris på at fjerne carporten efter frakobling af el. Få skrevet ind, hvad der bliver tilbage i jorden.</div>
                   <p id="note-PL-02">BygEntreprise, interval for en mindre carport. Afklar hvad der følger med af fundament og affald.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Nedrivning af carport · prisgrundlag" aria-describedby="note-PL-02" autocomplete="off">
+                    <select aria-label="Nedrivning af carport · prisgrundlag" aria-describedby="advice-PL-02 note-PL-02" autocomplete="off">
                       
                         <option value="5000" data-high="20000" selected>Nedrivning · 5.000–20.000 kr.</option>
                       
-                      <option value="open">Mangler pris</option>
+                      <option value="open">Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -1174,11 +1371,13 @@
               
                 <div class="cost-row" data-line="PL-03">
                   <div class="line-name"><span>PL-03</span> <b>Rester af fundament og affald</b></div>
+                  <div class="cost-advice" data-purpose="extra" id="advice-PL-03"><strong>Kun ved behov</strong> Brug kun posten til det, der er tilbage efter PL-02. Tjek også om jordentreprenøren fjerner det.</div>
                   <p id="note-PL-03">Optagning, sortering, containere, transport og modtagegebyrer ud over nedrivningsprisen.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Rester af fundament og affald · prisgrundlag" aria-describedby="note-PL-03" autocomplete="off">
+                    <select aria-label="Rester af fundament og affald · prisgrundlag" aria-describedby="advice-PL-03 note-PL-03" autocomplete="off">
                       
-                      <option value="open" selected>Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -1192,13 +1391,15 @@
               
                 <div class="cost-row" data-line="PL-04">
                   <div class="line-name"><span>PL-04</span> <b>Fældning af tre træer</b></div>
+                  <div class="cost-advice" data-purpose="check" id="advice-PL-04"><strong>Afklar først</strong> Sammenhold træerne med afgørelse, skel og ejerforhold, før du bestiller fældning.</div>
                   <p id="note-PL-04">Total Træfældning, eksempel med tre træer ved bygning og bortkørsel af grene. Tilladelse og adgang afklares først.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Fældning af tre træer · prisgrundlag" aria-describedby="note-PL-04" autocomplete="off">
+                    <select aria-label="Fældning af tre træer · prisgrundlag" aria-describedby="advice-PL-04 note-PL-04" autocomplete="off">
                       
                         <option value="4750" data-high="4750" selected>Tre træer · 4.750 kr.</option>
                       
-                      <option value="open">Mangler pris</option>
+                      <option value="open">Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -1212,11 +1413,13 @@
               
                 <div class="cost-row" data-line="PL-05">
                   <div class="line-name"><span>PL-05</span> <b>Adgang og afskærmning</b></div>
+                  <div class="cost-advice" data-purpose="offer" id="advice-PL-05"><strong>Tjek tilbuddet</strong> Aftal med byggelederen, hvordan naboerne fortsat kan komme forbi. Tjek om afskærmning er med i byggepladsprisen.</div>
                   <p id="note-PL-05">Værn om indgang, facade, stakit, naboareal og lygtepæl. Hold adgang fri under arbejdet.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Adgang og afskærmning · prisgrundlag" aria-describedby="note-PL-05" autocomplete="off">
+                    <select aria-label="Adgang og afskærmning · prisgrundlag" aria-describedby="advice-PL-05 note-PL-05" autocomplete="off">
                       
-                      <option value="open" selected>Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -1230,11 +1433,13 @@
               
                 <div class="cost-row" data-line="PL-06">
                   <div class="line-name"><span>PL-06</span> <b>Midlertidig drift</b></div>
+                  <div class="cost-advice" data-purpose="offer" id="advice-PL-06"><strong>Tjek tilbuddet</strong> Afklar hvilke faciliteter håndværkerne kan bruge på stedet, og hvad de ellers fakturerer.</div>
                   <p id="note-PL-06">Byggestrøm, vand, skur, toilet, midlertidigt afløb, afdækning, udtørring og vinterarbejde.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Midlertidig drift · prisgrundlag" aria-describedby="note-PL-06" autocomplete="off">
+                    <select aria-label="Midlertidig drift · prisgrundlag" aria-describedby="advice-PL-06 note-PL-06" autocomplete="off">
                       
-                      <option value="open" selected>Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -1248,11 +1453,13 @@
               
                 <div class="cost-row" data-line="PL-07">
                   <div class="line-name"><span>PL-07</span> <b>Kran og leverancer</b></div>
+                  <div class="cost-advice" data-purpose="offer" id="advice-PL-07"><strong>Tjek tilbuddet</strong> Bed spærleverandøren oplyse, om kranen læsser af ved vejen eller løfter helt på plads.</div>
                   <p id="note-PL-07">Løft af spær og materialer, kørsel, aflæsning, oplagring og returpaller ud over fagpriserne.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Kran og leverancer · prisgrundlag" aria-describedby="note-PL-07" autocomplete="off">
+                    <select aria-label="Kran og leverancer · prisgrundlag" aria-describedby="advice-PL-07 note-PL-07" autocomplete="off">
                       
-                      <option value="open" selected>Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -1266,11 +1473,13 @@
               
                 <div class="cost-row" data-line="PL-08">
                   <div class="line-name"><span>PL-08</span> <b>Stubbe og beskyttelse af rødder</b></div>
+                  <div class="cost-advice" data-purpose="extra" id="advice-PL-08"><strong>Kun ved behov</strong> Få anlægsgartneren til at pege på berørte rødder. Spørg om stubbe er med i PL-04.</div>
                   <p id="note-PL-08">Stubfræsning, jordfyld, bortkørsel af rester og sikring af rodzonen ved det træ, der bevares.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Stubbe og beskyttelse af rødder · prisgrundlag" aria-describedby="note-PL-08" autocomplete="off">
+                    <select aria-label="Stubbe og beskyttelse af rødder · prisgrundlag" aria-describedby="advice-PL-08 note-PL-08" autocomplete="off">
                       
-                      <option value="open" selected>Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -1284,13 +1493,15 @@
               
                 <div class="cost-row" data-line="PL-09">
                   <div class="line-name"><span>PL-09</span> <b>Stillads og lift</b></div>
+                  <div class="cost-advice" data-purpose="offer" id="advice-PL-09"><strong>Tjek tilbuddet</strong> Tjek først om tagfirmaet selv stiller arbejdsplatform til rådighed, og hvem der betaler ved forsinkelser.</div>
                   <p id="note-PL-09">Ballerup Tagrenovering, guidepris for stillads eller arbejdsplatform. Afklar lejeperiode og om det er med i tagprisen.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Stillads og lift · prisgrundlag" aria-describedby="note-PL-09" autocomplete="off">
+                    <select aria-label="Stillads og lift · prisgrundlag" aria-describedby="advice-PL-09 note-PL-09" autocomplete="off">
                       
                         <option value="3000" data-high="12000" selected>Arbejdsplatform · 3.000–12.000 kr.</option>
                       
-                      <option value="open">Mangler pris</option>
+                      <option value="open">Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -1310,11 +1521,13 @@
               
                 <div class="cost-row" data-line="JORD-01">
                   <div class="line-name"><span>JORD-01</span> <b>Ekstra jordarbejde</b></div>
+                  <div class="cost-advice" data-purpose="extra" id="advice-JORD-01"><strong>Kun ved behov</strong> Sammenlign jordmængden i tilbuddet med den faktiske udgravning. Medtag kun overskuddet og eventuelle særgebyrer.</div>
                   <p id="note-JORD-01">Optag belægning, jordprøver og særlige gebyrer for forurenet jord, transport og deponi ud over grundprisen i JORD-04.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Ekstra jordarbejde · prisgrundlag" aria-describedby="note-JORD-01" autocomplete="off">
+                    <select aria-label="Ekstra jordarbejde · prisgrundlag" aria-describedby="advice-JORD-01 note-JORD-01" autocomplete="off">
                       
-                      <option value="open" selected>Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -1328,11 +1541,13 @@
               
                 <div class="cost-row" data-line="JORD-02">
                   <div class="line-name"><span>JORD-02</span> <b>Særlige bundforhold og dræn</b></div>
+                  <div class="cost-advice" data-purpose="extra" id="advice-JORD-02"><strong>Kun ved behov</strong> Få årsag, mængde og enhedspris på skrift, hvis den projekterende finder blød jord eller vand i udgravningen.</div>
                   <p id="note-JORD-02">Ekstra jordudskiftning, dræn eller grundvandssænkning ud over JORD-04. Kræver jordbundsundersøgelse.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Særlige bundforhold og dræn · prisgrundlag" aria-describedby="note-JORD-02" autocomplete="off">
+                    <select aria-label="Særlige bundforhold og dræn · prisgrundlag" aria-describedby="advice-JORD-02 note-JORD-02" autocomplete="off">
                       
-                      <option value="open" selected>Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -1346,11 +1561,13 @@
               
                 <div class="cost-row" data-line="JORD-03">
                   <div class="line-name"><span>JORD-03</span> <b>Sokkel og særlige fundamenter</b></div>
+                  <div class="cost-advice" data-purpose="offer" id="advice-JORD-03"><strong>Tjek tilbuddet</strong> Sammenhold fundamentstegningen med JORD-04. Bed om særpris på de understøtninger, der falder udenfor.</div>
                   <p id="note-JORD-03">Kun tillæg ud over JORD-04. Frostsikring, punktfundamenter, sokkelisolering, fugtspærre, puds og forankring. Afklar maskinlaster.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Sokkel og særlige fundamenter · prisgrundlag" aria-describedby="note-JORD-03" autocomplete="off">
+                    <select aria-label="Sokkel og særlige fundamenter · prisgrundlag" aria-describedby="advice-JORD-03 note-JORD-03" autocomplete="off">
                       
-                      <option value="open" selected>Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -1364,13 +1581,15 @@
               
                 <div class="cost-row" data-line="JORD-04">
                   <div class="line-name"><span>JORD-04</span> <b>Fundament og isoleret terrændæk</b></div>
+                  <div class="cost-advice" data-purpose="design" id="advice-JORD-04"><strong>I tegneforslaget</strong> Bed betonfirmaet om en samlet pris fra udgravning til færdig betonplade og kontrollér den mod tegningen.</div>
                   <p id="note-JORD-04">Boligekspertise, 45 m² à 2.000–2.600 kr. Normal udgravning, jordkørsel, bundlag, isolering, armering og støbning. Kontrollér omfang, radonsikring, gennemføringer, fuger og fald.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Fundament og isoleret terrændæk · prisgrundlag" aria-describedby="note-JORD-04" autocomplete="off">
+                    <select aria-label="Fundament og isoleret terrændæk · prisgrundlag" aria-describedby="advice-JORD-04 note-JORD-04" autocomplete="off">
                       
                         <option value="90000" data-high="117000" selected>Opvarmet garage · 90.000–117.000 kr.</option>
                       
-                      <option value="open">Mangler pris</option>
+                      <option value="open">Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -1384,13 +1603,15 @@
               
                 <div class="cost-row" data-line="JORD-05">
                   <div class="line-name"><span>JORD-05</span> <b>Epoxygulv</b></div>
+                  <div class="cost-advice" data-purpose="design" id="advice-JORD-05"><strong>I tegneforslaget</strong> Der er valgt epoxy. Sørg for, at den færdige overflade er regnet med ved port og døre.</div>
                   <p id="note-JORD-05">Nivelar, priseksempel med 38,5 m² og 350–450 kr./m² for tre lag med flakes. Kontrollér nettoareal og underlag.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Epoxygulv · prisgrundlag" aria-describedby="note-JORD-05" autocomplete="off">
+                    <select aria-label="Epoxygulv · prisgrundlag" aria-describedby="advice-JORD-05 note-JORD-05" autocomplete="off">
                       
                         <option value="13475" data-high="17325" selected>Tre lag · 13.475–17.325 kr.</option>
                       
-                      <option value="open">Mangler pris</option>
+                      <option value="open">Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -1404,11 +1625,13 @@
               
                 <div class="cost-row" data-line="JORD-06">
                   <div class="line-name"><span>JORD-06</span> <b>Kanter og forbehandling</b></div>
+                  <div class="cost-advice" data-purpose="extra" id="advice-JORD-06"><strong>Kun ved behov</strong> Bed gulvfirmaet kontrollere betonen. Medtag kun behandling ud over den aftalte gulvpris.</div>
                   <p id="note-JORD-06">Ekstra slibning, fugtmåling, reparation, skridsikring og opkant ved væg og port ud over gulvtilbuddet.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Kanter og forbehandling · prisgrundlag" aria-describedby="note-JORD-06" autocomplete="off">
+                    <select aria-label="Kanter og forbehandling · prisgrundlag" aria-describedby="advice-JORD-06 note-JORD-06" autocomplete="off">
                       
-                      <option value="open" selected>Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -1423,16 +1646,18 @@
             </details>
           
             <details class="cost-group">
-              <summary><span class="cost-name">Stikledninger, regnvand og afløb</span><span class="cost-count">7 åbne</span></summary>
+              <summary><span class="cost-name">Stikledninger, regnvand og afløb</span><span class="cost-count">8 åbne</span></summary>
               <p class="group-value" hidden></p>
               
                 <div class="cost-row" data-line="VAND-01">
                   <div class="line-name"><span>VAND-01</span> <b>Påvisning af alle stik</b></div>
+                  <div class="cost-advice" data-purpose="check" id="advice-VAND-01"><strong>Afklar først</strong> Saml ledningsplaner først. Få forsyninger og private ledninger påvist i det område, hvor der skal graves.</div>
                   <p id="note-VAND-01">Ledningsoplysninger, lokalisering i dybde og plan, prøvegravning og dokumentation for el, vand, varme, kloak og data.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Påvisning af alle stik · prisgrundlag" aria-describedby="note-VAND-01" autocomplete="off">
+                    <select aria-label="Påvisning af alle stik · prisgrundlag" aria-describedby="advice-VAND-01 note-VAND-01" autocomplete="off">
                       
-                      <option value="open" selected>Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -1446,13 +1671,15 @@
               
                 <div class="cost-row" data-line="VAND-02">
                   <div class="line-name"><span>VAND-02</span> <b>TV-inspektion og sporing</b></div>
+                  <div class="cost-advice" data-purpose="extra" id="advice-VAND-02"><strong>Kun ved behov</strong> Brug sporing, når tegningerne ikke viser, hvor rørene ender. Aftal om du får placering og dybde på en plan.</div>
                   <p id="note-VAND-02">MR Varmeteknik, 675 kr. i opstart og én time à 1.125 kr. Ekstra timer, spuling og påvisning i jorden ligger udenfor.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="TV-inspektion og sporing · prisgrundlag" aria-describedby="note-VAND-02" autocomplete="off">
+                    <select aria-label="TV-inspektion og sporing · prisgrundlag" aria-describedby="advice-VAND-02 note-VAND-02" autocomplete="off">
                       
                         <option value="1800" data-high="1800" selected>Én time · 1.800 kr.</option>
                       
-                      <option value="open">Mangler pris</option>
+                      <option value="open">Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -1466,11 +1693,13 @@
               
                 <div class="cost-row" data-line="VAND-03">
                   <div class="line-name"><span>VAND-03</span> <b>Ledningsomlægning</b></div>
-                  <p id="note-VAND-03">Beskyt eller flyt berørte stik og brønde under garagen. Afklar forsyningernes arbejde og rådighedskrav.</p>
+                  <div class="cost-advice" data-purpose="extra" id="advice-VAND-03"><strong>Kun ved behov</strong> Flyt kun en ledning, hvis den faktisk er i vejen og ikke kan beskyttes. Afklar det med ledningsejeren.</div>
+                  <p id="note-VAND-03">Afklar hvilke stik og brønde der skal flyttes. Bolius og Molio Priskalk 2025 angiver 675 kr. pr. meter nyt Ø110 PVC-kloakrør i 1,5 m dyb grav inkl. gravearbejde, løn og moms. Dybden er priseksemplets forudsætning.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Ledningsomlægning · prisgrundlag" aria-describedby="note-VAND-03" autocomplete="off">
+                    <select aria-label="Ledningsomlægning · prisgrundlag" aria-describedby="advice-VAND-03 note-VAND-03" autocomplete="off">
                       
-                      <option value="open" selected>Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -1484,11 +1713,13 @@
               
                 <div class="cost-row" data-line="VAND-04">
                   <div class="line-name"><span>VAND-04</span> <b>Nedsivningsprøve og beregning</b></div>
-                  <p id="note-VAND-04">Find eventuel eksisterende faskine. Afklar tilstand, kapacitet, jord, grundvand, afstande og tilladelse.</p>
+                  <div class="cost-advice" data-purpose="check" id="advice-VAND-04"><strong>Afklar først</strong> Hvis vandet skal sive ned i jorden, så afklar med kommunen og en fagperson, hvilke prøver der mangler.</div>
+                  <p id="note-VAND-04">Spor nedløb fra hus og carport. Undersøg eventuelle faskiners tilstand og kapacitet, tilsluttede flader, jord, grundvand, afstande og tilladelse.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Nedsivningsprøve og beregning · prisgrundlag" aria-describedby="note-VAND-04" autocomplete="off">
+                    <select aria-label="Nedsivningsprøve og beregning · prisgrundlag" aria-describedby="advice-VAND-04 note-VAND-04" autocomplete="off">
                       
-                      <option value="open" selected>Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -1501,32 +1732,36 @@
                 </div>
               
                 <div class="cost-row" data-line="VAND-05">
-                  <div class="line-name"><span>VAND-05</span> <b>Regnvandsløsning</b></div>
-                  <p id="note-VAND-05">Vælg én løsning. Genbrug, omlægning, ny faskine eller godkendt tilslutning. Karls Kloakservice, ny faskine ved ca. 50 m² tag.</p>
+                  <div class="line-name"><span>VAND-05</span> <b>Nye faskiner og anden regnvandsløsning</b></div>
+                  <div class="cost-advice" data-purpose="check" id="advice-VAND-05"><strong>Afklar først</strong> Få regnet på, hvad der kan genbruges. Flere nedløb kan gå til samme anlæg.</div>
+                  <p id="note-VAND-05">Genbrug kan kombineres med nye anlæg. Brug en samlet pris for flere anlæg eller godkendt tilslutning. Karls Kloakservices eksempel gælder ét anlæg til ca. 50 m² tag. Se VAND-09 for opgravning.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Regnvandsløsning · prisgrundlag" aria-describedby="note-VAND-05" autocomplete="off">
+                    <select aria-label="Nye faskiner og anden regnvandsløsning · prisgrundlag" aria-describedby="advice-VAND-05 note-VAND-05" autocomplete="off">
                       
-                        <option value="8000" data-high="15000">Ny faskine · 8.000–15.000 kr.</option>
+                        <option value="8000" data-high="15000">Én faskine · 8.000–15.000 kr.</option>
                       
-                      <option value="open" selected>Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
                     </select>
-                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Regnvandsløsning · eget beløb i hele kroner" placeholder="Hele kr." hidden>
-                    <select class="covered-by" aria-label="Regnvandsløsning · dækket af" autocomplete="off" hidden></select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Nye faskiner og anden regnvandsløsning · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Nye faskiner og anden regnvandsløsning · dækket af" autocomplete="off" hidden></select>
                     <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
                   </div>
-                  <noscript>Mangler pris. Ny faskine · 8.000–15.000 kr. </noscript>
+                  <noscript>Mangler pris. Én faskine · 8.000–15.000 kr. </noscript>
                 </div>
               
                 <div class="cost-row" data-line="VAND-06">
                   <div class="line-name"><span>VAND-06</span> <b>Rør i jord og sandfang</b></div>
-                  <p id="note-VAND-06">Fra nedløb til valgt løsning. Brønde, overløb, terrænfald og retablering ud over faskineprisen.</p>
+                  <div class="cost-advice" data-purpose="offer" id="advice-VAND-06"><strong>Tjek tilbuddet</strong> Bed kloakmesteren markere, hvor tilbuddet på faskiner begynder og slutter.</div>
+                  <p id="note-VAND-06">Fra nedløb til hvert anlæg. Medtag kun rør, brønde, overløb, terrænfald og retablering, der mangler i øvrige priser.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Rør i jord og sandfang · prisgrundlag" aria-describedby="note-VAND-06" autocomplete="off">
+                    <select aria-label="Rør i jord og sandfang · prisgrundlag" aria-describedby="advice-VAND-06 note-VAND-06" autocomplete="off">
                       
-                      <option value="open" selected>Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -1540,11 +1775,13 @@
               
                 <div class="cost-row" data-line="VAND-07">
                   <div class="line-name"><span>VAND-07</span> <b>Vandhane og husets nedløb</b></div>
+                  <div class="cost-advice" data-purpose="extra" id="advice-VAND-07"><strong>Kun ved behov</strong> Bed VVS-firmaet kontrollere, om vandhanen kan betjenes og serviceres efter byggeriet.</div>
                   <p id="note-VAND-07">Flyt eller tilpas beslaget, frostbeskyt og hold adgang til service ved bryggersdøren.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Vandhane og husets nedløb · prisgrundlag" aria-describedby="note-VAND-07" autocomplete="off">
+                    <select aria-label="Vandhane og husets nedløb · prisgrundlag" aria-describedby="advice-VAND-07 note-VAND-07" autocomplete="off">
                       
-                      <option value="open" selected>Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -1558,17 +1795,39 @@
               
                 <div class="cost-row" data-line="VAND-08">
                   <div class="line-name"><span>VAND-08</span> <b>Vand inde og gulvafløb</b></div>
+                  <div class="cost-advice" data-purpose="choice" id="advice-VAND-08"><strong>Tilvalg</strong> Afgør behov og tilladelig afledning før støbning. Få pris på eventuelle rør under gulvet nu.</div>
                   <p id="note-VAND-08">Åbent tilvalg. Vand, vask, frostsikring, afløb, eventuelle krav til udskiller og godkendt spildevandstilslutning.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Vand inde og gulvafløb · prisgrundlag" aria-describedby="note-VAND-08" autocomplete="off">
+                    <select aria-label="Vand inde og gulvafløb · prisgrundlag" aria-describedby="advice-VAND-08 note-VAND-08" autocomplete="off">
                       
-                      <option value="open" selected>Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
                     </select>
                     <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Vand inde og gulvafløb · eget beløb i hele kroner" placeholder="Hele kr." hidden>
                     <select class="covered-by" aria-label="Vand inde og gulvafløb · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="VAND-09">
+                  <div class="line-name"><span>VAND-09</span> <b>Fjernelse af gamle faskiner</b></div>
+                  <div class="cost-advice" data-purpose="extra" id="advice-VAND-09"><strong>Kun ved behov</strong> Afklar først om eksisterende anlæg skal væk. Er fjernelsen med i VAND-05, så henvis til den pris.</div>
+                  <p id="note-VAND-09">Kun hvis nødvendigt. Afkobling, midlertidig afledning, opgravning, bortskaffelse, opfyldning, komprimering og retablering. Træk fælles jordarbejde fra, hvis det allerede er med.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Fjernelse af gamle faskiner · prisgrundlag" aria-describedby="advice-VAND-09 note-VAND-09" autocomplete="off">
+                      
+                      <option value="open" selected>Ikke afklaret</option>
+                      
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Fjernelse af gamle faskiner · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Fjernelse af gamle faskiner · dækket af" autocomplete="off" hidden></select>
                     <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
                   </div>
                   <noscript>Mangler pris. </noscript>
@@ -1582,11 +1841,13 @@
               
                 <div class="cost-row" data-line="VAEG-01">
                   <div class="line-name"><span>VAEG-01</span> <b>Bærende skelet</b></div>
+                  <div class="cost-advice" data-purpose="design" id="advice-VAEG-01"><strong>I tegneforslaget</strong> Få tømreren til at oplyse, om væggene leveres som færdige elementer. Tjek så delpriserne nedenfor.</div>
                   <p id="note-VAEG-01">Bundrem, toprem, stolper, hjørner, afstivning, beslag, forankring og montage. Tagets egne bæringer ligger under tag.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Bærende skelet · prisgrundlag" aria-describedby="note-VAEG-01" autocomplete="off">
+                    <select aria-label="Bærende skelet · prisgrundlag" aria-describedby="advice-VAEG-01 note-VAEG-01" autocomplete="off">
                       
-                      <option value="open" selected>Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -1600,11 +1861,13 @@
               
                 <div class="cost-row" data-line="VAEG-02">
                   <div class="line-name"><span>VAEG-02</span> <b>Forstærkninger ved åbninger</b></div>
+                  <div class="cost-advice" data-purpose="offer" id="advice-VAEG-02"><strong>Tjek tilbuddet</strong> Tjek om tømreren har medregnet den ekstra bæring over den brede port og omkring dørene.</div>
                   <p id="note-VAEG-02">Overliggere, stolper og understøtninger ved port, vinduer, døre, indhak og samling mod huset.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Forstærkninger ved åbninger · prisgrundlag" aria-describedby="note-VAEG-02" autocomplete="off">
+                    <select aria-label="Forstærkninger ved åbninger · prisgrundlag" aria-describedby="advice-VAEG-02 note-VAEG-02" autocomplete="off">
                       
-                      <option value="open" selected>Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -1618,13 +1881,15 @@
               
                 <div class="cost-row" data-line="VAEG-03">
                   <div class="line-name"><span>VAEG-03</span> <b>Vindgips</b></div>
+                  <div class="cost-advice" data-purpose="design" id="advice-VAEG-03"><strong>I tegneforslaget</strong> Pladen beskytter isoleringen mod vind. Brug kun denne pris, hvis væggen får netop denne vindspærre.</div>
                   <p id="note-VAEG-03">10-4, 27 plader à 170 kr. til ca. 55 m² plus spild. Kun plader.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Vindgips · prisgrundlag" aria-describedby="note-VAEG-03" autocomplete="off">
+                    <select aria-label="Vindgips · prisgrundlag" aria-describedby="advice-VAEG-03 note-VAEG-03" autocomplete="off">
                       
                         <option value="4590" data-high="4590" selected>Clima Board · 4.590 kr.</option>
                       
-                      <option value="open">Mangler pris</option>
+                      <option value="open">Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -1638,11 +1903,13 @@
               
                 <div class="cost-row" data-line="VAEG-04">
                   <div class="line-name"><span>VAEG-04</span> <b>Ventileret hulrum</b></div>
+                  <div class="cost-advice" data-purpose="offer" id="advice-VAEG-04"><strong>Tjek tilbuddet</strong> Mellemrummet bag træbeklædningen skal kunne tørre ud. Spørg om lister og tætning følger med facaden.</div>
                   <p id="note-VAEG-04">Underlag af træ eller profiler, vindspærretape, afstande, skruer og inddækninger.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Ventileret hulrum · prisgrundlag" aria-describedby="note-VAEG-04" autocomplete="off">
+                    <select aria-label="Ventileret hulrum · prisgrundlag" aria-describedby="advice-VAEG-04 note-VAEG-04" autocomplete="off">
                       
-                      <option value="open" selected>Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -1656,11 +1923,13 @@
               
                 <div class="cost-row" data-line="VAEG-05">
                   <div class="line-name"><span>VAEG-05</span> <b>Facade og hjørner</b></div>
+                  <div class="cost-advice" data-purpose="design" id="advice-VAEG-05"><strong>I tegneforslaget</strong> Få materialet afklaret med kommunen, før du bestiller træ til ydervæggene.</div>
                   <p id="note-VAEG-05">Træbeklædning, hjørner, afslutning ved sokkel, behandling og montage. Afklar materialekrav før valg.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Facade og hjørner · prisgrundlag" aria-describedby="note-VAEG-05" autocomplete="off">
+                    <select aria-label="Facade og hjørner · prisgrundlag" aria-describedby="advice-VAEG-05 note-VAEG-05" autocomplete="off">
                       
-                      <option value="open" selected>Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -1674,11 +1943,13 @@
               
                 <div class="cost-row" data-line="VAEG-06">
                   <div class="line-name"><span>VAEG-06</span> <b>Vægisolering og tætning</b></div>
+                  <div class="cost-advice" data-purpose="design" id="advice-VAEG-06"><strong>I tegneforslaget</strong> Få isolering og tætning prissat som én løsning, også hvor rør og kabler går igennem.</div>
                   <p id="note-VAEG-06">Isolering, dampspærre, tape og manchetter, installationslag samt kuldebroer ved stolper og åbninger.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Vægisolering og tætning · prisgrundlag" aria-describedby="note-VAEG-06" autocomplete="off">
+                    <select aria-label="Vægisolering og tætning · prisgrundlag" aria-describedby="advice-VAEG-06 note-VAEG-06" autocomplete="off">
                       
-                      <option value="open" selected>Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -1692,15 +1963,17 @@
               
                 <div class="cost-row" data-line="VAEG-07">
                   <div class="line-name"><span>VAEG-07</span> <b>Indvendige vægplader</b></div>
+                  <div class="cost-advice" data-purpose="choice" id="advice-VAEG-07"><strong>Tilvalg</strong> Vælg én vægopbygning til værktøjsophæng. Kontrollér brandkrav før pladevalg.</div>
                   <p id="note-VAEG-07">10-4, ca. 55 m² plus spild. Vælg skruefast gips eller OSB med ét lag gips. Kontrollér plads til alle lag.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Indvendige vægplader · prisgrundlag" aria-describedby="note-VAEG-07" autocomplete="off">
+                    <select aria-label="Indvendige vægplader · prisgrundlag" aria-describedby="advice-VAEG-07 note-VAEG-07" autocomplete="off">
                       
                         <option value="4788" data-high="4788" selected>Ultra Board · 4.788 kr.</option>
                       
                         <option value="7916" data-high="7916">OSB og gips · 7.916 kr.</option>
                       
-                      <option value="open">Mangler pris</option>
+                      <option value="open">Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -1714,11 +1987,13 @@
               
                 <div class="cost-row" data-line="VAEG-08">
                   <div class="line-name"><span>VAEG-08</span> <b>Vægmontage og finish</b></div>
+                  <div class="cost-advice" data-purpose="offer" id="advice-VAEG-08"><strong>Tjek tilbuddet</strong> Skeln mellem prisen på løse plader og en færdig, malet væg.</div>
                   <p id="note-VAEG-08">Montage af plader ude og inde. Medtag værktøjsforstærkninger, skruer, fuger, spartling, maling og lister.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Vægmontage og finish · prisgrundlag" aria-describedby="note-VAEG-08" autocomplete="off">
+                    <select aria-label="Vægmontage og finish · prisgrundlag" aria-describedby="advice-VAEG-08 note-VAEG-08" autocomplete="off">
                       
-                      <option value="open" selected>Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -1732,11 +2007,13 @@
               
                 <div class="cost-row" data-line="VAEG-09">
                   <div class="line-name"><span>VAEG-09</span> <b>Brandsikring ved huset</b></div>
+                  <div class="cost-advice" data-purpose="check" id="advice-VAEG-09"><strong>Afklar først</strong> Lad den projekterende beskrive adskillelsen mod huset. Medtag kun ekstra lag og tætninger.</div>
                   <p id="note-VAEG-09">Adskillelse, beklædning, hulrum og tætning omkring installationer ud over de øvrige vægposter.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Brandsikring ved huset · prisgrundlag" aria-describedby="note-VAEG-09" autocomplete="off">
+                    <select aria-label="Brandsikring ved huset · prisgrundlag" aria-describedby="advice-VAEG-09 note-VAEG-09" autocomplete="off">
                       
-                      <option value="open" selected>Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -1750,13 +2027,15 @@
               
                 <div class="cost-row" data-line="VAEG-10">
                   <div class="line-name"><span>VAEG-10</span> <b>Musebånd ved soklen</b></div>
+                  <div class="cost-advice" data-purpose="design" id="advice-VAEG-10"><strong>I tegneforslaget</strong> Tjek soklens åbninger med tømreren. Vælg en profil, der holder mus ude og bevarer ventilationen.</div>
                   <p id="note-VAEG-10">Prisprøve bag træfacaden, 16 stk. à 1,25 m fra Davidsen. Kun materiale. Mål de åbne stræk og tillæg overlap.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Musebånd ved soklen · prisgrundlag" aria-describedby="note-VAEG-10" autocomplete="off">
+                    <select aria-label="Musebånd ved soklen · prisgrundlag" aria-describedby="advice-VAEG-10 note-VAEG-10" autocomplete="off">
                       
                         <option value="608" data-high="608" selected>20 m · 608 kr.</option>
                       
-                      <option value="open">Mangler pris</option>
+                      <option value="open">Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -1770,11 +2049,13 @@
               
                 <div class="cost-row" data-line="VAEG-11">
                   <div class="line-name"><span>VAEG-11</span> <b>Øvrig skadedyrssikring og montage</b></div>
+                  <div class="cost-advice" data-purpose="offer" id="advice-VAEG-11"><strong>Tjek tilbuddet</strong> Sammenhold med TAG-09 og VAEG-10. Tæl kun manglende materialer og arbejdstid.</div>
                   <p id="note-VAEG-11">Montage af musebånd og fuglegitter, insektprofiler, hjørner, afslutninger og tætning ved rør og port. Kun tillæg ud over de øvrige fag.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Øvrig skadedyrssikring og montage · prisgrundlag" aria-describedby="note-VAEG-11" autocomplete="off">
+                    <select aria-label="Øvrig skadedyrssikring og montage · prisgrundlag" aria-describedby="advice-VAEG-11 note-VAEG-11" autocomplete="off">
                       
-                      <option value="open" selected>Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -1794,11 +2075,13 @@
               
                 <div class="cost-row" data-line="TAG-01">
                   <div class="line-name"><span>TAG-01</span> <b>Spær, kipbjælke og valm</b></div>
+                  <div class="cost-advice" data-purpose="design" id="advice-TAG-01"><strong>I tegneforslaget</strong> Bed spærleverandøren specificere bæringer og samlinger. Sammenhold med tømrerens montagepris.</div>
                   <p id="note-TAG-01">Bæringer, veksler, stolper, forankring, vindsikring og montage. Kontroller egenvægt ved skift af tag.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Spær, kipbjælke og valm · prisgrundlag" aria-describedby="note-TAG-01" autocomplete="off">
+                    <select aria-label="Spær, kipbjælke og valm · prisgrundlag" aria-describedby="advice-TAG-01 note-TAG-01" autocomplete="off">
                       
-                      <option value="open" selected>Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -1812,15 +2095,17 @@
               
                 <div class="cost-row" data-line="TAG-02">
                   <div class="line-name"><span>TAG-02</span> <b>Højtag med arbejdsløn</b></div>
+                  <div class="cost-advice" data-purpose="design" id="advice-TAG-02"><strong>I tegneforslaget</strong> Sammenlign samme tagareal og arbejdsløn. Afklar tilladelsen før valg af andet end røde tegl.</div>
                   <p id="note-TAG-02">Tag-priser.dk, 45 m² med lægter og undertag. Huspriser omregnet til lille tag. Lokalplanen kræver røde tegl. Stål og fibercement kræver særskilt afklaring.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Højtag med arbejdsløn · prisgrundlag" aria-describedby="note-TAG-02" autocomplete="off">
+                    <select aria-label="Højtag med arbejdsløn · prisgrundlag" aria-describedby="advice-TAG-02 note-TAG-02" autocomplete="off">
                       
                         <option value="58500" data-high="90000" selected>Tegl · 58.500–90.000 kr.</option>
                       
                         <option value="36000" data-high="54000">Stål · 36.000–54.000 kr.</option>
                       
-                      <option value="open">Mangler pris</option>
+                      <option value="open">Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -1834,11 +2119,13 @@
               
                 <div class="cost-row" data-line="TAG-03">
                   <div class="line-name"><span>TAG-03</span> <b>Valm, rygning og tilskæring</b></div>
+                  <div class="cost-advice" data-purpose="extra" id="advice-TAG-03"><strong>Kun ved behov</strong> Få tagfirmaet til at vise, om det skrå tag ved porten er med i kvadratmeterprisen.</div>
                   <p id="note-TAG-03">Ekstra for grater, specialsten, fastgørelse, små flader og spild ud over højtagets pris.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Valm, rygning og tilskæring · prisgrundlag" aria-describedby="note-TAG-03" autocomplete="off">
+                    <select aria-label="Valm, rygning og tilskæring · prisgrundlag" aria-describedby="advice-TAG-03 note-TAG-03" autocomplete="off">
                       
-                      <option value="open" selected>Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -1852,11 +2139,13 @@
               
                 <div class="cost-row" data-line="TAG-04">
                   <div class="line-name"><span>TAG-04</span> <b>Lavtag ved bryggers</b></div>
+                  <div class="cost-advice" data-purpose="design" id="advice-TAG-04"><strong>I tegneforslaget</strong> Tjek om det lille tag ved huset er med i det samlede tagtilbud, og om løsningen kan godkendes.</div>
                   <p id="note-TAG-04">Ca. 3,7 m² med 3 % fald. Bæring, fast underlag, tagpap som forslag, opkanter og tætning. Afklar med kommunen.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Lavtag ved bryggers · prisgrundlag" aria-describedby="note-TAG-04" autocomplete="off">
+                    <select aria-label="Lavtag ved bryggers · prisgrundlag" aria-describedby="advice-TAG-04 note-TAG-04" autocomplete="off">
                       
-                      <option value="open" selected>Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -1870,11 +2159,13 @@
               
                 <div class="cost-row" data-line="TAG-05">
                   <div class="line-name"><span>TAG-05</span> <b>Tagspring og husets udhæng</b></div>
+                  <div class="cost-advice" data-purpose="offer" id="advice-TAG-05"><strong>Tjek tilbuddet</strong> Bed om pris på selve overgangen mellem tagene. Hold eventuelt indgreb i huset særskilt.</div>
                   <p id="note-TAG-05">Særskilt inddækning mod huset, tæt overgang, ventilation og eventuel tilpasning ved indgangen.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Tagspring og husets udhæng · prisgrundlag" aria-describedby="note-TAG-05" autocomplete="off">
+                    <select aria-label="Tagspring og husets udhæng · prisgrundlag" aria-describedby="advice-TAG-05 note-TAG-05" autocomplete="off">
                       
-                      <option value="open" selected>Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -1888,11 +2179,13 @@
               
                 <div class="cost-row" data-line="TAG-06">
                   <div class="line-name"><span>TAG-06</span> <b>Tagisolering og tætning</b></div>
+                  <div class="cost-advice" data-purpose="design" id="advice-TAG-06"><strong>I tegneforslaget</strong> Afstem isoleringstykkelsen med den frie højde. Kontrollér, at tætning ved overgangen er med.</div>
                   <p id="note-TAG-06">Isolering, dampspærre, tape, luftspalter, ventilation og installationsrum på begge tagdele.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Tagisolering og tætning · prisgrundlag" aria-describedby="note-TAG-06" autocomplete="off">
+                    <select aria-label="Tagisolering og tætning · prisgrundlag" aria-describedby="advice-TAG-06 note-TAG-06" autocomplete="off">
                       
-                      <option value="open" selected>Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -1906,11 +2199,13 @@
               
                 <div class="cost-row" data-line="TAG-07">
                   <div class="line-name"><span>TAG-07</span> <b>Udhæng og tagfod</b></div>
+                  <div class="cost-advice" data-purpose="offer" id="advice-TAG-07"><strong>Tjek tilbuddet</strong> Bed om pris på en helt færdig tagkant, så afdækning og maling kun betales én gang.</div>
                   <p id="note-TAG-07">Stern, vindskeder, underbeklædning, drypnæser, maling og tilpasning. Fuglegitter står separat.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Udhæng og tagfod · prisgrundlag" aria-describedby="note-TAG-07" autocomplete="off">
+                    <select aria-label="Udhæng og tagfod · prisgrundlag" aria-describedby="advice-TAG-07 note-TAG-07" autocomplete="off">
                       
-                      <option value="open" selected>Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -1924,13 +2219,15 @@
               
                 <div class="cost-row" data-line="TAG-08">
                   <div class="line-name"><span>TAG-08</span> <b>Troldtekt og forskalling</b></div>
+                  <div class="cost-advice" data-purpose="choice" id="advice-TAG-08"><strong>Tilvalg</strong> Prissæt det faktiske loftareal. Afklar hvad det koster at montere pladerne under det skrå tag.</div>
                   <p id="note-TAG-08">Bygge.dk, prøve med 45 m² à 500–700 kr. monteret direkte på forskalling. Afklar forskalling, tilskæring og tillæg for skrå flader.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Troldtekt og forskalling · prisgrundlag" aria-describedby="note-TAG-08" autocomplete="off">
+                    <select aria-label="Troldtekt og forskalling · prisgrundlag" aria-describedby="advice-TAG-08 note-TAG-08" autocomplete="off">
                       
                         <option value="22500" data-high="31500" selected>Loft med montage · 22.500–31.500 kr.</option>
                       
-                      <option value="open">Mangler pris</option>
+                      <option value="open">Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -1944,13 +2241,15 @@
               
                 <div class="cost-row" data-line="TAG-09">
                   <div class="line-name"><span>TAG-09</span> <b>Ventileret fuglegitter</b></div>
+                  <div class="cost-advice" data-purpose="offer" id="advice-TAG-09"><strong>Tjek tilbuddet</strong> Undersøg om tagløsningen allerede spærrer for fugle uden at blokere luftstrømmen.</div>
                   <p id="note-TAG-09">Prisprøve ved tagfoden, 20 stk. à 1 m fra 10-4. Kun materiale. Kontrollér fri åbning og pasform til flad tegl.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Ventileret fuglegitter · prisgrundlag" aria-describedby="note-TAG-09" autocomplete="off">
+                    <select aria-label="Ventileret fuglegitter · prisgrundlag" aria-describedby="advice-TAG-09 note-TAG-09" autocomplete="off">
                       
                         <option value="340" data-high="340" selected>20 m · 340 kr.</option>
                       
-                      <option value="open">Mangler pris</option>
+                      <option value="open">Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -1970,13 +2269,15 @@
               
                 <div class="cost-row" data-line="REGN-01">
                   <div class="line-name"><span>REGN-01</span> <b>Tagrender på højtaget</b></div>
+                  <div class="cost-advice" data-purpose="design" id="advice-REGN-01"><strong>I tegneforslaget</strong> Få en opmålt pris på færdige render. Afklar om nedløb også er inkluderet.</div>
                   <p id="note-REGN-01">Ballerup Tagrenovering, eksempel med 20 m loddet zink inkl. montage à 700–1.200 kr. Afklar opmåling, hjørner, fald og rendejern.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Tagrender på højtaget · prisgrundlag" aria-describedby="note-REGN-01" autocomplete="off">
+                    <select aria-label="Tagrender på højtaget · prisgrundlag" aria-describedby="advice-REGN-01 note-REGN-01" autocomplete="off">
                       
                         <option value="14000" data-high="24000" selected>Zink, 20 m · 14.000–24.000 kr.</option>
                       
-                      <option value="open">Mangler pris</option>
+                      <option value="open">Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -1990,11 +2291,13 @@
               
                 <div class="cost-row" data-line="REGN-02">
                   <div class="line-name"><span>REGN-02</span> <b>To flade zinknedløb ved porten</b></div>
-                  <p id="note-REGN-02">Mørk zink. Ca. 100 mm bred front og 50 mm rørdybde. Pris på to rør à ca. 2,59 m med overgange, beslag, samlinger, levering og montage mangler.</p>
+                  <div class="cost-advice" data-purpose="choice" id="advice-REGN-02"><strong>Tilvalg</strong> Undersøg kapacitet og dansk leverance før valg. Tegningen viser et ønske om flade rør.</div>
+                  <p id="note-REGN-02">Ønsket form i skitsen er ca. 100 × 50 mm. Dansk vare, kapacitet og pris for to komplette nedløb med beslag, overgange, levering og montage er uafklarede.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="To flade zinknedløb ved porten · prisgrundlag" aria-describedby="note-REGN-02" autocomplete="off">
+                    <select aria-label="To flade zinknedløb ved porten · prisgrundlag" aria-describedby="advice-REGN-02 note-REGN-02" autocomplete="off">
                       
-                      <option value="open" selected>Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -2008,11 +2311,13 @@
               
                 <div class="cost-row" data-line="REGN-03">
                   <div class="line-name"><span>REGN-03</span> <b>Lavtagets egen afvanding</b></div>
+                  <div class="cost-advice" data-purpose="design" id="advice-REGN-03"><strong>I tegneforslaget</strong> Få tagfirmaet til at vise lavtagets afløb og sikre en vej for vandet, hvis afløbet stopper.</div>
                   <p id="note-REGN-03">Rende, udløb, tredje nedløb, løvfang, overløb og adgang til rensning ved indhakket.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Lavtagets egen afvanding · prisgrundlag" aria-describedby="note-REGN-03" autocomplete="off">
+                    <select aria-label="Lavtagets egen afvanding · prisgrundlag" aria-describedby="advice-REGN-03 note-REGN-03" autocomplete="off">
                       
-                      <option value="open" selected>Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -2026,11 +2331,13 @@
               
                 <div class="cost-row" data-line="REGN-04">
                   <div class="line-name"><span>REGN-04</span> <b>Alternativ ved haven</b></div>
+                  <div class="cost-advice" data-purpose="choice" id="advice-REGN-04"><strong>Tilvalg</strong> Flyttes et nedløb mod haven, så ret også antallet ved porten. Hvis begge rør er med i tilbuddet, skal du kun medtage prisforskellen.</div>
                   <p id="note-REGN-04">Kun ved ændret placering. Medtag ekstra rendehjørne, ændret fald, rør og tilslutning i stedet for det flyttede nedløb.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Alternativ ved haven · prisgrundlag" aria-describedby="note-REGN-04" autocomplete="off">
+                    <select aria-label="Alternativ ved haven · prisgrundlag" aria-describedby="advice-REGN-04 note-REGN-04" autocomplete="off">
                       
-                      <option value="open" selected>Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -2050,15 +2357,17 @@
               
                 <div class="cost-row" data-line="AAB-01">
                   <div class="line-name"><span>AAB-01</span> <b>Isoleret ledhejseport</b></div>
+                  <div class="cost-advice" data-purpose="design" id="advice-AAB-01"><strong>I tegneforslaget</strong> Sammenlign samme frie åbning med og uden glas. Tjek at porten kan åbne under spærene.</div>
                   <p id="note-AAB-01">NASSAU, 4 m. Motor, levering og montage indgår. Vælg én glastype. El og bygningsarbejde ligger særskilt.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Isoleret ledhejseport · prisgrundlag" aria-describedby="note-AAB-01" autocomplete="off">
+                    <select aria-label="Isoleret ledhejseport · prisgrundlag" aria-describedby="advice-AAB-01 note-AAB-01" autocomplete="off">
                       
                         <option value="22365" data-high="22365" selected>Uden glas · 22.365 kr.</option>
                       
                         <option value="25460" data-high="25460">Panoramaglas · 25.460 kr.</option>
                       
-                      <option value="open">Mangler pris</option>
+                      <option value="open">Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -2072,11 +2381,13 @@
               
                 <div class="cost-row" data-line="AAB-02">
                   <div class="line-name"><span>AAB-02</span> <b>Tilpasning ved port</b></div>
+                  <div class="cost-advice" data-purpose="extra" id="advice-AAB-02"><strong>Kun ved behov</strong> Få portfirmaet til at godkende åbningen før bestilling. Brug kun posten til nødvendige ændringer.</div>
                   <p id="note-AAB-02">Opmåling, ekstra karme, skinner, tætninger, sikring og overgang til indkørsel ud over portleverancen.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Tilpasning ved port · prisgrundlag" aria-describedby="note-AAB-02" autocomplete="off">
+                    <select aria-label="Tilpasning ved port · prisgrundlag" aria-describedby="advice-AAB-02 note-AAB-02" autocomplete="off">
                       
-                      <option value="open" selected>Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -2090,13 +2401,15 @@
               
                 <div class="cost-row" data-line="AAB-03">
                   <div class="line-name"><span>AAB-03</span> <b>Tre vinduer</b></div>
+                  <div class="cost-advice" data-purpose="design" id="advice-AAB-03"><strong>I tegneforslaget</strong> Tjek standardmål og plads omkring karmene med tømreren, før vinduerne bestilles.</div>
                   <p id="note-AAB-03">Outline, to på siden i 1.000 × 1.000 og ét mod haven i 1.600 × 800 mm. Prøvemål før montage. Uden montage.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Tre vinduer · prisgrundlag" aria-describedby="note-AAB-03" autocomplete="off">
+                    <select aria-label="Tre vinduer · prisgrundlag" aria-describedby="advice-AAB-03 note-AAB-03" autocomplete="off">
                       
                         <option value="20391" data-high="20391" selected>Listepris · 20.391 kr.</option>
                       
-                      <option value="open">Mangler pris</option>
+                      <option value="open">Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -2110,13 +2423,15 @@
               
                 <div class="cost-row" data-line="AAB-04">
                   <div class="line-name"><span>AAB-04</span> <b>To udvendige døre</b></div>
+                  <div class="cost-advice" data-purpose="design" id="advice-AAB-04"><strong>I tegneforslaget</strong> Kontrollér fri åbning, glas og hængselside i hver dør. Tjek om bundstykket er med.</div>
                   <p id="note-AAB-04">Outline, prøve med Vidar og Brage. Glasdør mod indgangen og havedør. Kontrollér glas, karm, åbningsretning og farve. Uden montage.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="To udvendige døre · prisgrundlag" aria-describedby="note-AAB-04" autocomplete="off">
+                    <select aria-label="To udvendige døre · prisgrundlag" aria-describedby="advice-AAB-04 note-AAB-04" autocomplete="off">
                       
                         <option value="25695" data-high="25695" selected>Listepris · 25.695 kr.</option>
                       
-                      <option value="open">Mangler pris</option>
+                      <option value="open">Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -2130,13 +2445,15 @@
               
                 <div class="cost-row" data-line="AAB-05">
                   <div class="line-name"><span>AAB-05</span> <b>Montage af tre vinduer og to døre</b></div>
+                  <div class="cost-advice" data-purpose="offer" id="advice-AAB-05"><strong>Tjek tilbuddet</strong> Betal kun særskilt for montage, hvis den mangler i elementprisen og tømrerens tilbud.</div>
                   <p id="note-AAB-05">NSF, eksempel med tre mindre vinduer, to enkeltdøre og kørsel. Satser for udskiftning, nybyggeri skal prissættes særskilt. Øvre pris med tillæg for fem elementer med trelagsglas.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Montage af tre vinduer og to døre · prisgrundlag" aria-describedby="note-AAB-05" autocomplete="off">
+                    <select aria-label="Montage af tre vinduer og to døre · prisgrundlag" aria-describedby="advice-AAB-05 note-AAB-05" autocomplete="off">
                       
                         <option value="13299" data-high="14799" selected>Standardmontage · 13.299–14.799 kr.</option>
                       
-                      <option value="open">Mangler pris</option>
+                      <option value="open">Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -2150,11 +2467,13 @@
               
                 <div class="cost-row" data-line="AAB-06">
                   <div class="line-name"><span>AAB-06</span> <b>Bryggersdør og trin</b></div>
+                  <div class="cost-advice" data-purpose="check" id="advice-AAB-06"><strong>Afklar først</strong> Undersøg om døren kan blive siddende. Afklar brandadskillelse og plads til trin før køb.</div>
                   <p id="note-AAB-06">Eksisterende åbning, eventuel branddør, lukning, tætning, niveau og trin ned til færdigt gulv.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Bryggersdør og trin · prisgrundlag" aria-describedby="note-AAB-06" autocomplete="off">
+                    <select aria-label="Bryggersdør og trin · prisgrundlag" aria-describedby="advice-AAB-06 note-AAB-06" autocomplete="off">
                       
-                      <option value="open" selected>Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -2168,11 +2487,13 @@
               
                 <div class="cost-row" data-line="AAB-07">
                   <div class="line-name"><span>AAB-07</span> <b>Tilbehør og færdiggørelse</b></div>
+                  <div class="cost-advice" data-purpose="offer" id="advice-AAB-07"><strong>Tjek tilbuddet</strong> Bed om en liste over manglende tilbehør. Sammenhold den med elementernes og tømrerens tilbud.</div>
                   <p id="note-AAB-07">Fragt, greb, låse, karme, bundstykker, opklodsning, fuger, sålbænke, false og finish ud over elementer og montage.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Tilbehør og færdiggørelse · prisgrundlag" aria-describedby="note-AAB-07" autocomplete="off">
+                    <select aria-label="Tilbehør og færdiggørelse · prisgrundlag" aria-describedby="advice-AAB-07 note-AAB-07" autocomplete="off">
                       
-                      <option value="open" selected>Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -2192,15 +2513,17 @@
               
                 <div class="cost-row" data-line="EL-01">
                   <div class="line-name"><span>EL-01</span> <b>Ny undertavle med udstyr</b></div>
+                  <div class="cost-advice" data-purpose="design" id="advice-EL-01"><strong>I tegneforslaget</strong> En separat tavle er et ønske. Lad elinstallatøren vælge udstyr efter maskiner, opladning og ledig kapacitet.</div>
                   <p id="note-EL-01">Bramtech Tavle 17. El og Belysning eller VVSplaneten, samme vare. Kun materiel. Installatøren fastlægger bestykningen.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Ny undertavle med udstyr · prisgrundlag" aria-describedby="note-EL-01" autocomplete="off">
+                    <select aria-label="Ny undertavle med udstyr · prisgrundlag" aria-describedby="advice-EL-01 note-EL-01" autocomplete="off">
                       
                         <option value="4302" data-high="4302" selected>El og Belysning · 4.302 kr.</option>
                       
                         <option value="3707" data-high="3707">VVSplaneten · 3.707 kr.</option>
                       
-                      <option value="open">Mangler pris</option>
+                      <option value="open">Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -2214,11 +2537,13 @@
               
                 <div class="cost-row" data-line="EL-02">
                   <div class="line-name"><span>EL-02</span> <b>Tavlemontage og forsyning</b></div>
+                  <div class="cost-advice" data-purpose="offer" id="advice-EL-02"><strong>Tjek tilbuddet</strong> Få en autoriseret elinstallatørvirksomhed til at prissætte den faste installation. Tjek om tavlen er med.</div>
                   <p id="note-EL-02">Hustavle, nedlæg gammel gruppe, ny forsyning, kabelgrav, indføring, jord, beskyttelse, montage, test og dokumentation.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Tavlemontage og forsyning · prisgrundlag" aria-describedby="note-EL-02" autocomplete="off">
+                    <select aria-label="Tavlemontage og forsyning · prisgrundlag" aria-describedby="advice-EL-02 note-EL-02" autocomplete="off">
                       
-                      <option value="open" selected>Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -2232,11 +2557,13 @@
               
                 <div class="cost-row" data-line="EL-03">
                   <div class="line-name"><span>EL-03</span> <b>Kapacitet og laststyring</b></div>
+                  <div class="cost-advice" data-purpose="extra" id="advice-EL-03"><strong>Kun ved behov</strong> Få beregnet samtidig belastning, før du betaler for større forsyning. Undersøg om opladningen kan reguleres.</div>
                   <p id="note-EL-03">Verificér hovedsikringer og samtidig drift. Eventuel netbetaling, større forsyning eller styring af belastning.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Kapacitet og laststyring · prisgrundlag" aria-describedby="note-EL-03" autocomplete="off">
+                    <select aria-label="Kapacitet og laststyring · prisgrundlag" aria-describedby="advice-EL-03 note-EL-03" autocomplete="off">
                       
-                      <option value="open" selected>Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -2250,13 +2577,15 @@
               
                 <div class="cost-row" data-line="EL-04">
                   <div class="line-name"><span>EL-04</span> <b>Lys og almindelige stik</b></div>
+                  <div class="cost-advice" data-purpose="offer" id="advice-EL-04"><strong>Tjek tilbuddet</strong> Brug dette som grundpris. Bed installatøren tælle lyskilder og udtag med dig.</div>
                   <p id="note-EL-04">ByggeriBudget, grundinstallation med nærliggende egnet elforsyning. Kun enkel rumbelysning og få stik.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Lys og almindelige stik · prisgrundlag" aria-describedby="note-EL-04" autocomplete="off">
+                    <select aria-label="Lys og almindelige stik · prisgrundlag" aria-describedby="advice-EL-04 note-EL-04" autocomplete="off">
                       
                         <option value="8000" data-high="20000" selected>Enkel el · 8.000–20.000 kr.</option>
                       
-                      <option value="open">Mangler pris</option>
+                      <option value="open">Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -2270,11 +2599,13 @@
               
                 <div class="cost-row" data-line="EL-05">
                   <div class="line-name"><span>EL-05</span> <b>Værkstedsstrøm og arbejdslys</b></div>
+                  <div class="cost-advice" data-purpose="design" id="advice-EL-05"><strong>I tegneforslaget</strong> Gennemgå maskinernes mærkeplader og arbejdspladser med installatøren. Fratræk udtag i EL-04.</div>
                   <p id="note-EL-05">Ekstra udtag, føringsveje, grupper til begge CNC-maskiner, printer med laser, kompressor og belysning over filebænk.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Værkstedsstrøm og arbejdslys · prisgrundlag" aria-describedby="note-EL-05" autocomplete="off">
+                    <select aria-label="Værkstedsstrøm og arbejdslys · prisgrundlag" aria-describedby="advice-EL-05 note-EL-05" autocomplete="off">
                       
-                      <option value="open" selected>Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -2288,11 +2619,13 @@
               
                 <div class="cost-row" data-line="EL-06">
                   <div class="line-name"><span>EL-06</span> <b>Udelamper og udestik</b></div>
+                  <div class="cost-advice" data-purpose="design" id="advice-EL-06"><strong>I tegneforslaget</strong> Markér lys og stik ved port og døre på elplanen. Tjek antal i installationstilbuddet.</div>
                   <p id="note-EL-06">To lamper ved porten og én ved hver sidedør. Mindst to udendørs stik og styring af lyset.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Udelamper og udestik · prisgrundlag" aria-describedby="note-EL-06" autocomplete="off">
+                    <select aria-label="Udelamper og udestik · prisgrundlag" aria-describedby="advice-EL-06 note-EL-06" autocomplete="off">
                       
-                      <option value="open" selected>Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -2306,11 +2639,13 @@
               
                 <div class="cost-row" data-line="EL-07">
                   <div class="line-name"><span>EL-07</span> <b>El til tekniske anlæg</b></div>
+                  <div class="cost-advice" data-purpose="offer" id="advice-EL-07"><strong>Tjek tilbuddet</strong> Aftal for hvert apparat, hvem der leverer kabel, tilslutter og tester.</div>
                   <p id="note-EL-07">Port, varme, ventilation, procesudsugning, betjening, nødstop og eventuelle følere. Undgå overlap med montagetilbud.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="El til tekniske anlæg · prisgrundlag" aria-describedby="note-EL-07" autocomplete="off">
+                    <select aria-label="El til tekniske anlæg · prisgrundlag" aria-describedby="advice-EL-07 note-EL-07" autocomplete="off">
                       
-                      <option value="open" selected>Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -2324,13 +2659,15 @@
               
                 <div class="cost-row" data-line="EL-08">
                   <div class="line-name"><span>EL-08</span> <b>Flytning af ladeboks</b></div>
+                  <div class="cost-advice" data-purpose="check" id="advice-EL-08"><strong>Afklar først</strong> Få ladeoperatøren til at bekræfte flytteprisen fra carport til garage før nedrivning.</div>
                   <p id="note-EL-08">Clever, samme adresse. Skift mellem bygninger kræver aftale. Koordinér nedtagning før carporten fjernes.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Flytning af ladeboks · prisgrundlag" aria-describedby="note-EL-08" autocomplete="off">
+                    <select aria-label="Flytning af ladeboks · prisgrundlag" aria-describedby="advice-EL-08 note-EL-08" autocomplete="off">
                       
                         <option value="4199" data-high="4199" selected>Priseksempel · 4.199 kr.</option>
                       
-                      <option value="open">Mangler pris</option>
+                      <option value="open">Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -2344,11 +2681,13 @@
               
                 <div class="cost-row" data-line="EL-09">
                   <div class="line-name"><span>EL-09</span> <b>Ekstra ved laderen</b></div>
+                  <div class="cost-advice" data-purpose="extra" id="advice-EL-09"><strong>Kun ved behov</strong> Sammenhold operatørens tilbud med elektrikerens. Betal kun for kabel og besøg, der mangler.</div>
                   <p id="note-EL-09">Dedikeret gruppe, kabel, beslag og eventuelt to besøg ud over flytteprisen.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Ekstra ved laderen · prisgrundlag" aria-describedby="note-EL-09" autocomplete="off">
+                    <select aria-label="Ekstra ved laderen · prisgrundlag" aria-describedby="advice-EL-09 note-EL-09" autocomplete="off">
                       
-                      <option value="open" selected>Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -2362,11 +2701,13 @@
               
                 <div class="cost-row" data-line="EL-10">
                   <div class="line-name"><span>EL-10</span> <b>Netværk og sikkerhed</b></div>
+                  <div class="cost-advice" data-purpose="choice" id="advice-EL-10"><strong>Tilvalg</strong> Mål først om netværket rækker ind i garagen. Vælg eventuelle ekstra funktioner særskilt.</div>
                   <p id="note-EL-10">Data, netværksdækning, eventuel alarm, adgangskontrol og overvågning efter behov.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Netværk og sikkerhed · prisgrundlag" aria-describedby="note-EL-10" autocomplete="off">
+                    <select aria-label="Netværk og sikkerhed · prisgrundlag" aria-describedby="advice-EL-10 note-EL-10" autocomplete="off">
                       
-                      <option value="open" selected>Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -2386,13 +2727,15 @@
               
                 <div class="cost-row" data-line="LUFT-01">
                   <div class="line-name"><span>LUFT-01</span> <b>Varmeanlæg</b></div>
+                  <div class="cost-advice" data-purpose="choice" id="advice-LUFT-01"><strong>Tilvalg</strong> Sammenlign anlægspris, støj og drift for hver varmekilde. Medtag kun det valgte anlæg.</div>
                   <p id="note-LUFT-01">Vilea, luft til luft med standardmontage på samme væg. Ved fjernvarme indtastes pris på rør, styring og varmeflader i stedet.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Varmeanlæg · prisgrundlag" aria-describedby="note-LUFT-01" autocomplete="off">
+                    <select aria-label="Varmeanlæg · prisgrundlag" aria-describedby="advice-LUFT-01 note-LUFT-01" autocomplete="off">
                       
                         <option value="15995" data-high="15995" selected>Luft til luft · 15.995 kr.</option>
                       
-                      <option value="open">Mangler pris</option>
+                      <option value="open">Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -2406,11 +2749,13 @@
               
                 <div class="cost-row" data-line="LUFT-02">
                   <div class="line-name"><span>LUFT-02</span> <b>Ekstra ved varmeanlæg</b></div>
+                  <div class="cost-advice" data-purpose="extra" id="advice-LUFT-02"><strong>Kun ved behov</strong> Få montøren til at godkende placering og rørvej, før du accepterer tillæg til standardprisen.</div>
                   <p id="note-LUFT-02">Fundament, støj og vibrationer, ekstra rør, frostsikker kondensafledning og idriftsættelse ud over standardmontage.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Ekstra ved varmeanlæg · prisgrundlag" aria-describedby="note-LUFT-02" autocomplete="off">
+                    <select aria-label="Ekstra ved varmeanlæg · prisgrundlag" aria-describedby="advice-LUFT-02 note-LUFT-02" autocomplete="off">
                       
-                      <option value="open" selected>Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -2424,11 +2769,13 @@
               
                 <div class="cost-row" data-line="LUFT-03">
                   <div class="line-name"><span>LUFT-03</span> <b>Rumventilation</b></div>
+                  <div class="cost-advice" data-purpose="design" id="advice-LUFT-03"><strong>I tegneforslaget</strong> Afklar med ventilationsfirmaet, hvordan fugt fra en våd bil fjernes. Opvarmning alene skifter ikke luften.</div>
                   <p id="note-LUFT-03">Friskluft, udsugning, fugtstyring, eventuel varmegenvinding og afvanding. Afklar behov for affugter ved våd bil.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Rumventilation · prisgrundlag" aria-describedby="note-LUFT-03" autocomplete="off">
+                    <select aria-label="Rumventilation · prisgrundlag" aria-describedby="advice-LUFT-03 note-LUFT-03" autocomplete="off">
                       
-                      <option value="open" selected>Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -2442,11 +2789,13 @@
               
                 <div class="cost-row" data-line="LUFT-04">
                   <div class="line-name"><span>LUFT-04</span> <b>CNC-udsugning</b></div>
+                  <div class="cost-advice" data-purpose="check" id="advice-LUFT-04"><strong>Afklar først</strong> Få maskinleverandøren til at beskrive opsamling af metalspåner og eventuel tåge ved kilden.</div>
                   <p id="note-LUFT-04">Indkapsling, spåner, eventuel olietåge og filtrering ved metalbearbejdning. Beregn for aktive maskiner.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="CNC-udsugning · prisgrundlag" aria-describedby="note-LUFT-04" autocomplete="off">
+                    <select aria-label="CNC-udsugning · prisgrundlag" aria-describedby="advice-LUFT-04 note-LUFT-04" autocomplete="off">
                       
-                      <option value="open" selected>Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -2460,11 +2809,13 @@
               
                 <div class="cost-row" data-line="LUFT-05">
                   <div class="line-name"><span>LUFT-05</span> <b>Printer og laser</b></div>
+                  <div class="cost-advice" data-purpose="check" id="advice-LUFT-05"><strong>Afklar først</strong> Afklar producentens krav til udsugning og sikkerhed ved laserskæring. Tjek først hvad der fulgte med maskinen.</div>
                   <p id="note-LUFT-05">Procesudsugning ved print og 40 W laser, røgrensning, startfiltre og brandsikring. Hold metalaerosoler adskilt.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Printer og laser · prisgrundlag" aria-describedby="note-LUFT-05" autocomplete="off">
+                    <select aria-label="Printer og laser · prisgrundlag" aria-describedby="advice-LUFT-05 note-LUFT-05" autocomplete="off">
                       
-                      <option value="open" selected>Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -2478,11 +2829,13 @@
               
                 <div class="cost-row" data-line="LUFT-06">
                   <div class="line-name"><span>LUFT-06</span> <b>Kanaler og erstatningsluft</b></div>
+                  <div class="cost-advice" data-purpose="offer" id="advice-LUFT-06"><strong>Tjek tilbuddet</strong> Kontrollér at rør, huller og frisk luft til erstatning for den udsugede luft er med i løsningen.</div>
                   <p id="note-LUFT-06">Separat føring efter behov, gennemføringer, afkast, hætter, spjæld, lyddæmpning og tilførsel af frisk luft.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Kanaler og erstatningsluft · prisgrundlag" aria-describedby="note-LUFT-06" autocomplete="off">
+                    <select aria-label="Kanaler og erstatningsluft · prisgrundlag" aria-describedby="advice-LUFT-06 note-LUFT-06" autocomplete="off">
                       
-                      <option value="open" selected>Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -2496,11 +2849,13 @@
               
                 <div class="cost-row" data-line="LUFT-07">
                   <div class="line-name"><span>LUFT-07</span> <b>Indregulering og kontrol</b></div>
+                  <div class="cost-advice" data-purpose="offer" id="advice-LUFT-07"><strong>Tjek tilbuddet</strong> Spørg om firmaet afleverer måleresultater og indstiller anlægget som del af montagen.</div>
                   <p id="note-LUFT-07">Mål luftmængde, tryk, støj og funktion under samtidig drift. Kontrollér afkast ved vinduer og døre.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Indregulering og kontrol · prisgrundlag" aria-describedby="note-LUFT-07" autocomplete="off">
+                    <select aria-label="Indregulering og kontrol · prisgrundlag" aria-describedby="advice-LUFT-07 note-LUFT-07" autocomplete="off">
                       
-                      <option value="open" selected>Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -2520,11 +2875,13 @@
               
                 <div class="cost-row" data-line="VAERK-01">
                   <div class="line-name"><span>VAERK-01</span> <b>Filebænk og skabe</b></div>
+                  <div class="cost-advice" data-purpose="design" id="advice-VAERK-01"><strong>I tegneforslaget</strong> Sammenhold inventarlisten med det, du allerede har. Beregn kun nyanskaffelser og montage.</div>
                   <p id="note-VAERK-01">Sammenhængende bord, 80 cm dybt, skabe, skuffer, reoler og værktøjsophæng inkl. forankring.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Filebænk og skabe · prisgrundlag" aria-describedby="note-VAERK-01" autocomplete="off">
+                    <select aria-label="Filebænk og skabe · prisgrundlag" aria-describedby="advice-VAERK-01 note-VAERK-01" autocomplete="off">
                       
-                      <option value="open" selected>Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -2538,11 +2895,13 @@
               
                 <div class="cost-row" data-line="VAERK-02">
                   <div class="line-name"><span>VAERK-02</span> <b>Maskinpladser og flytning</b></div>
+                  <div class="cost-advice" data-purpose="check" id="advice-VAERK-02"><strong>Afklar først</strong> Mål adgang og kontrollér maskinvægt før flytning. Tjek om gulvforstærkning er med i JORD-03.</div>
                   <p id="note-VAERK-02">Borde, punktlaster, svingningsdæmpning, flytning, indbæring og tilslutning af eksisterende maskiner.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Maskinpladser og flytning · prisgrundlag" aria-describedby="note-VAERK-02" autocomplete="off">
+                    <select aria-label="Maskinpladser og flytning · prisgrundlag" aria-describedby="advice-VAERK-02 note-VAERK-02" autocomplete="off">
                       
-                      <option value="open" selected>Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -2556,11 +2915,13 @@
               
                 <div class="cost-row" data-line="VAERK-03">
                   <div class="line-name"><span>VAERK-03</span> <b>Kompressor og trykluft</b></div>
+                  <div class="cost-advice" data-purpose="design" id="advice-VAERK-03"><strong>I tegneforslaget</strong> Tjek ydelse og støj på det udstyr, du har, før du køber mere til trykluft.</div>
                   <p id="note-VAERK-03">Kompressor, kondenshåndtering, afskærmning, slanger og faste udtag. Medtag alene nye udgifter.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Kompressor og trykluft · prisgrundlag" aria-describedby="note-VAERK-03" autocomplete="off">
+                    <select aria-label="Kompressor og trykluft · prisgrundlag" aria-describedby="advice-VAERK-03 note-VAERK-03" autocomplete="off">
                       
-                      <option value="open" selected>Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -2574,11 +2935,13 @@
               
                 <div class="cost-row" data-line="VAERK-04">
                   <div class="line-name"><span>VAERK-04</span> <b>Sikkerhedsudstyr</b></div>
+                  <div class="cost-advice" data-purpose="check" id="advice-VAERK-04"><strong>Afklar først</strong> Kortlæg risici ved maskiner og materialer. Medtag udstyr, der mangler efter kontrol af eksisterende beskyttelse.</div>
                   <p id="note-VAERK-04">Egnet slukningsudstyr, detektion, værnemidler, sikker opbevaring og opsamling af kølemidler.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Sikkerhedsudstyr · prisgrundlag" aria-describedby="note-VAERK-04" autocomplete="off">
+                    <select aria-label="Sikkerhedsudstyr · prisgrundlag" aria-describedby="advice-VAERK-04 note-VAERK-04" autocomplete="off">
                       
-                      <option value="open" selected>Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -2592,11 +2955,13 @@
               
                 <div class="cost-row" data-line="VAERK-05">
                   <div class="line-name"><span>VAERK-05</span> <b>Nye maskiner og værktøj</b></div>
+                  <div class="cost-advice" data-purpose="choice" id="advice-VAERK-05"><strong>Tilvalg</strong> Hold nye maskinkøb adskilt fra udgiften til at flytte dem, du ejer.</div>
                   <p id="note-VAERK-05">Kun eventuelle nykøb til projektet. Ejet udstyr er ikke et nyt indkøb.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Nye maskiner og værktøj · prisgrundlag" aria-describedby="note-VAERK-05" autocomplete="off">
+                    <select aria-label="Nye maskiner og værktøj · prisgrundlag" aria-describedby="advice-VAERK-05 note-VAERK-05" autocomplete="off">
                       
-                      <option value="open" selected>Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -2616,11 +2981,13 @@
               
                 <div class="cost-row" data-line="UDE-01">
                   <div class="line-name"><span>UDE-01</span> <b>Indkørsel og afvanding</b></div>
+                  <div class="cost-advice" data-purpose="check" id="advice-UDE-01"><strong>Afklar først</strong> Kontrollér højden ved porten og vandets vej. Genbrug belægning, hvor det er muligt.</div>
                   <p id="note-UDE-01">Bærelag, belægning, overgang ved porten og kontrolleret fald. Afklar rist og ændringer ved overkørsel.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Indkørsel og afvanding · prisgrundlag" aria-describedby="note-UDE-01" autocomplete="off">
+                    <select aria-label="Indkørsel og afvanding · prisgrundlag" aria-describedby="advice-UDE-01 note-UDE-01" autocomplete="off">
                       
-                      <option value="open" selected>Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -2634,11 +3001,13 @@
               
                 <div class="cost-row" data-line="UDE-02">
                   <div class="line-name"><span>UDE-02</span> <b>Stakit og havegang</b></div>
+                  <div class="cost-advice" data-purpose="extra" id="advice-UDE-02"><strong>Kun ved behov</strong> Se om døren kan åbne frit med det eksisterende stakit. Betal kun for nødvendige ændringer.</div>
                   <p id="note-UDE-02">Bevar stakittet hvis muligt. Passage, låge, belægning, belysningsfundamenter og terræn ved havedør.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Stakit og havegang · prisgrundlag" aria-describedby="note-UDE-02" autocomplete="off">
+                    <select aria-label="Stakit og havegang · prisgrundlag" aria-describedby="advice-UDE-02 note-UDE-02" autocomplete="off">
                       
-                      <option value="open" selected>Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -2652,11 +3021,13 @@
               
                 <div class="cost-row" data-line="UDE-03">
                   <div class="line-name"><span>UDE-03</span> <b>Indgang, skilt og retablering</b></div>
+                  <div class="cost-advice" data-purpose="offer" id="advice-UDE-03"><strong>Tjek tilbuddet</strong> Aftal hvem der sætter adgangsarealer i stand efter gravearbejdet. Undgå overlap med VAND-09.</div>
                   <p id="note-UDE-03">Trin ved sidedør, adgang til hoveddør, husnummer, beplantning og reparation af beskadigede arealer.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Indgang, skilt og retablering · prisgrundlag" aria-describedby="note-UDE-03" autocomplete="off">
+                    <select aria-label="Indgang, skilt og retablering · prisgrundlag" aria-describedby="advice-UDE-03 note-UDE-03" autocomplete="off">
                       
-                      <option value="open" selected>Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -2676,11 +3047,13 @@
               
                 <div class="cost-row" data-line="SLUT-01">
                   <div class="line-name"><span>SLUT-01</span> <b>Kontrol og færdigmelding</b></div>
+                  <div class="cost-advice" data-purpose="offer" id="advice-SLUT-01"><strong>Tjek tilbuddet</strong> Tjek ansøgerens aftale og håndværkernes dokumentation. Spørg hvem der samler materialet til kommunen.</div>
                   <p id="note-SLUT-01">Kontrolfotos, attester, som udført-tegninger, driftsvejledninger og fagkontrol. Kun arbejde ud over aftalt færdigmelding og BBR i ansøgningspakken.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Kontrol og færdigmelding · prisgrundlag" aria-describedby="note-SLUT-01" autocomplete="off">
+                    <select aria-label="Kontrol og færdigmelding · prisgrundlag" aria-describedby="advice-SLUT-01 note-SLUT-01" autocomplete="off">
                       
-                      <option value="open" selected>Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -2694,11 +3067,13 @@
               
                 <div class="cost-row" data-line="SLUT-02">
                   <div class="line-name"><span>SLUT-02</span> <b>Oprydning og aflevering</b></div>
+                  <div class="cost-advice" data-purpose="offer" id="advice-SLUT-02"><strong>Tjek tilbuddet</strong> Bed om en ryddet byggeplads ved aflevering. Aftal eventuelt ekstra gennemgang særskilt.</div>
                   <p id="note-SLUT-02">Slutrengøring, gennemgang og eventuelt uvildigt eftersyn af udførelsen.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Oprydning og aflevering · prisgrundlag" aria-describedby="note-SLUT-02" autocomplete="off">
+                    <select aria-label="Oprydning og aflevering · prisgrundlag" aria-describedby="advice-SLUT-02 note-SLUT-02" autocomplete="off">
                       
-                      <option value="open" selected>Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -2712,11 +3087,13 @@
               
                 <div class="cost-row" data-line="SLUT-03">
                   <div class="line-name"><span>SLUT-03</span> <b>Forsikring og finansiering</b></div>
+                  <div class="cost-advice" data-purpose="extra" id="advice-SLUT-03"><strong>Kun ved behov</strong> Spørg forsikringsselskab og bank, hvad aftalerne allerede dækker. Medtag kun nye omkostninger.</div>
                   <p id="note-SLUT-03">Entrepriseforsikring, garantier, byggelån, renter i byggeperioden og gebyrer hvis relevant.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Forsikring og finansiering · prisgrundlag" aria-describedby="note-SLUT-03" autocomplete="off">
+                    <select aria-label="Forsikring og finansiering · prisgrundlag" aria-describedby="advice-SLUT-03 note-SLUT-03" autocomplete="off">
                       
-                      <option value="open" selected>Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -2730,11 +3107,13 @@
               
                 <div class="cost-row" data-line="SLUT-04">
                   <div class="line-name"><span>SLUT-04</span> <b>Prisregulering og øvrige udgifter</b></div>
+                  <div class="cost-advice" data-purpose="extra" id="advice-SLUT-04"><strong>Kun ved behov</strong> Sammenhold hvert tillæg med en aftale eller et konkret nyt arbejde, før du ændrer budgettet.</div>
                   <p id="note-SLUT-04">Kun udgifter som mangler i fagpriserne. Medtag aftalte tillæg, spild, leverancer og ændringer én gang.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Prisregulering og øvrige udgifter · prisgrundlag" aria-describedby="note-SLUT-04" autocomplete="off">
+                    <select aria-label="Prisregulering og øvrige udgifter · prisgrundlag" aria-describedby="advice-SLUT-04 note-SLUT-04" autocomplete="off">
                       
-                      <option value="open" selected>Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -2748,11 +3127,13 @@
               
                 <div class="cost-row" data-line="SLUT-05">
                   <div class="line-name"><span>SLUT-05</span> <b>Reserve til uforudsete udgifter</b></div>
-                  <p id="note-SLUT-05">Indtast et særskilt beløb efter risikovurdering af jord, stikledninger og samlingen med huset.</p>
+                  <div class="cost-advice" data-purpose="reserve" id="advice-SLUT-05"><strong>Reserve</strong> Penge lagt til side. Ved en merudgift viser scenariet, hvor meget der mangler ud over reserven.</div>
+                  <p id="note-SLUT-05">Indtast den reserve, der allerede er afsat i grundbudgettet. Kendte usikkerheder viser, om den rækker. Undlad at tilføje det samme beløb igen.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Reserve til uforudsete udgifter · prisgrundlag" aria-describedby="note-SLUT-05" autocomplete="off">
+                    <select aria-label="Reserve til uforudsete udgifter · prisgrundlag" aria-describedby="advice-SLUT-05 note-SLUT-05" autocomplete="off">
                       
-                      <option value="open" selected>Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -2802,11 +3183,12 @@
           <button type="button" class="clear-costs" hidden>Gendan priseksempler</button>
         </aside>
         <div class="cost-list">
+          
           <div class="cost-search" hidden>
             <input type="search" aria-label="Søg i årlig drift" placeholder="Find fx service eller filtre" autocomplete="off">
             <button type="button">Ryd søgning</button>
           </div>
-          <p class="cost-help">Åbn et fag for at se priser og omfang. Beløbene er i kr. pr. år. Dine tal bliver i fanen og forsvinder ved genindlæsning.</p>
+          <p class="cost-help">Åbn et fag for at se, hvad du skal tjekke før køb. Beløb pr. år. Dine tal bliver i fanen og forsvinder ved genindlæsning.</p>
           <p class="cost-empty" role="status" hidden>Ingen poster i denne visning. Prøv et andet ord.</p>
           
             <details class="cost-group">
@@ -2815,15 +3197,17 @@
               
                 <div class="cost-row" data-line="ENERGI-01">
                   <div class="line-name"><span>ENERGI-01</span> <b>Opvarmning til 20 °C</b></div>
+                  <div class="cost-advice" data-purpose="use" id="advice-ENERGI-01"><strong>Årlig drift</strong> Brug den valgte varmekilde og forventet forbrug. Sammenlign med LUFT-01, når løsningen er valgt.</div>
                   <p id="note-ENERGI-01">Ældre prøve med 3.887 kWh varme, årsvirkningsgrad 3,5 og 2,07 kr./kWh el. Beregn igen med de nye vinduer, døre og luftskift.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Opvarmning til 20 °C · prisgrundlag" aria-describedby="note-ENERGI-01" autocomplete="off">
+                    <select aria-label="Opvarmning til 20 °C · prisgrundlag" aria-describedby="advice-ENERGI-01 note-ENERGI-01" autocomplete="off">
                       
                         <option value="2299" data-high="2299" selected>Luft til luft · 2.299 kr.</option>
                       
                         <option value="3289" data-high="3289">Fjernvarme · 3.289 kr.</option>
                       
-                      <option value="open">Mangler pris</option>
+                      <option value="open">Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -2837,11 +3221,13 @@
               
                 <div class="cost-row" data-line="ENERGI-02">
                   <div class="line-name"><span>ENERGI-02</span> <b>Ventilation og fugt</b></div>
+                  <div class="cost-advice" data-purpose="use" id="advice-ENERGI-02"><strong>Årlig drift</strong> Medtag ventilatorer og eventuel affugter efter deres faktiske driftstimer.</div>
                   <p id="note-ENERGI-02">El til rumventilation, luftbehandling og eventuel affugter. Varmetab ved luftskifte regnes under varme.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Ventilation og fugt · prisgrundlag" aria-describedby="note-ENERGI-02" autocomplete="off">
+                    <select aria-label="Ventilation og fugt · prisgrundlag" aria-describedby="advice-ENERGI-02 note-ENERGI-02" autocomplete="off">
                       
-                      <option value="open" selected>Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -2855,11 +3241,13 @@
               
                 <div class="cost-row" data-line="ENERGI-03">
                   <div class="line-name"><span>ENERGI-03</span> <b>Udsugning og maskiner</b></div>
+                  <div class="cost-advice" data-purpose="use" id="advice-ENERGI-03"><strong>Årlig drift</strong> Regn kun med tidsrum, hvor maskiner og tilhørende udsugning er i brug.</div>
                   <p id="note-ENERGI-03">El til to CNC-maskiner, printer, laser, procesudsugning og kompressor. Brug effekt og faktisk driftstid.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Udsugning og maskiner · prisgrundlag" aria-describedby="note-ENERGI-03" autocomplete="off">
+                    <select aria-label="Udsugning og maskiner · prisgrundlag" aria-describedby="advice-ENERGI-03 note-ENERGI-03" autocomplete="off">
                       
-                      <option value="open" selected>Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -2873,11 +3261,13 @@
               
                 <div class="cost-row" data-line="ENERGI-04">
                   <div class="line-name"><span>ENERGI-04</span> <b>Lys, port og standby</b></div>
+                  <div class="cost-advice" data-purpose="use" id="advice-ENERGI-04"><strong>Årlig drift</strong> Adskil udstyr, som er tændt hele tiden, fra det, du kun bruger indimellem.</div>
                   <p id="note-ENERGI-04">Inde, ude, styring, værktøj, netværk og øvrig el ud over maskinforbruget.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Lys, port og standby · prisgrundlag" aria-describedby="note-ENERGI-04" autocomplete="off">
+                    <select aria-label="Lys, port og standby · prisgrundlag" aria-describedby="advice-ENERGI-04 note-ENERGI-04" autocomplete="off">
                       
-                      <option value="open" selected>Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -2891,11 +3281,13 @@
               
                 <div class="cost-row" data-line="ENERGI-05">
                   <div class="line-name"><span>ENERGI-05</span> <b>Vand, afledning og affald</b></div>
+                  <div class="cost-advice" data-purpose="use" id="advice-ENERGI-05"><strong>Årlig drift</strong> Undersøg om brugen af værkstedet giver nye gebyrer eller ændret forbrug.</div>
                   <p id="note-ENERGI-05">Nye forbrugsudgifter, bortskaffelse af spåner, støv og kølemidler samt øvrige forbrugsvarer.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Vand, afledning og affald · prisgrundlag" aria-describedby="note-ENERGI-05" autocomplete="off">
+                    <select aria-label="Vand, afledning og affald · prisgrundlag" aria-describedby="advice-ENERGI-05 note-ENERGI-05" autocomplete="off">
                       
-                      <option value="open" selected>Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -2909,11 +3301,13 @@
               
                 <div class="cost-row" data-line="ENERGI-06">
                   <div class="line-name"><span>ENERGI-06</span> <b>Ladning og effektbetaling</b></div>
+                  <div class="cost-advice" data-purpose="extra" id="advice-ENERGI-06"><strong>Kun ved behov</strong> Sammenlign med din nuværende ladeaftale. En flyttet ladeboks giver ikke i sig selv flere kørte kilometer.</div>
                   <p id="note-ENERGI-06">Kun nye faste bidrag, abonnementer og merforbrug. Hold normalt strømforbrug til bilen uden for garagens drift.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Ladning og effektbetaling · prisgrundlag" aria-describedby="note-ENERGI-06" autocomplete="off">
+                    <select aria-label="Ladning og effektbetaling · prisgrundlag" aria-describedby="advice-ENERGI-06 note-ENERGI-06" autocomplete="off">
                       
-                      <option value="open" selected>Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -2933,13 +3327,15 @@
               
                 <div class="cost-row" data-line="DRIFT-01">
                   <div class="line-name"><span>DRIFT-01</span> <b>Service på varmeanlæg</b></div>
+                  <div class="cost-advice" data-purpose="check" id="advice-DRIFT-01"><strong>Afklar først</strong> Få oplyst hvad serviceaftalen omfatter, og hvor ofte netop dit anlæg skal efterses.</div>
                   <p id="note-DRIFT-01">Varmepumpesyn, ét årligt besøg fra 995 kr. som eksempel. Frekvens og reservedele afhænger af anlægget. Ved skift til fjernvarme kræves nyt serviceoverslag.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Service på varmeanlæg · prisgrundlag" aria-describedby="note-DRIFT-01" autocomplete="off">
+                    <select aria-label="Service på varmeanlæg · prisgrundlag" aria-describedby="advice-DRIFT-01 note-DRIFT-01" autocomplete="off">
                       
                         <option value="995" data-high="995" selected>Ét besøg · 995 kr.</option>
                       
-                      <option value="open">Mangler pris</option>
+                      <option value="open">Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -2953,11 +3349,13 @@
               
                 <div class="cost-row" data-line="DRIFT-02">
                   <div class="line-name"><span>DRIFT-02</span> <b>Filtre og kanalrens</b></div>
+                  <div class="cost-advice" data-purpose="use" id="advice-DRIFT-02"><strong>Årlig drift</strong> Tjek prisen på de rigtige filtre og forventet levetid. Startfiltre hører til anlægsprisen.</div>
                   <p id="note-DRIFT-02">Rumventilation, støv, olietåge, laser og printer. Rens og udskift efter belastning og leverandørkrav.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Filtre og kanalrens · prisgrundlag" aria-describedby="note-DRIFT-02" autocomplete="off">
+                    <select aria-label="Filtre og kanalrens · prisgrundlag" aria-describedby="advice-DRIFT-02 note-DRIFT-02" autocomplete="off">
                       
-                      <option value="open" selected>Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -2971,11 +3369,13 @@
               
                 <div class="cost-row" data-line="DRIFT-03">
                   <div class="line-name"><span>DRIFT-03</span> <b>Service på port og installationer</b></div>
+                  <div class="cost-advice" data-purpose="offer" id="advice-DRIFT-03"><strong>Tjek tilbuddet</strong> Læs servicevilkårene for port og teknik. Træk besøg fra, som leverandøren dækker.</div>
                   <p id="note-DRIFT-03">Smøring, fjedre, sikkerhedstest, styringer, lys og service på øvrig teknik.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Service på port og installationer · prisgrundlag" aria-describedby="note-DRIFT-03" autocomplete="off">
+                    <select aria-label="Service på port og installationer · prisgrundlag" aria-describedby="advice-DRIFT-03 note-DRIFT-03" autocomplete="off">
                       
-                      <option value="open" selected>Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -2989,11 +3389,13 @@
               
                 <div class="cost-row" data-line="DRIFT-04">
                   <div class="line-name"><span>DRIFT-04</span> <b>Tag, regnvand og afløb</b></div>
-                  <p id="note-DRIFT-04">Rens render, sandfang og afløb. Kontrollér tagpap, inddækninger, gitre, musebånd og eventuel faskine.</p>
+                  <div class="cost-advice" data-purpose="use" id="advice-DRIFT-04"><strong>Årlig drift</strong> Planlæg rensning og sikre adgangsforhold. Medtag kun udgifter til materiel og hjælp, du får brug for.</div>
+                  <p id="note-DRIFT-04">Rens render, sandfang og afløb. Kontrollér tagpap, inddækninger, gitre, musebånd og eventuelle faskiner.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Tag, regnvand og afløb · prisgrundlag" aria-describedby="note-DRIFT-04" autocomplete="off">
+                    <select aria-label="Tag, regnvand og afløb · prisgrundlag" aria-describedby="advice-DRIFT-04 note-DRIFT-04" autocomplete="off">
                       
-                      <option value="open" selected>Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -3007,11 +3409,13 @@
               
                 <div class="cost-row" data-line="DRIFT-05">
                   <div class="line-name"><span>DRIFT-05</span> <b>Facade, døre og gulv</b></div>
+                  <div class="cost-advice" data-purpose="use" id="advice-DRIFT-05"><strong>Årlig drift</strong> Fordel større vedligehold over de år, der forventes mellem behandlingerne.</div>
                   <p id="note-DRIFT-05">Maling, fuger, beslag, tætningslister, vinduer, epoxy og udvendig belægning.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Facade, døre og gulv · prisgrundlag" aria-describedby="note-DRIFT-05" autocomplete="off">
+                    <select aria-label="Facade, døre og gulv · prisgrundlag" aria-describedby="advice-DRIFT-05 note-DRIFT-05" autocomplete="off">
                       
-                      <option value="open" selected>Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -3025,11 +3429,13 @@
               
                 <div class="cost-row" data-line="DRIFT-06">
                   <div class="line-name"><span>DRIFT-06</span> <b>Forsikring, afgifter og aftaler</b></div>
+                  <div class="cost-advice" data-purpose="extra" id="advice-DRIFT-06"><strong>Kun ved behov</strong> Sammenlign regninger før og efter byggeriet. Medtag kun ændringen.</div>
                   <p id="note-DRIFT-06">Kun ændringen i årlig forsikring, eventuelle ejendomsudgifter og serviceaftaler.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Forsikring, afgifter og aftaler · prisgrundlag" aria-describedby="note-DRIFT-06" autocomplete="off">
+                    <select aria-label="Forsikring, afgifter og aftaler · prisgrundlag" aria-describedby="advice-DRIFT-06 note-DRIFT-06" autocomplete="off">
                       
-                      <option value="open" selected>Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -3043,11 +3449,13 @@
               
                 <div class="cost-row" data-line="DRIFT-07">
                   <div class="line-name"><span>DRIFT-07</span> <b>Udskiftninger over tid</b></div>
+                  <div class="cost-advice" data-purpose="reserve" id="advice-DRIFT-07"><strong>Reserve</strong> Fordel fremtidige genkøb over udstyrets levetid. Hold opsparingen adskilt fra de løbende regninger.</div>
                   <p id="note-DRIFT-07">Årlig hensættelse til fx varmepumpe, portmotor og teknik. Undlad samme udgift som både afskrivning og nyanskaffelse.</p>
                   <div class="cost-edit" hidden>
-                    <select aria-label="Udskiftninger over tid · prisgrundlag" aria-describedby="note-DRIFT-07" autocomplete="off">
+                    <select aria-label="Udskiftninger over tid · prisgrundlag" aria-describedby="advice-DRIFT-07 note-DRIFT-07" autocomplete="off">
                       
-                      <option value="open" selected>Mangler pris</option>
+                      <option value="open" selected>Ikke afklaret</option>
+                      
                       <option value="manual">Eget beløb</option>
                       <option value="covered">Indgår i en anden post</option>
                       <option value="out">Udgår af beregningen</option>
@@ -3084,23 +3492,24 @@
           
             <article class="status-item">
               <p class="state state-complete">Gennemført</p>
-              <h3>De første tegninger er klar</h3>
-              <p>Vi har samlet opmålinger og ældre hustegninger i en digital model. De første planer og snit viser, hvordan garagen kan ligge ved huset.</p>
+              <h3>Skitse C er udgangspunktet</h3>
+              <p>Vi afprøver en garage med valm mod vejen og et lavt tag ved bryggerset. Indhakket ved hovedtrappen og tagets bæring skal stadig kontrolleres.</p>
             </article>
           
             <article class="status-item">
               <p class="state state-active">I gang</p>
-              <h3>Fra model til byggetegninger</h3>
-              <p>Vi afprøver port, døre, vinduer, el, ventilation og nedløb i 3D. Tagets opbygning og samlingen ved huset skal beregnes.</p>
+              <h3>Kan garagen stå her?</h3>
+              <p>Den gamle afløbsplan viser to mulige krydsninger med garagens vægge. Start ved stolpen under kippen. Kontrollér også det skrå vejskel, naboernes adgang og de beskyttede træer.</p>
             </article>
           
             <article class="status-item">
-              <p class="state state-active">I gang</p>
-              <h3>Placering og regler</h3>
-              <p>Vi har sammenholdt skitsen med lokalplanerne. Skel, adgangsforhold og byggehøjde skal afklares, før vi vælger den endelige placering.</p>
+              <p class="state state-upcoming">Kommende</p>
+              <h3>Hvad skal ændres før tilbud?</h3>
+              <p>Kontrollér fundament og tag ved huset. Sammenlign løsningen med og uden omlægning af rør. Brug samme tegninger til myndighedsdialog og de første priser.</p>
             </article>
           
         </div>
+        <p class="next-links"><a href="#placering">Skel og adgang</a> <a href="#ledninger">Rør og kabler</a> <a href="#fundament">Fundament</a> <a href="#usikkerhed">Prøv et budgetscenarie</a></p>
         <p class="next-links"><a href="#forloeb">Projektets forløb ↓</a> <a href="#metode">Metode ↓</a> <a href="#materiale">Kommende indhold ↓</a></p>
       </div>
     </section>
@@ -3168,7 +3577,7 @@
   </main>
 
   <footer class="shell site-footer">
-    <span>Hjemmesidens version · garage-20261217-rc9</span>
+    <span>Hjemmesidens version · garage-20261217-rc12</span>
     <a href="#top">Til toppen <span aria-hidden="true">↑</span></a>
   </footer>
 </body>

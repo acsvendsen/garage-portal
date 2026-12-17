@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>
+    .roof{fill:#ab3921}.gable{fill:#193e37}.side{fill:#285b52}.link{color:#fff7e7}
+    @media (prefers-color-scheme:dark){
+      .roof{fill:#ff9167}.gable{fill:#fdf4df}.side{fill:#a8ddcd}.link{color:#143830}
+    }
+  </style>
+  <path class="roof" d="M0 26 18 8 42 0 64 20 38 30 18 13 5 30Z"/>
+  <path class="gable" d="M4 33 18 19 35 34V62L24 57V41L15 37V53L4 49Z"/>
+  <path class="side" d="M39 34 61 25V52L39 62Z"/>
+  <g class="link" fill="currentColor">
+    <path d="M45 51V40L55 36" stroke="currentColor" stroke-width="3" fill="none"/>
+    <circle cx="45" cy="51" r="3.5"/>
+    <circle cx="45" cy="40" r="3.5"/>
+    <circle cx="55" cy="36" r="3.5"/>
+  </g>
+</svg>
