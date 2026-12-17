@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="En moderne dobbeltgarage med privat teknikværksted, projekteret digitalt fra de første undersøgelser til de færdige tegninger.">
-  <title>Garage og værksted · Garageprojektet</title>
+  <title>Garage og værksted · Garageprojektet · RC9</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="./static/register/public/site.css">
   <script defer src="./static/register/public/three.js"></script>
@@ -16,9 +16,11 @@
   <a class="skip" href="#indhold">Gå til indhold</a>
   <header class="site-header">
     <div class="shell masthead">
-      <a class="wordmark" href="#top"><span class="mark" aria-hidden="true"></span>Garage<span class="wordmark-dot">.</span></a>
+      <a class="wordmark" href="#top"><span class="mark" aria-hidden="true"></span>Garage<span class="wordmark-dot">.</span><span class="site-version" title="Hjemmesidens version · garage-20261217-rc9">RC9</span></a>
       <nav aria-label="Hovedmenu">
         <a href="#garage-3d">3D-model</a>
+        <a href="#emner">Emner</a>
+        <a href="#byggetilladelse">Byggetilladelse</a>
         <a href="#tagvalg">Tag A–E</a>
         <a href="#billeder">Billeder</a>
         <a href="#spaer">Spær</a>
@@ -50,6 +52,10 @@
       </div>
       <canvas tabindex="0" aria-label="Drejelig skitse af garagen. Brug piletaster til at dreje, Skift og pile til at flytte, plus og minus til zoom og Home til startvinklen. Vælg bygningsdel i listen."></canvas>
       <div class="model-tools">
+        <div class="time-switch" role="group" aria-label="Tid på døgnet">
+          <button data-time="day" aria-pressed="true">Dag</button>
+          <button data-time="night" aria-pressed="false">Nat</button>
+        </div>
         <span class="gesture" aria-hidden="true"><svg width="26" height="22" viewBox="0 0 26 22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 17c-8-3-5-9 7-9s16 7 6 9M6 13l1 5-5 1"/><path d="m9 10 4-6 4 6v4l-4 3-4-3Z"/></svg>Træk for at dreje</span>
         <button id="smaller" aria-label="Zoom ud">−</button>
         <button id="bigger" aria-label="Zoom ind">+</button>
@@ -59,6 +65,10 @@
   </div>
   <div class="model-panel">
     <div class="ready">
+      <div id="night-note" hidden>
+        <button id="sconces" aria-pressed="true">Udelys tændt</button>
+        <span>To lamper ved porten og én ved hver sidedør. Lysstyrke og rækkevidde er illustrative.</span>
+      </div>
       <div class="layers" role="group" aria-label="Vælg lag i modellen">
         <button data-mode="outside" aria-pressed="true">Udvendigt</button>
         <button data-mode="open" aria-pressed="false">Uden tag</button>
@@ -84,8 +94,8 @@
         <div id="travel"><label for="height">Port</label><input id="height" type="range" min="0" max="100" value="0" aria-label="Portens åbning i procent"><output for="height">0 %</output></div>
       </div>
       <div id="drains" role="group" aria-label="Nedløb på det høje tag" hidden>
-        <button data-drain="round" aria-pressed="true">Runde ved port</button>
-        <button data-drain="square" aria-pressed="false">Firkantet zink</button>
+        <button data-drain="round" aria-pressed="false">Runde ved port</button>
+        <button data-drain="flat" aria-pressed="true">Flad zink</button>
         <button data-drain="garden" aria-pressed="false">Ét mod haven</button>
       </div>
       <div id="power-key" role="group" aria-label="Forslag til placering af el" hidden>
@@ -95,6 +105,10 @@
         <button data-power="carPower">Ladeboks</button>
         <button data-power="lamp">Lys</button>
         <button data-power="">Vis alle</button>
+      </div>
+      <div id="charger" role="group" aria-label="Placering ved bakning" hidden>
+        <button data-charger="back" aria-pressed="true">Ved bryggers</button>
+        <button data-charger="side" aria-pressed="false">Venstre væg</button>
       </div>
       <div id="air-key" hidden>
         <button data-route="airI">Tilluft</button>
@@ -117,6 +131,64 @@
       <a id="more" href="#tagvalg">Sammenlign tagene A–E →</a>
     </div>
     <p class="fallback">En moderne dobbeltgarage med privat teknikværksted, projekteret digitalt fra de første undersøgelser til de færdige tegninger.</p>
+  </div>
+</section>
+
+    <section id="emner" class="section directory" aria-labelledby="topics-title">
+  <div class="shell">
+    <p class="eyebrow">Overblik over projektet</p>
+    <h2 id="topics-title">Find et emne</h2>
+    <div class="topic-grid">
+      <div>
+        <h3>Bygningen</h3>
+        <a href="#fundament">Fundament og terrændæk</a>
+        <a href="#skelet">Bærende skelet</a>
+        <a href="#vaeglag">Vægopbygning</a>
+        <a href="#taglag">Tagopbygning og loft</a>
+        <a href="#spaer">Spær og kip</a>
+        <a href="#hjoerne">Tagsamling ved huset</a>
+      </div>
+      <div>
+        <h3>Brug og teknik</h3>
+        <a href="#karme">Døre og vinduer</a>
+        <a href="#port">Garageport</a>
+        <a href="#el">El, lys og opladning</a>
+        <a href="#luft">Ventilation og udsugning</a>
+        <a href="#varme">Varme og fugt</a>
+        <a href="#indretning">Bil, trailer og filebænk</a>
+      </div>
+      <div>
+        <h3>Grund og regler</h3>
+        <a href="#byggetilladelse">Byggetilladelse</a>
+        <a href="#br18">Kontrol efter BR18</a>
+        <a href="#placering">Skel og lokalplan</a>
+        <a href="#ledninger">Eksisterende stikledninger</a>
+        <a href="#regnvand">Tagrender og nedløb</a>
+        <a href="#faskine">Faskine og nedgravning</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+    <section id="byggetilladelse" class="section permit" aria-labelledby="permit-title">
+  <div class="shell">
+    <p class="eyebrow">Til byggelederen · Ikke indsendt</p>
+    <h2 id="permit-title">Byggetilladelse</h2>
+    <p class="intro">Byggelederen udarbejder ansøgningen. Start med placeringen, brugen af værkstedet og forbindelsen til huset. De tre forhold afgør, hvad vi skal dokumentere.</p>
+    
+    <ol class="permit-steps">
+      <li><div><h3>Beskriv arbejdet</h3><span>Udkast</span></div>
+        <p>Den nuværende carport skal fjernes. Forslaget er en isoleret garage med privat værksted og adgang fra bryggerset. Beskriv også opvarmning, maskiner, udsugning og hvor længe personer opholder sig i værkstedet.</p></li>
+      <li><div><h3>Afklar reglerne</h3><span>Åbent</span></div>
+        <p>Afklar om garagen er integreret i huset. De nominelle 45 m² afgør ikke alene, om projektet kræver tilladelse. Undersøg samlet sekundært areal, højder, åbninger og adgang. Vurdér behovet for helhedsvurdering og dispensation hver for sig.</p>
+        <a href="#br18">Kontrol efter BR18</a> <a href="#placering">Skel og lokalplan</a></li>
+      <li><div><h3>Saml tegningerne</h3><span>Under arbejde</span></div>
+        <p>Brug samme revision på situationsplan før og efter, nedrivningsplan, plantegning, tagplan, facader og snit. Vis terræn, højder, afstande og samlingen ved bryggersdøren. Afstem ledningsplanen med udgravningen.</p>
+        <a href="#ledninger">Tjek ledninger</a> <a href="#fundament">Tjek fundering</a></li>
+      <li><div><h3>Gennemgå og indsend</h3><span>Afventer</span></div>
+        <p>Afklar relevante tekniske kapitler, brand- og konstruktionsklasse samt hvilke bilag der skal med nu og ved færdigmelding. Afstem ejerens underskrift eller fuldmagt. Efter ejerens accept indsendes ansøgningen via Byg og Miljø.</p></li>
+    </ol>
+    <p class="permit-note">Her vises arbejdsgrundlaget. Sagsbilag, spørgsmål og ansøgningskladder hører til i den private del af projektet.</p>
   </div>
 </section>
 
@@ -384,10 +456,15 @@
 </figure>
 
   </div>
-  <div class="study-notes">
+</section>
+<section class="shell study-notes" id="teknik" aria-labelledby="tech-title">
+    <p class="eyebrow">Prøver og åbne punkter</p>
+    <h2 id="tech-title">Byggetekniske detaljer</h2>
     <details id="karme">
-      <summary>Hvilke karmmål undersøger vi?</summary>
+      <summary>Døre og vinduer · åbning og karmmål</summary>
       <ul class="facts">
+        <li><b>Havedør</b> Vi prøver udad med hængsler nærmest porten. Kontrollér plads til stakit og passage.</li>
+        <li><b>Bryggersdør</b> Åbner ind i garagen med hængsler til højre, set fra garagen. Den nye glasdør og vinduerne er vist med foreslået åbningsretning.</li>
         <li><b>Karmmål</b> Udvendig bredde og højde. Dørens bundstykke tæller med.</li>
         <li><b>Fri passage</b> Aflæses på leverandørens tegning.</li>
       </ul>
@@ -403,6 +480,11 @@
         </tbody>
       </table>
       <p>Outline 2026, s. 3–4 og 8 · Swedoors måltabel for yderdøre. Glas, farve, fri passage og pris uden specialtillæg skal bekræftes.</p>
+      <div class="back-topics">
+  <a href="#emner">↑ Alle emner</a>
+  
+</div>
+
     </details>
     <details id="vaeglag">
       <summary>Hvordan er ydervæggen bygget op?</summary>
@@ -426,10 +508,18 @@
       </div>
       <ul class="facts">
         <li><b>Isolering</b> Mineraluld mellem stolperne og mellem de indvendige lægter.</li>
+        <li><b>Mus ved soklen</b> Sæt et musebånd af metal nederst bag træet. Før det helt ud i hjørnerne og ved indhakket. Luft og vand skal stadig kunne komme ud.</li>
+        <li><b>Insekter og åbninger</b> Beskyt åbne spalter ved udhæng, vinduer og døre med egnede ventilationsprofiler. Tæt omkring rør og kabler. Kontrollér tætningslisterne langs portens sider og bund.</li>
+        <li><b>Alternativ</b> Undersøg OSB bag ét lag gips til værktøjsophæng. Vindgipsen på ydersiden har en anden opgave som vindspærre.</li>
         <li><b>Ultra Board</b> Skruefast gips til indersiden. Tunge skabe kræver egnet støtte.</li>
         <li><b>Tag</b> Isolering mellem og under spærene på skråtaget. På lavtaget undersøger vi isolering over det bærende underlag.</li>
         <li><b>Skal afklares</b> Plads ved døre, bord og tagspring. Samlinger, fastgørelse, fugt, varmetab, brand og bæring.</li>
       </ul>
+      <div class="back-topics">
+  <a href="#emner">↑ Alle emner</a>
+  
+</div>
+
     </details>
     <details id="hjoerne">
       <summary>Hvad bærer taget ved indhakket?</summary>
@@ -441,6 +531,11 @@
         <li><b>Bryggers</b> Åbningen er under det lave tag. Trin, dør og brandadskillelse er uafklarede.</li>
         <li><b>Skal beregnes</b> Bæreevne, samlinger og fundament.</li>
       </ul>
+      <div class="back-topics">
+  <a href="#emner">↑ Alle emner</a>
+  
+</div>
+
     </details>
     <details id="luft">
       <summary>Hvordan ventileres garagen og værkstedet?</summary>
@@ -464,9 +559,15 @@
       <ul class="facts">
         <li><b>Laserarbejde</b> Brug kun laseregnet krydsfiner. Hold opsyn hele tiden. Vi undersøger først afkast over tag, væk fra vinduet.</li>
         <li><b>Samtidig drift</b> Printer og metalbearbejdning har hver sit aftræk. De to fræseres behov skal afklares.</li>
+        <li><b>Riste og net</b> Vælg rensbare riste til friskluft. Fint net i maskinernes afkast kan stoppe til. Følg leverandørens anvisning, og kontrollér luftmængden.</li>
         <li><b>Stiplede linjer</b> Forslag til placering. Der er endnu ingen huller i væg eller tag.</li>
         <li><b>Før vi vælger</b> Tjek filtre, luftmængde, støj og afstand til vinduer, luftindtag og naboer.</li>
       </ul>
+      <div class="back-topics">
+  <a href="#emner">↑ Alle emner</a>
+  
+</div>
+
     </details>
     <details id="el">
       <summary>Hvor skal der være strøm og lys?</summary>
@@ -474,22 +575,183 @@
         <li><b>14 dobbeltstik inde</b> Fire ved bænken, fire på hver langvæg og ét på hver side af porten.</li>
         <li><b>Tre udendørs stik</b> Ét ved hver sidedør og ét ved porten.</li>
         <li><b>Maskiner</b> Tre særskilte tilslutningssteder ved bænken. Reservér også strøm til udsugning, kompressor, varme og portmotor.</li>
-        <li><b>Ladeboks</b> Prøv pladsen mellem bryggersdøren og bænken. Hold kablet fri af dør, trin og gangareal.</li>
-        <li><b>Lys</b> To rækker langs bilen, særskilt lys over bænken og udelys ved port og begge sidedøre.</li>
+        <li><b>Ladeboks</b> Ved bakning ligger bilens højre side til venstre set fra vejen. I skitsen spærrer traileren for den direkte vej fra venstre væg til bilen. Prøv først ved bryggersdøren. Kontrollér rækkevidde og fri passage.</li>
+        <li><b>Undertavle</b> En ny tavle er med i <a href="#oekonomi">prisoverslaget</a>. Planlæg tydeligt mærkede grupper. Hold lys adskilt fra maskinfejl. En ny tavle giver ingen ekstra forsyningskapacitet.</li>
+        <li><b>Lys</b> To rækker langs bilen, særskilt lys over bænken og udelys ved port og begge sidedøre. Vælg Nat under 3D-modellen for at sammenligne med lyset tændt og slukket.</li>
         <li><b>Før udførelse</b> En autoriseret elinstallatørvirksomhed skal kontrollere kapacitet, grupper, beskyttelse og føringsveje. Modellen viser kun forslag til placering.</li>
       </ul>
+    <a href="#garage-3d" data-inspect="carPower">Sammenlign ladeboksen i 3D</a>
+      <div class="back-topics">
+  <a href="#emner">↑ Alle emner</a>
+  
+</div>
+
     </details>
     <details id="regnvand">
       <summary>Hvor løber regnvandet hen?</summary>
       <ul class="facts water">
-        <li><b>Ved porten</b> Et nedløb på hver side holder gangarealet langs garagen frit.</li>
+        <li><b>Ved porten</b> To flade zinkrør med den 100 mm brede side mod vejen. Røret er 50 mm dybt. Med 30 mm luft bagved er der 80 mm fra facade til rørfront, ca. 84 mm ved bøjlerne. Tragten fylder mere.</li>
         <li><b>Mod haven</b> Vend faldet på højre rende. Før den rundt om hjørnet og ned til venstre for vinduet, set fra haven.</li>
         <li><b>Ved indhakket</b> Lavtaget har sin egen rende og sit eget nedløb.</li>
         <li><b>Under jorden</b> Vi undersøger, om vandet kan nedsives i en faskine.</li>
         <li><b>Skal afklares</b> Placering, kapacitet, beskyttelse mod påkørsel og afløb ved kraftig regn.</li>
       </ul>
+      <div class="back-topics">
+  <a href="#emner">↑ Alle emner</a>
+  
+</div>
+
     </details>
-  </div>
+        <details id="taglag">
+      <summary>Tagopbygning og loft</summary>
+      <p><b>Højtaget i C · 25°</b> Lokalplanen kræver røde teglsten. En flad, naturrød falstagsten som Creaton Domino giver et roligt mønster som skifer. Brochurens middelværdier giver ca. 53 kg pr. m² alene til stenene. Kontrollér vægt, spær, kipbjælke og bæring over porten.</p>
+      <p><b>Lettere alternativer</b> Teglrøde aluminiumsspån som PREFA DS.19 eller stålplader med teglprofil kræver særskilt afklaring om dispensation. Farven alene opfylder ikke materialekravet.</p>
+      <p>Forslag til det skrå tag, udefra og ind. Tjek den samlede tykkelse mod frihøjden og husets udhæng.</p>
+      <ol class="layers-list">
+        <li><b>Tagbelægning</b> Undersøg flade røde tegl først. Kontrollér sten og tilskæringer ved valm og tagspring.</li>
+        <li><b>Lægter og afstandslister</b> Bærer stenene og giver luft og vand en vej ned mod tagfoden.</li>
+        <li><b>Undertag</b> Leder indtrængende vand ud. Ventilation og tilslutninger afhænger af det valgte system.</li>
+        <li><b>Spær og isolering</b> Isolering mellem og eventuelt under spærene. Kontrollér kuldebroer ved kip, tagfod og tagspring.</li>
+        <li><b>Lufttæt lag</b> Dampspærre på den varme side med tæt tilslutning til væggene og ved rør.</li>
+        <li><b>Forskalling og loft</b> Plads til installationer. Troldtekt undersøges som synligt akustikloft. Kontrollér underlag, fastgørelse og evt. brandbeskyttelse bag pladerne.</li>
+      </ol>
+      <ul class="facts">
+        <li><b>Fugle ved tagrenden</b> Sæt et ventileret fuglegitter under den nederste række tegl på begge langsider og over porten. Vælg en profil, der passer til stenen.</li>
+        <li><b>Plads til luft</b> For Domino skal der stadig være mindst 200 cm² fri åbning pr. meter efter montering. Kontrollér også kip, valm og tagspring. Se Domino, maj 2026, s. 6.</li>
+        <li><b>Ved bryggersdøren</b> Tagpap har ingen åbne bølger under sten. Luk åbne ender og beskyt kun de luftspalter, konstruktionen skal have. Hold vandets vej fri.</li>
+      </ul>
+      <p><b>Lavtaget ved huset · 3 % fald</b> Det svarer til ca. 1,7°. Her undersøger vi tagpap med eget afløb. Få kommunen til at vurdere både materialet og afvigelsen fra de 25–45°, som lokalplanen angiver. Forskellige hældninger skal også godkendes.</p>
+      <a href="#tagvalg">Se de fem tagforslag</a>
+      <div class="back-topics">
+  <a href="#emner">↑ Alle emner</a>
+  
+</div>
+
+    </details>
+    <details id="skelet">
+      <summary>Bygningens bærende skelet</summary>
+      <ul class="facts">
+        <li><b>Fra tag til jord</b> Spærene afleverer lasten til kipbjælke og vægge. Bjælker, stolper og fundament fører den ned i jorden.</li>
+        <li><b>Ved åbninger</b> Overliggere skal føre lasten ud på begge sider af port, vinduer og døre.</li>
+        <li><b>Før valg</b> Eftervis vindafstivning, samlinger, forankring og en selvstændig bæring ved huset.</li>
+      </ul>
+      <a href="#garage-3d" data-inspect="frame">Se skelettet i 3D</a>
+      <div class="back-topics">
+  <a href="#emner">↑ Alle emner</a>
+  
+</div>
+
+    </details>
+    <details id="port">
+      <summary>Garageport og frihøjde</summary>
+      <ul class="facts">
+        <li><b>Fastlagt</b> Én isoleret port mod vejen med en bredde på 4 m.</li>
+        <li><b>Prøve i 3D</b> Fem led kører op og ind under loftet. Åbningen er vist 2.125 mm høj. Ruderne øverst er et forslag.</li>
+        <li><b>Før bestilling</b> Kontrollér den frie passage under beslag, motorens placering, lys og 3 m frihøjde midt i garagen. Sammenlign isolering med og uden glas for hele porten.</li>
+      </ul>
+      <a href="#garage-3d" data-inspect="gate">Prøv porten i 3D</a>
+      <div class="back-topics">
+  <a href="#emner">↑ Alle emner</a>
+  
+</div>
+
+    </details>
+    <details id="fundament">
+      <summary>Fundament, terrændæk og gulv</summary>
+      <ul class="facts">
+        <li><b>Før udgravning</b> Undersøg jordens bæreevne, grundvand, frostsikring og dybden på husets og stolpens fundamenter.</li>
+        <li><b>Gulvet</b> Afstem trin ved bryggers, portens bundtætning og afvanding med det færdige gulv inklusive epoxy.</li>
+        <li><b>Åben beregning</b> Fundament, kapillarbrydende lag, isolering, fugt- og radonsikring, beton, armering og punktlaster fra maskiner.</li>
+      </ul>
+      <a href="#ledninger">Se hvad der skal findes i jorden</a>
+      <div class="back-topics">
+  <a href="#emner">↑ Alle emner</a>
+  
+</div>
+
+    </details>
+    <details id="ledninger">
+      <summary>Eksisterende stikledninger under og ved garagen</summary>
+      <ul class="facts">
+        <li><b>Mulig konflikt</b> Kortet viser et regnvandsstik nær garagen. Det faktiske forløb og dybden er uafklarede.</li>
+        <li><b>Spor hver forsyning</b> El og ladekabel, vand, fjernvarme, spildevand, regnvand samt eventuelt fiber og tele. Sammenhold ledningsejernes oplysninger med private tegninger og sporing på stedet.</li>
+        <li><b>Før gravning</b> Private stik kan mangle i Ledningsejerregistret. Få placering og dybde på samme plan som fundamenter, udgravning og adgang til reparation. Markér eksisterende, omlagte og nye ledninger hver for sig.</li>
+      </ul>
+      <div class="back-topics">
+  <a href="#emner">↑ Alle emner</a>
+  
+</div>
+
+    </details>
+    <details id="faskine">
+      <summary>Faskine og nedgravning</summary>
+      <ul class="facts">
+        <li><b>Find udløbet</b> Følg hvert eksisterende nedløb. Ældre dokumenter nævner en faskine. Placering, tilstand og nuværende tilslutning er ukendte.</li>
+        <li><b>Hvor meget vand?</b> 20 mm regn på tag C giver cirka 892 liter før tab, alene fra garagen. Den nødvendige størrelse afhænger også af jordens evne til at optage vand.</li>
+        <li><b>Før nedgravning</b> Undersøg nedsivning, grundvand, rørfald, afstande, jorddække og trafiklast. Vis sandfang, rensning og hvor vandet løber hen ved skybrud. Indhent nødvendig tilladelse før etablering.</li>
+      </ul>
+      <a href="#regnvand">Se nedløbene</a>
+      <div class="back-topics">
+  <a href="#emner">↑ Alle emner</a>
+  
+</div>
+
+    </details>
+    <details id="br18">
+      <summary>Kontrol efter BR18</summary>
+      <p><b>Faglig kontrol udestår.</b> Sammenhold hver løsning med den relevante bestemmelse, tegning og beregning før godkendelse.</p>
+      <ul class="facts">
+        <li><b>Byggeret</b> Klassifikation, areal, afstand til skel, terræn og højder. Undersøg også retten til åbninger mod nabosiden.</li>
+        <li><b>Brand og konstruktion</b> Forbindelsen til huset, vægge, døre, redningsåbninger, bæreevne og stabilitet.</li>
+        <li><b>Indeklima</b> Energi ved helårsopvarmning, fugt, ventilation, værkstedsbrug og sikker bortledning af vand.</li>
+      </ul>
+      <a href="#byggetilladelse">Til byggelederens overblik</a>
+      <div class="back-topics">
+  <a href="#emner">↑ Alle emner</a>
+  
+</div>
+
+    </details>
+    <details id="placering">
+      <summary>Skel, adgang og lokalplan</summary>
+      <ul class="facts">
+        <li><b>Placering</b> Vejskellet følger en anden vinkel end husmuren. Afklar skel, vejret og terræn ved alle hjørner. Asfalt alene fortæller ikke, hvilken type skel der er tale om.</li>
+        <li><b>Planforhold</b> Afklar lavtagets hældning, træfacade, tagmateriale og registrerede træer. Begrund hver eventuel afvigelse separat.</li>
+        <li><b>Før nedrivning</b> Afklar gældende lokalplaner og krav til materiale for både carport og ny garage med kommunen.</li>
+      </ul>
+      <div class="back-topics">
+  <a href="#emner">↑ Alle emner</a>
+  
+</div>
+
+    </details>
+    <details id="indretning">
+      <summary>Bil, trailer og filebænk</summary>
+      <ul class="facts">
+        <li><b>Brug</b> Én bil bakkes ind. Der skal også kunne skubbes en frakoblet trailer ind ved siden af bilen.</li>
+        <li><b>Arbejdsplads</b> En sammenhængende 80 cm dyb filebænk langs gavlen. Undersøg særskilt understøtning, vibrationer og serviceplads ved maskinerne.</li>
+        <li><b>Adgang</b> Kontrollér dørslag, stakit, ladeledning, åben bagklap og passagen mellem bil og bænk.</li>
+      </ul>
+      <div class="back-topics">
+  <a href="#emner">↑ Alle emner</a>
+  
+</div>
+
+    </details>
+    <details id="varme">
+      <summary>Varme, isolering og fugt</summary>
+      <ul class="facts">
+        <li><b>Mål</b> 20 °C hele året. Sammenlign fjernvarme og luft til luft-varmepumpe med investering, service og prisudvikling.</li>
+        <li><b>Fugt</b> En våd bil tilfører vand. Varme kan sænke den relative luftfugtighed, mens ventilation eller affugtning fjerner vandet.</li>
+        <li><b>Kontrol</b> Beregn varmetab og overfladetemperatur ved port, sokkel, tag og metaldele. Afstem luftskiftet med udsugningen ved maskinerne.</li>
+      </ul>
+      <div class="back-topics">
+  <a href="#emner">↑ Alle emner</a>
+  
+</div>
+
+    </details>
+
 </section>
 
 
@@ -627,87 +889,2187 @@
     <section id="oekonomi" class="section costs" aria-labelledby="cost-heading">
   <div class="shell">
     <header class="section-heading">
-      <p class="eyebrow">Prisoverslag · 17. december 2026</p>
+      <p class="eyebrow">Budget · 17. december 2026 · inkl. moms</p>
       <h2 id="cost-heading">Hvad koster garagen?</h2>
-      <p>Vi har priseksempler på porten og vægpladerne. Resten af byggeriet mangler priser. Prøv dine egne tal i hele kroner inkl. moms. Beregningen bliver i denne fane.</p>
+      <p>Her er priseksempler og åbne poster fra ansøgning til færdigt værksted. Den samlede pris vises først, når alle poster er afklaret.</p>
     </header>
-    <div class="cost-grid">
-      <aside aria-label="Overslag for byggeriet">
-        <p id="estimate-label">Delsum for 3 priseksempler</p>
-        <p id="estimate-value">31.743 kr.</p>
-        <div id="estimate-status" aria-live="polite">
-          <p>Samlet pris afventer 10 poster.</p>
-        </div>
-        <hr>
-        <h3>Årlig drift</h3>
-        <p>Ca. 2.300 kr. for varme alene i et regneeksempel med luft-til-luft-varmepumpe. Service, filtre, ventilation og maskinernes elforbrug kommer oveni.</p>
-        <button id="clear-costs" hidden>Gendan priseksempler</button>
-      </aside>
-      <div>
-        <div class="cost-inputs" hidden>
-          <label>Port med motor og montage
-            <select id="port-cost">
-              <option value="22365">Uden glas · 22.365 kr.</option>
-              <option value="25460">Panoramaglas · 25.460 kr.</option>
-              <option value="25880">Glas med sprosser · 25.880 kr.</option>
-            </select>
-          </label>
-          <label>Indvendige vægplader
-            <select id="board-cost">
-              <option value="4788">Ultra Board · 4.788 kr.</option>
-              <option value="7916">OSB og gips · 7.916 kr.</option>
-            </select>
-          </label>
-          <p>Udvendig vindgips <strong>4.590 kr.</strong></p>
-        </div>
-        <noscript>Port uden glas 22.365 kr., Ultra Board 4.788 kr. og vindgips 4.590 kr. Brug JavaScript for at afprøve andre tal.</noscript>
-        <details id="extras">
-          <summary>Resten af byggeriet · 10 poster</summary>
-          <p>Medtag arbejde, fragt og materialer under hver post. Lad ukendte priser stå tomme. Skriv kun 0 ved en kendt nuludgift.</p>
-          <div class="extras-body">
-            
-              <label>Rådgivning, opmåling og byggesag <input type="text" inputmode="numeric" autocomplete="off" placeholder="Ukendt" maxlength="11"></label>
-            
-              <label>Nedrivning og bortskaffelse <input type="text" inputmode="numeric" autocomplete="off" placeholder="Ukendt" maxlength="11"></label>
-            
-              <label>Jordarbejde, fundament, gulv og overflade <input type="text" inputmode="numeric" autocomplete="off" placeholder="Ukendt" maxlength="11"></label>
-            
-              <label>Træskelet, isolering, facade og øvrigt vægarbejde <input type="text" inputmode="numeric" autocomplete="off" placeholder="Ukendt" maxlength="11"></label>
-            
-              <label>Tag, tagrender og samling mod huset <input type="text" inputmode="numeric" autocomplete="off" placeholder="Ukendt" maxlength="11"></label>
-            
-              <label>Vinduer, døre, brand og tilpasning ved porten <input type="text" inputmode="numeric" autocomplete="off" placeholder="Ukendt" maxlength="11"></label>
-            
-              <label>Regnvand, ledninger og belægning <input type="text" inputmode="numeric" autocomplete="off" placeholder="Ukendt" maxlength="11"></label>
-            
-              <label>El, belysning, opladning og værkstedsindretning <input type="text" inputmode="numeric" autocomplete="off" placeholder="Ukendt" maxlength="11"></label>
-            
-              <label>Varme, ventilation og maskinudsugning <input type="text" inputmode="numeric" autocomplete="off" placeholder="Ukendt" maxlength="11"></label>
-            
-              <label>Reserve til uforudsete udgifter <input type="text" inputmode="numeric" autocomplete="off" placeholder="Ukendt" maxlength="11"></label>
-            
-          </div>
-          <p id="cost-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
-        </details>
-        <details>
-          <summary>Hvad dækker priserne?</summary>
-          <ul class="facts">
-            <li><b>Port</b> NASSAU, 4 m, med motor, levering og montage. Priser fra 16. december. Glas kan afvige fra skitsen. El og bygningsarbejde kommer oveni.</li>
-            <li><b>Plader</b> 10-4, 17. december. Ca. 55 m² plus 10 % spild afrundet til hele plader. Ultra Board er glasfiberforstærket, skruefast gips til indvendig brug.</li>
-            <li><b>Øvrigt vægarbejde</b> Husk skruer, forstærkninger og montage.</li>
-            <li><b>Varme</b> 3.887 kWh varme pr. år ved 20 °C, årsvirkningsgrad 3,5 og elpris 2,07 kr./kWh. Isolering og luftskifte påvirker forbruget. Drift er uden for byggesummen.</li>
-          </ul>
-        </details>
-        <details>
-          <summary>Hvad skal afklares før byggeansøgningen?</summary>
-          <ul class="facts">
-            <li><b>Placering</b> Skel, adgang, højde, materialer og behov for dispensation.</li>
-            <li><b>Tegninger</b> Plan, facader og snit skal stemme overens.</li>
-            <li><b>Mulige ekstraudgifter</b> Forbindelsen til huset, brand, bæring, regnvand og ventilation.</li>
-          </ul>
-        </details>
-      </div>
+    <div class="budget-switch" role="group" aria-label="Vælg budget" hidden>
+      
+        <button type="button" aria-controls="budget-build" aria-pressed="true">Byggeri · 94</button>
+      
+        <button type="button" aria-controls="budget-annual" aria-pressed="false">Årlig drift · 13</button>
+      
     </div>
+    <noscript>Her er alle poster og priseksempler. Slå JavaScript til for at sammenligne beløb og beregne dit eget budget.</noscript>
+    
+      <div id="budget-build" class="cost-grid">
+        <aside aria-label="Byggeri">
+          <div class="cost-totals" aria-live="polite" aria-atomic="true">
+            <h3>Byggeri · 94 poster</h3>
+            <p class="cost-headline">Samlet pris åben</p>
+            <p class="cost-status">69 poster mangler en pris.</p>
+            <div class="cost-partial" hidden>
+              <p class="cost-label"></p>
+              <strong class="cost-value"></strong>
+            </div>
+          </div>
+          
+            <details class="cost-context">
+              <summary>Hvad koster en lignende garage?</summary>
+              <p>ByggeriBudget angiver 330.000–500.000 kr. for en enkel, isoleret trægarage på ca. 50 m² med opførelse, fundament, gulv, tag og standardport.</p>
+              <p>Vores skitse er på ca. 45 m² med værksted og en særlig samling ved huset. Guiden udelader bl.a. nedrivning, myndighedsarbejde, el, lader og varme. Sammenligningen lægges aldrig til budgettet.</p>
+            </details>
+          
+          <button type="button" class="clear-costs" hidden>Gendan priseksempler</button>
+        </aside>
+        <div class="cost-list">
+          <div class="cost-search" hidden>
+            <input type="search" aria-label="Søg i byggeri" placeholder="Find fx fundament, lader eller tag" autocomplete="off">
+            <button type="button">Ryd søgning</button>
+          </div>
+          <p class="cost-help">Åbn et fag for at se priser og omfang. Tjek om montage er med i hver pris. Dine tal bliver i fanen og forsvinder ved genindlæsning.</p>
+          <p class="cost-empty" role="status" hidden>Ingen poster i denne visning. Prøv et andet ord.</p>
+          
+            <details class="cost-group">
+              <summary><span class="cost-name">Rådgivning og byggetilladelse</span><span class="cost-count">6 åbne</span></summary>
+              <p class="group-value" hidden></p>
+              
+                <div class="cost-row" data-line="SAG-01">
+                  <div class="line-name"><span>SAG-01</span> <b>Skelpåvisning</b></div>
+                  <p id="note-SAG-01">Landinspektør. Husetspapirer, prisinterval for påvisning. Afklar vejret separat.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Skelpåvisning · prisgrundlag" aria-describedby="note-SAG-01" autocomplete="off">
+                      
+                        <option value="5000" data-high="15000" selected>Skel · 5.000–15.000 kr.</option>
+                      
+                      <option value="open">Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Skelpåvisning · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Skelpåvisning · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Skel · 5.000–15.000 kr. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="SAG-02">
+                  <div class="line-name"><span>SAG-02</span> <b>Opmåling, koter og afsætning</b></div>
+                  <p id="note-SAG-02">Mål hus, grund, vej og terræn. Afsæt fundamentet og kontrollér højder.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Opmåling, koter og afsætning · prisgrundlag" aria-describedby="note-SAG-02" autocomplete="off">
+                      
+                      <option value="open" selected>Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Opmåling, koter og afsætning · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Opmåling, koter og afsætning · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="SAG-03">
+                  <div class="line-name"><span>SAG-03</span> <b>Geoteknik og grundvand</b></div>
+                  <p id="note-SAG-03">Husetspapirer, eksempel med én til to boringer ved en tilbygning. Aftal rapport og funderingsråd.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Geoteknik og grundvand · prisgrundlag" aria-describedby="note-SAG-03" autocomplete="off">
+                      
+                        <option value="6500" data-high="11000" selected>Geoteknik · 6.500–11.000 kr.</option>
+                      
+                      <option value="open">Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Geoteknik og grundvand · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Geoteknik og grundvand · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Geoteknik · 6.500–11.000 kr. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="SAG-04">
+                  <div class="line-name"><span>SAG-04</span> <b>Servitutter, vejret og træer</b></div>
+                  <p id="note-SAG-04">Akter, kort, rettigheder, eventuel juridisk bistand og vurdering af bevaringskrav.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Servitutter, vejret og træer · prisgrundlag" aria-describedby="note-SAG-04" autocomplete="off">
+                      
+                      <option value="open" selected>Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Servitutter, vejret og træer · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Servitutter, vejret og træer · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="SAG-05">
+                  <div class="line-name"><span>SAG-05</span> <b>Tegninger og byggeansøgning</b></div>
+                  <p id="note-SAG-05">Husetspapirer, garageeksempel med scanning, ansøgning, kommunens svar, færdigmelding og BBR. Kommunens gebyr, dispensation og arbejdstegninger ligger udenfor.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Tegninger og byggeansøgning · prisgrundlag" aria-describedby="note-SAG-05" autocomplete="off">
+                      
+                        <option value="9895" data-high="9895" selected>Ansøgningspakke · 9.895 kr.</option>
+                      
+                      <option value="open">Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Tegninger og byggeansøgning · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Tegninger og byggeansøgning · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Ansøgningspakke · 9.895 kr. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="SAG-06">
+                  <div class="line-name"><span>SAG-06</span> <b>Statik og lastveje</b></div>
+                  <p id="note-SAG-06">Husetspapirer, enkel garage med opmåling og beregningsgrundlag. Afklar omfang og modregn fælles opmåling.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Statik og lastveje · prisgrundlag" aria-describedby="note-SAG-06" autocomplete="off">
+                      
+                        <option value="8990" data-high="8990" selected>Enkel statik · 8.990 kr.</option>
+                      
+                      <option value="open">Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Statik og lastveje · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Statik og lastveje · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Enkel statik · 8.990 kr. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="SAG-07">
+                  <div class="line-name"><span>SAG-07</span> <b>Brand og energi</b></div>
+                  <p id="note-SAG-07">Klassifikation, brandadskillelse, fugt, varmetab, ventilation, eventuel klimaberegning og certificeret kontrol.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Brand og energi · prisgrundlag" aria-describedby="note-SAG-07" autocomplete="off">
+                      
+                      <option value="open" selected>Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Brand og energi · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Brand og energi · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="SAG-08">
+                  <div class="line-name"><span>SAG-08</span> <b>Udførelsestegninger og tilsyn</b></div>
+                  <p id="note-SAG-08">Detaljer, fagkoordinering, udbud, byggeledelse og kontrol før lukning. Hold kun ekstra rådgivning her.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Udførelsestegninger og tilsyn · prisgrundlag" aria-describedby="note-SAG-08" autocomplete="off">
+                      
+                      <option value="open" selected>Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Udførelsestegninger og tilsyn · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Udførelsestegninger og tilsyn · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="SAG-09">
+                  <div class="line-name"><span>SAG-09</span> <b>Kommunale gebyrer</b></div>
+                  <p id="note-SAG-09">Afklar dato og klassifikation. Eksempler på lokale satser for en byggesag. Fra 2027 gælder 410 kr./time for øvrige ansøgninger, fx integreret byggeri. Vælg kun én ordning.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Kommunale gebyrer · prisgrundlag" aria-describedby="note-SAG-09" autocomplete="off">
+                      
+                        <option value="1230" data-high="1230">2026 · 1.230 kr.</option>
+                      
+                        <option value="1263" data-high="1263">2027, separat · 1.263 kr.</option>
+                      
+                      <option value="open" selected>Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Kommunale gebyrer · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Kommunale gebyrer · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. 2026 · 1.230 kr. 2027, separat · 1.263 kr. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="SAG-10">
+                  <div class="line-name"><span>SAG-10</span> <b>Dispensation og helhedsvurdering</b></div>
+                  <p id="note-SAG-10">Afklar forhåndsdialog, lokalplan og naboer. Husetspapirer angiver et rådgivertillæg, hvis det bliver nødvendigt.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Dispensation og helhedsvurdering · prisgrundlag" aria-describedby="note-SAG-10" autocomplete="off">
+                      
+                        <option value="1995" data-high="1995">Rådgivertillæg · 1.995 kr.</option>
+                      
+                      <option value="open" selected>Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Dispensation og helhedsvurdering · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Dispensation og helhedsvurdering · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. Rådgivertillæg · 1.995 kr. </noscript>
+                </div>
+              
+            </details>
+          
+            <details class="cost-group">
+              <summary><span class="cost-name">Carport og byggeplads</span><span class="cost-count">6 åbne</span></summary>
+              <p class="group-value" hidden></p>
+              
+                <div class="cost-row" data-line="PL-01">
+                  <div class="line-name"><span>PL-01</span> <b>Miljø og byggeaffald</b></div>
+                  <p id="note-PL-01">Screening, prøver, anmeldelse og eventuel sanering før nedrivning.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Miljø og byggeaffald · prisgrundlag" aria-describedby="note-PL-01" autocomplete="off">
+                      
+                      <option value="open" selected>Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Miljø og byggeaffald · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Miljø og byggeaffald · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="PL-02">
+                  <div class="line-name"><span>PL-02</span> <b>Nedrivning af carport</b></div>
+                  <p id="note-PL-02">BygEntreprise, interval for en mindre carport. Afklar hvad der følger med af fundament og affald.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Nedrivning af carport · prisgrundlag" aria-describedby="note-PL-02" autocomplete="off">
+                      
+                        <option value="5000" data-high="20000" selected>Nedrivning · 5.000–20.000 kr.</option>
+                      
+                      <option value="open">Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Nedrivning af carport · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Nedrivning af carport · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Nedrivning · 5.000–20.000 kr. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="PL-03">
+                  <div class="line-name"><span>PL-03</span> <b>Rester af fundament og affald</b></div>
+                  <p id="note-PL-03">Optagning, sortering, containere, transport og modtagegebyrer ud over nedrivningsprisen.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Rester af fundament og affald · prisgrundlag" aria-describedby="note-PL-03" autocomplete="off">
+                      
+                      <option value="open" selected>Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Rester af fundament og affald · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Rester af fundament og affald · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="PL-04">
+                  <div class="line-name"><span>PL-04</span> <b>Fældning af tre træer</b></div>
+                  <p id="note-PL-04">Total Træfældning, eksempel med tre træer ved bygning og bortkørsel af grene. Tilladelse og adgang afklares først.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Fældning af tre træer · prisgrundlag" aria-describedby="note-PL-04" autocomplete="off">
+                      
+                        <option value="4750" data-high="4750" selected>Tre træer · 4.750 kr.</option>
+                      
+                      <option value="open">Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Fældning af tre træer · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Fældning af tre træer · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Tre træer · 4.750 kr. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="PL-05">
+                  <div class="line-name"><span>PL-05</span> <b>Adgang og afskærmning</b></div>
+                  <p id="note-PL-05">Værn om indgang, facade, stakit, naboareal og lygtepæl. Hold adgang fri under arbejdet.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Adgang og afskærmning · prisgrundlag" aria-describedby="note-PL-05" autocomplete="off">
+                      
+                      <option value="open" selected>Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Adgang og afskærmning · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Adgang og afskærmning · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="PL-06">
+                  <div class="line-name"><span>PL-06</span> <b>Midlertidig drift</b></div>
+                  <p id="note-PL-06">Byggestrøm, vand, skur, toilet, midlertidigt afløb, afdækning, udtørring og vinterarbejde.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Midlertidig drift · prisgrundlag" aria-describedby="note-PL-06" autocomplete="off">
+                      
+                      <option value="open" selected>Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Midlertidig drift · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Midlertidig drift · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="PL-07">
+                  <div class="line-name"><span>PL-07</span> <b>Kran og leverancer</b></div>
+                  <p id="note-PL-07">Løft af spær og materialer, kørsel, aflæsning, oplagring og returpaller ud over fagpriserne.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Kran og leverancer · prisgrundlag" aria-describedby="note-PL-07" autocomplete="off">
+                      
+                      <option value="open" selected>Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Kran og leverancer · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Kran og leverancer · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="PL-08">
+                  <div class="line-name"><span>PL-08</span> <b>Stubbe og beskyttelse af rødder</b></div>
+                  <p id="note-PL-08">Stubfræsning, jordfyld, bortkørsel af rester og sikring af rodzonen ved det træ, der bevares.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Stubbe og beskyttelse af rødder · prisgrundlag" aria-describedby="note-PL-08" autocomplete="off">
+                      
+                      <option value="open" selected>Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Stubbe og beskyttelse af rødder · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Stubbe og beskyttelse af rødder · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="PL-09">
+                  <div class="line-name"><span>PL-09</span> <b>Stillads og lift</b></div>
+                  <p id="note-PL-09">Ballerup Tagrenovering, guidepris for stillads eller arbejdsplatform. Afklar lejeperiode og om det er med i tagprisen.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Stillads og lift · prisgrundlag" aria-describedby="note-PL-09" autocomplete="off">
+                      
+                        <option value="3000" data-high="12000" selected>Arbejdsplatform · 3.000–12.000 kr.</option>
+                      
+                      <option value="open">Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Stillads og lift · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Stillads og lift · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Arbejdsplatform · 3.000–12.000 kr. </noscript>
+                </div>
+              
+            </details>
+          
+            <details class="cost-group">
+              <summary><span class="cost-name">Jord, fundament og gulv</span><span class="cost-count">4 åbne</span></summary>
+              <p class="group-value" hidden></p>
+              
+                <div class="cost-row" data-line="JORD-01">
+                  <div class="line-name"><span>JORD-01</span> <b>Ekstra jordarbejde</b></div>
+                  <p id="note-JORD-01">Optag belægning, jordprøver og særlige gebyrer for forurenet jord, transport og deponi ud over grundprisen i JORD-04.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Ekstra jordarbejde · prisgrundlag" aria-describedby="note-JORD-01" autocomplete="off">
+                      
+                      <option value="open" selected>Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Ekstra jordarbejde · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Ekstra jordarbejde · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="JORD-02">
+                  <div class="line-name"><span>JORD-02</span> <b>Særlige bundforhold og dræn</b></div>
+                  <p id="note-JORD-02">Ekstra jordudskiftning, dræn eller grundvandssænkning ud over JORD-04. Kræver jordbundsundersøgelse.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Særlige bundforhold og dræn · prisgrundlag" aria-describedby="note-JORD-02" autocomplete="off">
+                      
+                      <option value="open" selected>Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Særlige bundforhold og dræn · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Særlige bundforhold og dræn · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="JORD-03">
+                  <div class="line-name"><span>JORD-03</span> <b>Sokkel og særlige fundamenter</b></div>
+                  <p id="note-JORD-03">Kun tillæg ud over JORD-04. Frostsikring, punktfundamenter, sokkelisolering, fugtspærre, puds og forankring. Afklar maskinlaster.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Sokkel og særlige fundamenter · prisgrundlag" aria-describedby="note-JORD-03" autocomplete="off">
+                      
+                      <option value="open" selected>Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Sokkel og særlige fundamenter · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Sokkel og særlige fundamenter · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="JORD-04">
+                  <div class="line-name"><span>JORD-04</span> <b>Fundament og isoleret terrændæk</b></div>
+                  <p id="note-JORD-04">Boligekspertise, 45 m² à 2.000–2.600 kr. Normal udgravning, jordkørsel, bundlag, isolering, armering og støbning. Kontrollér omfang, radonsikring, gennemføringer, fuger og fald.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Fundament og isoleret terrændæk · prisgrundlag" aria-describedby="note-JORD-04" autocomplete="off">
+                      
+                        <option value="90000" data-high="117000" selected>Opvarmet garage · 90.000–117.000 kr.</option>
+                      
+                      <option value="open">Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Fundament og isoleret terrændæk · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Fundament og isoleret terrændæk · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Opvarmet garage · 90.000–117.000 kr. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="JORD-05">
+                  <div class="line-name"><span>JORD-05</span> <b>Epoxygulv</b></div>
+                  <p id="note-JORD-05">Nivelar, priseksempel med 38,5 m² og 350–450 kr./m² for tre lag med flakes. Kontrollér nettoareal og underlag.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Epoxygulv · prisgrundlag" aria-describedby="note-JORD-05" autocomplete="off">
+                      
+                        <option value="13475" data-high="17325" selected>Tre lag · 13.475–17.325 kr.</option>
+                      
+                      <option value="open">Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Epoxygulv · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Epoxygulv · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Tre lag · 13.475–17.325 kr. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="JORD-06">
+                  <div class="line-name"><span>JORD-06</span> <b>Kanter og forbehandling</b></div>
+                  <p id="note-JORD-06">Ekstra slibning, fugtmåling, reparation, skridsikring og opkant ved væg og port ud over gulvtilbuddet.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Kanter og forbehandling · prisgrundlag" aria-describedby="note-JORD-06" autocomplete="off">
+                      
+                      <option value="open" selected>Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Kanter og forbehandling · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Kanter og forbehandling · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. </noscript>
+                </div>
+              
+            </details>
+          
+            <details class="cost-group">
+              <summary><span class="cost-name">Stikledninger, regnvand og afløb</span><span class="cost-count">7 åbne</span></summary>
+              <p class="group-value" hidden></p>
+              
+                <div class="cost-row" data-line="VAND-01">
+                  <div class="line-name"><span>VAND-01</span> <b>Påvisning af alle stik</b></div>
+                  <p id="note-VAND-01">Ledningsoplysninger, lokalisering i dybde og plan, prøvegravning og dokumentation for el, vand, varme, kloak og data.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Påvisning af alle stik · prisgrundlag" aria-describedby="note-VAND-01" autocomplete="off">
+                      
+                      <option value="open" selected>Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Påvisning af alle stik · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Påvisning af alle stik · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="VAND-02">
+                  <div class="line-name"><span>VAND-02</span> <b>TV-inspektion og sporing</b></div>
+                  <p id="note-VAND-02">MR Varmeteknik, 675 kr. i opstart og én time à 1.125 kr. Ekstra timer, spuling og påvisning i jorden ligger udenfor.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="TV-inspektion og sporing · prisgrundlag" aria-describedby="note-VAND-02" autocomplete="off">
+                      
+                        <option value="1800" data-high="1800" selected>Én time · 1.800 kr.</option>
+                      
+                      <option value="open">Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="TV-inspektion og sporing · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="TV-inspektion og sporing · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Én time · 1.800 kr. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="VAND-03">
+                  <div class="line-name"><span>VAND-03</span> <b>Ledningsomlægning</b></div>
+                  <p id="note-VAND-03">Beskyt eller flyt berørte stik og brønde under garagen. Afklar forsyningernes arbejde og rådighedskrav.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Ledningsomlægning · prisgrundlag" aria-describedby="note-VAND-03" autocomplete="off">
+                      
+                      <option value="open" selected>Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Ledningsomlægning · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Ledningsomlægning · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="VAND-04">
+                  <div class="line-name"><span>VAND-04</span> <b>Nedsivningsprøve og beregning</b></div>
+                  <p id="note-VAND-04">Find eventuel eksisterende faskine. Afklar tilstand, kapacitet, jord, grundvand, afstande og tilladelse.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Nedsivningsprøve og beregning · prisgrundlag" aria-describedby="note-VAND-04" autocomplete="off">
+                      
+                      <option value="open" selected>Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Nedsivningsprøve og beregning · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Nedsivningsprøve og beregning · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="VAND-05">
+                  <div class="line-name"><span>VAND-05</span> <b>Regnvandsløsning</b></div>
+                  <p id="note-VAND-05">Vælg én løsning. Genbrug, omlægning, ny faskine eller godkendt tilslutning. Karls Kloakservice, ny faskine ved ca. 50 m² tag.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Regnvandsløsning · prisgrundlag" aria-describedby="note-VAND-05" autocomplete="off">
+                      
+                        <option value="8000" data-high="15000">Ny faskine · 8.000–15.000 kr.</option>
+                      
+                      <option value="open" selected>Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Regnvandsløsning · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Regnvandsløsning · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. Ny faskine · 8.000–15.000 kr. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="VAND-06">
+                  <div class="line-name"><span>VAND-06</span> <b>Rør i jord og sandfang</b></div>
+                  <p id="note-VAND-06">Fra nedløb til valgt løsning. Brønde, overløb, terrænfald og retablering ud over faskineprisen.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Rør i jord og sandfang · prisgrundlag" aria-describedby="note-VAND-06" autocomplete="off">
+                      
+                      <option value="open" selected>Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Rør i jord og sandfang · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Rør i jord og sandfang · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="VAND-07">
+                  <div class="line-name"><span>VAND-07</span> <b>Vandhane og husets nedløb</b></div>
+                  <p id="note-VAND-07">Flyt eller tilpas beslaget, frostbeskyt og hold adgang til service ved bryggersdøren.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Vandhane og husets nedløb · prisgrundlag" aria-describedby="note-VAND-07" autocomplete="off">
+                      
+                      <option value="open" selected>Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Vandhane og husets nedløb · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Vandhane og husets nedløb · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="VAND-08">
+                  <div class="line-name"><span>VAND-08</span> <b>Vand inde og gulvafløb</b></div>
+                  <p id="note-VAND-08">Åbent tilvalg. Vand, vask, frostsikring, afløb, eventuelle krav til udskiller og godkendt spildevandstilslutning.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Vand inde og gulvafløb · prisgrundlag" aria-describedby="note-VAND-08" autocomplete="off">
+                      
+                      <option value="open" selected>Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Vand inde og gulvafløb · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Vand inde og gulvafløb · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. </noscript>
+                </div>
+              
+            </details>
+          
+            <details class="cost-group">
+              <summary><span class="cost-name">Træskelet, vægge og facade</span><span class="cost-count">8 åbne</span></summary>
+              <p class="group-value" hidden></p>
+              
+                <div class="cost-row" data-line="VAEG-01">
+                  <div class="line-name"><span>VAEG-01</span> <b>Bærende skelet</b></div>
+                  <p id="note-VAEG-01">Bundrem, toprem, stolper, hjørner, afstivning, beslag, forankring og montage. Tagets egne bæringer ligger under tag.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Bærende skelet · prisgrundlag" aria-describedby="note-VAEG-01" autocomplete="off">
+                      
+                      <option value="open" selected>Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Bærende skelet · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Bærende skelet · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="VAEG-02">
+                  <div class="line-name"><span>VAEG-02</span> <b>Forstærkninger ved åbninger</b></div>
+                  <p id="note-VAEG-02">Overliggere, stolper og understøtninger ved port, vinduer, døre, indhak og samling mod huset.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Forstærkninger ved åbninger · prisgrundlag" aria-describedby="note-VAEG-02" autocomplete="off">
+                      
+                      <option value="open" selected>Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Forstærkninger ved åbninger · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Forstærkninger ved åbninger · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="VAEG-03">
+                  <div class="line-name"><span>VAEG-03</span> <b>Vindgips</b></div>
+                  <p id="note-VAEG-03">10-4, 27 plader à 170 kr. til ca. 55 m² plus spild. Kun plader.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Vindgips · prisgrundlag" aria-describedby="note-VAEG-03" autocomplete="off">
+                      
+                        <option value="4590" data-high="4590" selected>Clima Board · 4.590 kr.</option>
+                      
+                      <option value="open">Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Vindgips · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Vindgips · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Clima Board · 4.590 kr. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="VAEG-04">
+                  <div class="line-name"><span>VAEG-04</span> <b>Ventileret hulrum</b></div>
+                  <p id="note-VAEG-04">Underlag af træ eller profiler, vindspærretape, afstande, skruer og inddækninger.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Ventileret hulrum · prisgrundlag" aria-describedby="note-VAEG-04" autocomplete="off">
+                      
+                      <option value="open" selected>Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Ventileret hulrum · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Ventileret hulrum · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="VAEG-05">
+                  <div class="line-name"><span>VAEG-05</span> <b>Facade og hjørner</b></div>
+                  <p id="note-VAEG-05">Træbeklædning, hjørner, afslutning ved sokkel, behandling og montage. Afklar materialekrav før valg.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Facade og hjørner · prisgrundlag" aria-describedby="note-VAEG-05" autocomplete="off">
+                      
+                      <option value="open" selected>Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Facade og hjørner · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Facade og hjørner · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="VAEG-06">
+                  <div class="line-name"><span>VAEG-06</span> <b>Vægisolering og tætning</b></div>
+                  <p id="note-VAEG-06">Isolering, dampspærre, tape og manchetter, installationslag samt kuldebroer ved stolper og åbninger.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Vægisolering og tætning · prisgrundlag" aria-describedby="note-VAEG-06" autocomplete="off">
+                      
+                      <option value="open" selected>Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Vægisolering og tætning · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Vægisolering og tætning · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="VAEG-07">
+                  <div class="line-name"><span>VAEG-07</span> <b>Indvendige vægplader</b></div>
+                  <p id="note-VAEG-07">10-4, ca. 55 m² plus spild. Vælg skruefast gips eller OSB med ét lag gips. Kontrollér plads til alle lag.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Indvendige vægplader · prisgrundlag" aria-describedby="note-VAEG-07" autocomplete="off">
+                      
+                        <option value="4788" data-high="4788" selected>Ultra Board · 4.788 kr.</option>
+                      
+                        <option value="7916" data-high="7916">OSB og gips · 7.916 kr.</option>
+                      
+                      <option value="open">Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Indvendige vægplader · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Indvendige vægplader · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Ultra Board · 4.788 kr. OSB og gips · 7.916 kr. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="VAEG-08">
+                  <div class="line-name"><span>VAEG-08</span> <b>Vægmontage og finish</b></div>
+                  <p id="note-VAEG-08">Montage af plader ude og inde. Medtag værktøjsforstærkninger, skruer, fuger, spartling, maling og lister.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Vægmontage og finish · prisgrundlag" aria-describedby="note-VAEG-08" autocomplete="off">
+                      
+                      <option value="open" selected>Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Vægmontage og finish · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Vægmontage og finish · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="VAEG-09">
+                  <div class="line-name"><span>VAEG-09</span> <b>Brandsikring ved huset</b></div>
+                  <p id="note-VAEG-09">Adskillelse, beklædning, hulrum og tætning omkring installationer ud over de øvrige vægposter.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Brandsikring ved huset · prisgrundlag" aria-describedby="note-VAEG-09" autocomplete="off">
+                      
+                      <option value="open" selected>Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Brandsikring ved huset · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Brandsikring ved huset · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="VAEG-10">
+                  <div class="line-name"><span>VAEG-10</span> <b>Musebånd ved soklen</b></div>
+                  <p id="note-VAEG-10">Prisprøve bag træfacaden, 16 stk. à 1,25 m fra Davidsen. Kun materiale. Mål de åbne stræk og tillæg overlap.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Musebånd ved soklen · prisgrundlag" aria-describedby="note-VAEG-10" autocomplete="off">
+                      
+                        <option value="608" data-high="608" selected>20 m · 608 kr.</option>
+                      
+                      <option value="open">Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Musebånd ved soklen · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Musebånd ved soklen · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>20 m · 608 kr. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="VAEG-11">
+                  <div class="line-name"><span>VAEG-11</span> <b>Øvrig skadedyrssikring og montage</b></div>
+                  <p id="note-VAEG-11">Montage af musebånd og fuglegitter, insektprofiler, hjørner, afslutninger og tætning ved rør og port. Kun tillæg ud over de øvrige fag.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Øvrig skadedyrssikring og montage · prisgrundlag" aria-describedby="note-VAEG-11" autocomplete="off">
+                      
+                      <option value="open" selected>Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Øvrig skadedyrssikring og montage · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Øvrig skadedyrssikring og montage · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. </noscript>
+                </div>
+              
+            </details>
+          
+            <details class="cost-group">
+              <summary><span class="cost-name">Spær, højtag og lavtag</span><span class="cost-count">6 åbne</span></summary>
+              <p class="group-value" hidden></p>
+              
+                <div class="cost-row" data-line="TAG-01">
+                  <div class="line-name"><span>TAG-01</span> <b>Spær, kipbjælke og valm</b></div>
+                  <p id="note-TAG-01">Bæringer, veksler, stolper, forankring, vindsikring og montage. Kontroller egenvægt ved skift af tag.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Spær, kipbjælke og valm · prisgrundlag" aria-describedby="note-TAG-01" autocomplete="off">
+                      
+                      <option value="open" selected>Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Spær, kipbjælke og valm · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Spær, kipbjælke og valm · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="TAG-02">
+                  <div class="line-name"><span>TAG-02</span> <b>Højtag med arbejdsløn</b></div>
+                  <p id="note-TAG-02">Tag-priser.dk, 45 m² med lægter og undertag. Huspriser omregnet til lille tag. Lokalplanen kræver røde tegl. Stål og fibercement kræver særskilt afklaring.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Højtag med arbejdsløn · prisgrundlag" aria-describedby="note-TAG-02" autocomplete="off">
+                      
+                        <option value="58500" data-high="90000" selected>Tegl · 58.500–90.000 kr.</option>
+                      
+                        <option value="36000" data-high="54000">Stål · 36.000–54.000 kr.</option>
+                      
+                      <option value="open">Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Højtag med arbejdsløn · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Højtag med arbejdsløn · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Tegl · 58.500–90.000 kr. Stål · 36.000–54.000 kr. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="TAG-03">
+                  <div class="line-name"><span>TAG-03</span> <b>Valm, rygning og tilskæring</b></div>
+                  <p id="note-TAG-03">Ekstra for grater, specialsten, fastgørelse, små flader og spild ud over højtagets pris.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Valm, rygning og tilskæring · prisgrundlag" aria-describedby="note-TAG-03" autocomplete="off">
+                      
+                      <option value="open" selected>Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Valm, rygning og tilskæring · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Valm, rygning og tilskæring · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="TAG-04">
+                  <div class="line-name"><span>TAG-04</span> <b>Lavtag ved bryggers</b></div>
+                  <p id="note-TAG-04">Ca. 3,7 m² med 3 % fald. Bæring, fast underlag, tagpap som forslag, opkanter og tætning. Afklar med kommunen.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Lavtag ved bryggers · prisgrundlag" aria-describedby="note-TAG-04" autocomplete="off">
+                      
+                      <option value="open" selected>Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Lavtag ved bryggers · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Lavtag ved bryggers · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="TAG-05">
+                  <div class="line-name"><span>TAG-05</span> <b>Tagspring og husets udhæng</b></div>
+                  <p id="note-TAG-05">Særskilt inddækning mod huset, tæt overgang, ventilation og eventuel tilpasning ved indgangen.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Tagspring og husets udhæng · prisgrundlag" aria-describedby="note-TAG-05" autocomplete="off">
+                      
+                      <option value="open" selected>Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Tagspring og husets udhæng · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Tagspring og husets udhæng · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="TAG-06">
+                  <div class="line-name"><span>TAG-06</span> <b>Tagisolering og tætning</b></div>
+                  <p id="note-TAG-06">Isolering, dampspærre, tape, luftspalter, ventilation og installationsrum på begge tagdele.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Tagisolering og tætning · prisgrundlag" aria-describedby="note-TAG-06" autocomplete="off">
+                      
+                      <option value="open" selected>Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Tagisolering og tætning · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Tagisolering og tætning · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="TAG-07">
+                  <div class="line-name"><span>TAG-07</span> <b>Udhæng og tagfod</b></div>
+                  <p id="note-TAG-07">Stern, vindskeder, underbeklædning, drypnæser, maling og tilpasning. Fuglegitter står separat.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Udhæng og tagfod · prisgrundlag" aria-describedby="note-TAG-07" autocomplete="off">
+                      
+                      <option value="open" selected>Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Udhæng og tagfod · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Udhæng og tagfod · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="TAG-08">
+                  <div class="line-name"><span>TAG-08</span> <b>Troldtekt og forskalling</b></div>
+                  <p id="note-TAG-08">Bygge.dk, prøve med 45 m² à 500–700 kr. monteret direkte på forskalling. Afklar forskalling, tilskæring og tillæg for skrå flader.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Troldtekt og forskalling · prisgrundlag" aria-describedby="note-TAG-08" autocomplete="off">
+                      
+                        <option value="22500" data-high="31500" selected>Loft med montage · 22.500–31.500 kr.</option>
+                      
+                      <option value="open">Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Troldtekt og forskalling · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Troldtekt og forskalling · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Loft med montage · 22.500–31.500 kr. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="TAG-09">
+                  <div class="line-name"><span>TAG-09</span> <b>Ventileret fuglegitter</b></div>
+                  <p id="note-TAG-09">Prisprøve ved tagfoden, 20 stk. à 1 m fra 10-4. Kun materiale. Kontrollér fri åbning og pasform til flad tegl.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Ventileret fuglegitter · prisgrundlag" aria-describedby="note-TAG-09" autocomplete="off">
+                      
+                        <option value="340" data-high="340" selected>20 m · 340 kr.</option>
+                      
+                      <option value="open">Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Ventileret fuglegitter · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Ventileret fuglegitter · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>20 m · 340 kr. </noscript>
+                </div>
+              
+            </details>
+          
+            <details class="cost-group">
+              <summary><span class="cost-name">Tagrender og nedløb</span><span class="cost-count">3 åbne</span></summary>
+              <p class="group-value" hidden></p>
+              
+                <div class="cost-row" data-line="REGN-01">
+                  <div class="line-name"><span>REGN-01</span> <b>Tagrender på højtaget</b></div>
+                  <p id="note-REGN-01">Ballerup Tagrenovering, eksempel med 20 m loddet zink inkl. montage à 700–1.200 kr. Afklar opmåling, hjørner, fald og rendejern.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Tagrender på højtaget · prisgrundlag" aria-describedby="note-REGN-01" autocomplete="off">
+                      
+                        <option value="14000" data-high="24000" selected>Zink, 20 m · 14.000–24.000 kr.</option>
+                      
+                      <option value="open">Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Tagrender på højtaget · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Tagrender på højtaget · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Zink, 20 m · 14.000–24.000 kr. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="REGN-02">
+                  <div class="line-name"><span>REGN-02</span> <b>To flade zinknedløb ved porten</b></div>
+                  <p id="note-REGN-02">Mørk zink. Ca. 100 mm bred front og 50 mm rørdybde. Pris på to rør à ca. 2,59 m med overgange, beslag, samlinger, levering og montage mangler.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="To flade zinknedløb ved porten · prisgrundlag" aria-describedby="note-REGN-02" autocomplete="off">
+                      
+                      <option value="open" selected>Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="To flade zinknedløb ved porten · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="To flade zinknedløb ved porten · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="REGN-03">
+                  <div class="line-name"><span>REGN-03</span> <b>Lavtagets egen afvanding</b></div>
+                  <p id="note-REGN-03">Rende, udløb, tredje nedløb, løvfang, overløb og adgang til rensning ved indhakket.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Lavtagets egen afvanding · prisgrundlag" aria-describedby="note-REGN-03" autocomplete="off">
+                      
+                      <option value="open" selected>Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Lavtagets egen afvanding · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Lavtagets egen afvanding · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="REGN-04">
+                  <div class="line-name"><span>REGN-04</span> <b>Alternativ ved haven</b></div>
+                  <p id="note-REGN-04">Kun ved ændret placering. Medtag ekstra rendehjørne, ændret fald, rør og tilslutning i stedet for det flyttede nedløb.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Alternativ ved haven · prisgrundlag" aria-describedby="note-REGN-04" autocomplete="off">
+                      
+                      <option value="open" selected>Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Alternativ ved haven · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Alternativ ved haven · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. </noscript>
+                </div>
+              
+            </details>
+          
+            <details class="cost-group">
+              <summary><span class="cost-name">Port, vinduer og døre</span><span class="cost-count">3 åbne</span></summary>
+              <p class="group-value" hidden></p>
+              
+                <div class="cost-row" data-line="AAB-01">
+                  <div class="line-name"><span>AAB-01</span> <b>Isoleret ledhejseport</b></div>
+                  <p id="note-AAB-01">NASSAU, 4 m. Motor, levering og montage indgår. Vælg én glastype. El og bygningsarbejde ligger særskilt.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Isoleret ledhejseport · prisgrundlag" aria-describedby="note-AAB-01" autocomplete="off">
+                      
+                        <option value="22365" data-high="22365" selected>Uden glas · 22.365 kr.</option>
+                      
+                        <option value="25460" data-high="25460">Panoramaglas · 25.460 kr.</option>
+                      
+                      <option value="open">Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Isoleret ledhejseport · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Isoleret ledhejseport · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Uden glas · 22.365 kr. Panoramaglas · 25.460 kr. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="AAB-02">
+                  <div class="line-name"><span>AAB-02</span> <b>Tilpasning ved port</b></div>
+                  <p id="note-AAB-02">Opmåling, ekstra karme, skinner, tætninger, sikring og overgang til indkørsel ud over portleverancen.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Tilpasning ved port · prisgrundlag" aria-describedby="note-AAB-02" autocomplete="off">
+                      
+                      <option value="open" selected>Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Tilpasning ved port · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Tilpasning ved port · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="AAB-03">
+                  <div class="line-name"><span>AAB-03</span> <b>Tre vinduer</b></div>
+                  <p id="note-AAB-03">Outline, to på siden i 1.000 × 1.000 og ét mod haven i 1.600 × 800 mm. Prøvemål før montage. Uden montage.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Tre vinduer · prisgrundlag" aria-describedby="note-AAB-03" autocomplete="off">
+                      
+                        <option value="20391" data-high="20391" selected>Listepris · 20.391 kr.</option>
+                      
+                      <option value="open">Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Tre vinduer · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Tre vinduer · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Listepris · 20.391 kr. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="AAB-04">
+                  <div class="line-name"><span>AAB-04</span> <b>To udvendige døre</b></div>
+                  <p id="note-AAB-04">Outline, prøve med Vidar og Brage. Glasdør mod indgangen og havedør. Kontrollér glas, karm, åbningsretning og farve. Uden montage.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="To udvendige døre · prisgrundlag" aria-describedby="note-AAB-04" autocomplete="off">
+                      
+                        <option value="25695" data-high="25695" selected>Listepris · 25.695 kr.</option>
+                      
+                      <option value="open">Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="To udvendige døre · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="To udvendige døre · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Listepris · 25.695 kr. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="AAB-05">
+                  <div class="line-name"><span>AAB-05</span> <b>Montage af tre vinduer og to døre</b></div>
+                  <p id="note-AAB-05">NSF, eksempel med tre mindre vinduer, to enkeltdøre og kørsel. Satser for udskiftning, nybyggeri skal prissættes særskilt. Øvre pris med tillæg for fem elementer med trelagsglas.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Montage af tre vinduer og to døre · prisgrundlag" aria-describedby="note-AAB-05" autocomplete="off">
+                      
+                        <option value="13299" data-high="14799" selected>Standardmontage · 13.299–14.799 kr.</option>
+                      
+                      <option value="open">Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Montage af tre vinduer og to døre · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Montage af tre vinduer og to døre · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Standardmontage · 13.299–14.799 kr. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="AAB-06">
+                  <div class="line-name"><span>AAB-06</span> <b>Bryggersdør og trin</b></div>
+                  <p id="note-AAB-06">Eksisterende åbning, eventuel branddør, lukning, tætning, niveau og trin ned til færdigt gulv.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Bryggersdør og trin · prisgrundlag" aria-describedby="note-AAB-06" autocomplete="off">
+                      
+                      <option value="open" selected>Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Bryggersdør og trin · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Bryggersdør og trin · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="AAB-07">
+                  <div class="line-name"><span>AAB-07</span> <b>Tilbehør og færdiggørelse</b></div>
+                  <p id="note-AAB-07">Fragt, greb, låse, karme, bundstykker, opklodsning, fuger, sålbænke, false og finish ud over elementer og montage.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Tilbehør og færdiggørelse · prisgrundlag" aria-describedby="note-AAB-07" autocomplete="off">
+                      
+                      <option value="open" selected>Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Tilbehør og færdiggørelse · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Tilbehør og færdiggørelse · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. </noscript>
+                </div>
+              
+            </details>
+          
+            <details class="cost-group">
+              <summary><span class="cost-name">El, lys og ladeboks</span><span class="cost-count">7 åbne</span></summary>
+              <p class="group-value" hidden></p>
+              
+                <div class="cost-row" data-line="EL-01">
+                  <div class="line-name"><span>EL-01</span> <b>Ny undertavle med udstyr</b></div>
+                  <p id="note-EL-01">Bramtech Tavle 17. El og Belysning eller VVSplaneten, samme vare. Kun materiel. Installatøren fastlægger bestykningen.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Ny undertavle med udstyr · prisgrundlag" aria-describedby="note-EL-01" autocomplete="off">
+                      
+                        <option value="4302" data-high="4302" selected>El og Belysning · 4.302 kr.</option>
+                      
+                        <option value="3707" data-high="3707">VVSplaneten · 3.707 kr.</option>
+                      
+                      <option value="open">Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Ny undertavle med udstyr · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Ny undertavle med udstyr · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>El og Belysning · 4.302 kr. VVSplaneten · 3.707 kr. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="EL-02">
+                  <div class="line-name"><span>EL-02</span> <b>Tavlemontage og forsyning</b></div>
+                  <p id="note-EL-02">Hustavle, nedlæg gammel gruppe, ny forsyning, kabelgrav, indføring, jord, beskyttelse, montage, test og dokumentation.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Tavlemontage og forsyning · prisgrundlag" aria-describedby="note-EL-02" autocomplete="off">
+                      
+                      <option value="open" selected>Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Tavlemontage og forsyning · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Tavlemontage og forsyning · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="EL-03">
+                  <div class="line-name"><span>EL-03</span> <b>Kapacitet og laststyring</b></div>
+                  <p id="note-EL-03">Verificér hovedsikringer og samtidig drift. Eventuel netbetaling, større forsyning eller styring af belastning.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Kapacitet og laststyring · prisgrundlag" aria-describedby="note-EL-03" autocomplete="off">
+                      
+                      <option value="open" selected>Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Kapacitet og laststyring · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Kapacitet og laststyring · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="EL-04">
+                  <div class="line-name"><span>EL-04</span> <b>Lys og almindelige stik</b></div>
+                  <p id="note-EL-04">ByggeriBudget, grundinstallation med nærliggende egnet elforsyning. Kun enkel rumbelysning og få stik.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Lys og almindelige stik · prisgrundlag" aria-describedby="note-EL-04" autocomplete="off">
+                      
+                        <option value="8000" data-high="20000" selected>Enkel el · 8.000–20.000 kr.</option>
+                      
+                      <option value="open">Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Lys og almindelige stik · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Lys og almindelige stik · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Enkel el · 8.000–20.000 kr. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="EL-05">
+                  <div class="line-name"><span>EL-05</span> <b>Værkstedsstrøm og arbejdslys</b></div>
+                  <p id="note-EL-05">Ekstra udtag, føringsveje, grupper til begge CNC-maskiner, printer med laser, kompressor og belysning over filebænk.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Værkstedsstrøm og arbejdslys · prisgrundlag" aria-describedby="note-EL-05" autocomplete="off">
+                      
+                      <option value="open" selected>Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Værkstedsstrøm og arbejdslys · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Værkstedsstrøm og arbejdslys · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="EL-06">
+                  <div class="line-name"><span>EL-06</span> <b>Udelamper og udestik</b></div>
+                  <p id="note-EL-06">To lamper ved porten og én ved hver sidedør. Mindst to udendørs stik og styring af lyset.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Udelamper og udestik · prisgrundlag" aria-describedby="note-EL-06" autocomplete="off">
+                      
+                      <option value="open" selected>Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Udelamper og udestik · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Udelamper og udestik · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="EL-07">
+                  <div class="line-name"><span>EL-07</span> <b>El til tekniske anlæg</b></div>
+                  <p id="note-EL-07">Port, varme, ventilation, procesudsugning, betjening, nødstop og eventuelle følere. Undgå overlap med montagetilbud.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="El til tekniske anlæg · prisgrundlag" aria-describedby="note-EL-07" autocomplete="off">
+                      
+                      <option value="open" selected>Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="El til tekniske anlæg · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="El til tekniske anlæg · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="EL-08">
+                  <div class="line-name"><span>EL-08</span> <b>Flytning af ladeboks</b></div>
+                  <p id="note-EL-08">Clever, samme adresse. Skift mellem bygninger kræver aftale. Koordinér nedtagning før carporten fjernes.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Flytning af ladeboks · prisgrundlag" aria-describedby="note-EL-08" autocomplete="off">
+                      
+                        <option value="4199" data-high="4199" selected>Priseksempel · 4.199 kr.</option>
+                      
+                      <option value="open">Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Flytning af ladeboks · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Flytning af ladeboks · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Priseksempel · 4.199 kr. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="EL-09">
+                  <div class="line-name"><span>EL-09</span> <b>Ekstra ved laderen</b></div>
+                  <p id="note-EL-09">Dedikeret gruppe, kabel, beslag og eventuelt to besøg ud over flytteprisen.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Ekstra ved laderen · prisgrundlag" aria-describedby="note-EL-09" autocomplete="off">
+                      
+                      <option value="open" selected>Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Ekstra ved laderen · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Ekstra ved laderen · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="EL-10">
+                  <div class="line-name"><span>EL-10</span> <b>Netværk og sikkerhed</b></div>
+                  <p id="note-EL-10">Data, netværksdækning, eventuel alarm, adgangskontrol og overvågning efter behov.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Netværk og sikkerhed · prisgrundlag" aria-describedby="note-EL-10" autocomplete="off">
+                      
+                      <option value="open" selected>Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Netværk og sikkerhed · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Netværk og sikkerhed · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. </noscript>
+                </div>
+              
+            </details>
+          
+            <details class="cost-group">
+              <summary><span class="cost-name">Varme og ventilation</span><span class="cost-count">6 åbne</span></summary>
+              <p class="group-value" hidden></p>
+              
+                <div class="cost-row" data-line="LUFT-01">
+                  <div class="line-name"><span>LUFT-01</span> <b>Varmeanlæg</b></div>
+                  <p id="note-LUFT-01">Vilea, luft til luft med standardmontage på samme væg. Ved fjernvarme indtastes pris på rør, styring og varmeflader i stedet.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Varmeanlæg · prisgrundlag" aria-describedby="note-LUFT-01" autocomplete="off">
+                      
+                        <option value="15995" data-high="15995" selected>Luft til luft · 15.995 kr.</option>
+                      
+                      <option value="open">Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Varmeanlæg · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Varmeanlæg · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Luft til luft · 15.995 kr. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="LUFT-02">
+                  <div class="line-name"><span>LUFT-02</span> <b>Ekstra ved varmeanlæg</b></div>
+                  <p id="note-LUFT-02">Fundament, støj og vibrationer, ekstra rør, frostsikker kondensafledning og idriftsættelse ud over standardmontage.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Ekstra ved varmeanlæg · prisgrundlag" aria-describedby="note-LUFT-02" autocomplete="off">
+                      
+                      <option value="open" selected>Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Ekstra ved varmeanlæg · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Ekstra ved varmeanlæg · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="LUFT-03">
+                  <div class="line-name"><span>LUFT-03</span> <b>Rumventilation</b></div>
+                  <p id="note-LUFT-03">Friskluft, udsugning, fugtstyring, eventuel varmegenvinding og afvanding. Afklar behov for affugter ved våd bil.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Rumventilation · prisgrundlag" aria-describedby="note-LUFT-03" autocomplete="off">
+                      
+                      <option value="open" selected>Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Rumventilation · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Rumventilation · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="LUFT-04">
+                  <div class="line-name"><span>LUFT-04</span> <b>CNC-udsugning</b></div>
+                  <p id="note-LUFT-04">Indkapsling, spåner, eventuel olietåge og filtrering ved metalbearbejdning. Beregn for aktive maskiner.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="CNC-udsugning · prisgrundlag" aria-describedby="note-LUFT-04" autocomplete="off">
+                      
+                      <option value="open" selected>Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="CNC-udsugning · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="CNC-udsugning · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="LUFT-05">
+                  <div class="line-name"><span>LUFT-05</span> <b>Printer og laser</b></div>
+                  <p id="note-LUFT-05">Procesudsugning ved print og 40 W laser, røgrensning, startfiltre og brandsikring. Hold metalaerosoler adskilt.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Printer og laser · prisgrundlag" aria-describedby="note-LUFT-05" autocomplete="off">
+                      
+                      <option value="open" selected>Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Printer og laser · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Printer og laser · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="LUFT-06">
+                  <div class="line-name"><span>LUFT-06</span> <b>Kanaler og erstatningsluft</b></div>
+                  <p id="note-LUFT-06">Separat føring efter behov, gennemføringer, afkast, hætter, spjæld, lyddæmpning og tilførsel af frisk luft.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Kanaler og erstatningsluft · prisgrundlag" aria-describedby="note-LUFT-06" autocomplete="off">
+                      
+                      <option value="open" selected>Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Kanaler og erstatningsluft · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Kanaler og erstatningsluft · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="LUFT-07">
+                  <div class="line-name"><span>LUFT-07</span> <b>Indregulering og kontrol</b></div>
+                  <p id="note-LUFT-07">Mål luftmængde, tryk, støj og funktion under samtidig drift. Kontrollér afkast ved vinduer og døre.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Indregulering og kontrol · prisgrundlag" aria-describedby="note-LUFT-07" autocomplete="off">
+                      
+                      <option value="open" selected>Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Indregulering og kontrol · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Indregulering og kontrol · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. </noscript>
+                </div>
+              
+            </details>
+          
+            <details class="cost-group">
+              <summary><span class="cost-name">Værksted og inventar</span><span class="cost-count">5 åbne</span></summary>
+              <p class="group-value" hidden></p>
+              
+                <div class="cost-row" data-line="VAERK-01">
+                  <div class="line-name"><span>VAERK-01</span> <b>Filebænk og skabe</b></div>
+                  <p id="note-VAERK-01">Sammenhængende bord, 80 cm dybt, skabe, skuffer, reoler og værktøjsophæng inkl. forankring.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Filebænk og skabe · prisgrundlag" aria-describedby="note-VAERK-01" autocomplete="off">
+                      
+                      <option value="open" selected>Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Filebænk og skabe · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Filebænk og skabe · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="VAERK-02">
+                  <div class="line-name"><span>VAERK-02</span> <b>Maskinpladser og flytning</b></div>
+                  <p id="note-VAERK-02">Borde, punktlaster, svingningsdæmpning, flytning, indbæring og tilslutning af eksisterende maskiner.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Maskinpladser og flytning · prisgrundlag" aria-describedby="note-VAERK-02" autocomplete="off">
+                      
+                      <option value="open" selected>Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Maskinpladser og flytning · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Maskinpladser og flytning · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="VAERK-03">
+                  <div class="line-name"><span>VAERK-03</span> <b>Kompressor og trykluft</b></div>
+                  <p id="note-VAERK-03">Kompressor, kondenshåndtering, afskærmning, slanger og faste udtag. Medtag alene nye udgifter.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Kompressor og trykluft · prisgrundlag" aria-describedby="note-VAERK-03" autocomplete="off">
+                      
+                      <option value="open" selected>Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Kompressor og trykluft · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Kompressor og trykluft · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="VAERK-04">
+                  <div class="line-name"><span>VAERK-04</span> <b>Sikkerhedsudstyr</b></div>
+                  <p id="note-VAERK-04">Egnet slukningsudstyr, detektion, værnemidler, sikker opbevaring og opsamling af kølemidler.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Sikkerhedsudstyr · prisgrundlag" aria-describedby="note-VAERK-04" autocomplete="off">
+                      
+                      <option value="open" selected>Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Sikkerhedsudstyr · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Sikkerhedsudstyr · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="VAERK-05">
+                  <div class="line-name"><span>VAERK-05</span> <b>Nye maskiner og værktøj</b></div>
+                  <p id="note-VAERK-05">Kun eventuelle nykøb til projektet. Ejet udstyr er ikke et nyt indkøb.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Nye maskiner og værktøj · prisgrundlag" aria-describedby="note-VAERK-05" autocomplete="off">
+                      
+                      <option value="open" selected>Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Nye maskiner og værktøj · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Nye maskiner og værktøj · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. </noscript>
+                </div>
+              
+            </details>
+          
+            <details class="cost-group">
+              <summary><span class="cost-name">Indkørsel, stakit og have</span><span class="cost-count">3 åbne</span></summary>
+              <p class="group-value" hidden></p>
+              
+                <div class="cost-row" data-line="UDE-01">
+                  <div class="line-name"><span>UDE-01</span> <b>Indkørsel og afvanding</b></div>
+                  <p id="note-UDE-01">Bærelag, belægning, overgang ved porten og kontrolleret fald. Afklar rist og ændringer ved overkørsel.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Indkørsel og afvanding · prisgrundlag" aria-describedby="note-UDE-01" autocomplete="off">
+                      
+                      <option value="open" selected>Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Indkørsel og afvanding · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Indkørsel og afvanding · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="UDE-02">
+                  <div class="line-name"><span>UDE-02</span> <b>Stakit og havegang</b></div>
+                  <p id="note-UDE-02">Bevar stakittet hvis muligt. Passage, låge, belægning, belysningsfundamenter og terræn ved havedør.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Stakit og havegang · prisgrundlag" aria-describedby="note-UDE-02" autocomplete="off">
+                      
+                      <option value="open" selected>Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Stakit og havegang · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Stakit og havegang · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="UDE-03">
+                  <div class="line-name"><span>UDE-03</span> <b>Indgang, skilt og retablering</b></div>
+                  <p id="note-UDE-03">Trin ved sidedør, adgang til hoveddør, husnummer, beplantning og reparation af beskadigede arealer.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Indgang, skilt og retablering · prisgrundlag" aria-describedby="note-UDE-03" autocomplete="off">
+                      
+                      <option value="open" selected>Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Indgang, skilt og retablering · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Indgang, skilt og retablering · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. </noscript>
+                </div>
+              
+            </details>
+          
+            <details class="cost-group">
+              <summary><span class="cost-name">Aflevering og reserve</span><span class="cost-count">5 åbne</span></summary>
+              <p class="group-value" hidden></p>
+              
+                <div class="cost-row" data-line="SLUT-01">
+                  <div class="line-name"><span>SLUT-01</span> <b>Kontrol og færdigmelding</b></div>
+                  <p id="note-SLUT-01">Kontrolfotos, attester, som udført-tegninger, driftsvejledninger og fagkontrol. Kun arbejde ud over aftalt færdigmelding og BBR i ansøgningspakken.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Kontrol og færdigmelding · prisgrundlag" aria-describedby="note-SLUT-01" autocomplete="off">
+                      
+                      <option value="open" selected>Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Kontrol og færdigmelding · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Kontrol og færdigmelding · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="SLUT-02">
+                  <div class="line-name"><span>SLUT-02</span> <b>Oprydning og aflevering</b></div>
+                  <p id="note-SLUT-02">Slutrengøring, gennemgang og eventuelt uvildigt eftersyn af udførelsen.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Oprydning og aflevering · prisgrundlag" aria-describedby="note-SLUT-02" autocomplete="off">
+                      
+                      <option value="open" selected>Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Oprydning og aflevering · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Oprydning og aflevering · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="SLUT-03">
+                  <div class="line-name"><span>SLUT-03</span> <b>Forsikring og finansiering</b></div>
+                  <p id="note-SLUT-03">Entrepriseforsikring, garantier, byggelån, renter i byggeperioden og gebyrer hvis relevant.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Forsikring og finansiering · prisgrundlag" aria-describedby="note-SLUT-03" autocomplete="off">
+                      
+                      <option value="open" selected>Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Forsikring og finansiering · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Forsikring og finansiering · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="SLUT-04">
+                  <div class="line-name"><span>SLUT-04</span> <b>Prisregulering og øvrige udgifter</b></div>
+                  <p id="note-SLUT-04">Kun udgifter som mangler i fagpriserne. Medtag aftalte tillæg, spild, leverancer og ændringer én gang.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Prisregulering og øvrige udgifter · prisgrundlag" aria-describedby="note-SLUT-04" autocomplete="off">
+                      
+                      <option value="open" selected>Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Prisregulering og øvrige udgifter · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Prisregulering og øvrige udgifter · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="SLUT-05">
+                  <div class="line-name"><span>SLUT-05</span> <b>Reserve til uforudsete udgifter</b></div>
+                  <p id="note-SLUT-05">Indtast et særskilt beløb efter risikovurdering af jord, stikledninger og samlingen med huset.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Reserve til uforudsete udgifter · prisgrundlag" aria-describedby="note-SLUT-05" autocomplete="off">
+                      
+                      <option value="open" selected>Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Reserve til uforudsete udgifter · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Reserve til uforudsete udgifter · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. </noscript>
+                </div>
+              
+            </details>
+          
+          <details class="cost-info">
+            <summary>Sådan bruger du et samlet tilbud</summary>
+            <p>Vælg “Eget beløb” på én post og skriv hele tilbuddet inkl. moms. Vælg “Indgår i en anden post” på hver dækket linje og peg på tilbuddet. Tømmer du beløbet, åbner posterne igen.</p>
+            <p>Brug kun 0 ved en kendt nuludgift. Vælg “Udgår” for fravalg. Søgefeltet ændrer aldrig summen. Eksempler med et interval giver både et lavt og et højt beløb.</p>
+          </details>
+          
+            <details class="cost-info">
+              <summary>Før ansøgning og tilbud</summary>
+              <p>Afklar skel, ledninger, regnvand, brand og husets udhæng. Få tegninger og beskrivelse af de to taghældninger og materialerne afstemt. Se <a href="#byggetilladelse">Byggetilladelse</a>.</p>
+              <p>Bed om særpriser på afvigelser, montage, transport og spild. Få samme afgrænsning af arbejdet i alle tilbud. En pris fra en guide kan ændre sig ved små flader og vanskelige samlinger.</p>
+            </details>
+          
+        </div>
+      </div>
+    
+      <div id="budget-annual" class="cost-grid">
+        <aside aria-label="Årlig drift">
+          <div class="cost-totals" aria-live="polite" aria-atomic="true">
+            <h3>Årlig drift · 13 poster</h3>
+            <p class="cost-headline">Samlet pris åben</p>
+            <p class="cost-status">11 poster mangler en pris.</p>
+            <div class="cost-partial" hidden>
+              <p class="cost-label"></p>
+              <strong class="cost-value"></strong>
+            </div>
+          </div>
+          
+            <details class="cost-context">
+              <summary>Hvad koster varmen?</summary>
+              <p>Det første regneeksempel gælder 20 °C hele året. Ved luft til luft koster energien ca. 2.299 kr. om året. Ét servicebesøg fra 995 kr. giver 3.294 kr. før øvrig drift.</p>
+              <p>Eksemplet skal opdateres med glasarealer og udsugning. Ved skift af varmekilde skal service også vurderes igen.</p>
+            </details>
+          
+          <button type="button" class="clear-costs" hidden>Gendan priseksempler</button>
+        </aside>
+        <div class="cost-list">
+          <div class="cost-search" hidden>
+            <input type="search" aria-label="Søg i årlig drift" placeholder="Find fx service eller filtre" autocomplete="off">
+            <button type="button">Ryd søgning</button>
+          </div>
+          <p class="cost-help">Åbn et fag for at se priser og omfang. Beløbene er i kr. pr. år. Dine tal bliver i fanen og forsvinder ved genindlæsning.</p>
+          <p class="cost-empty" role="status" hidden>Ingen poster i denne visning. Prøv et andet ord.</p>
+          
+            <details class="cost-group">
+              <summary><span class="cost-name">Energi, vand og forbrug</span><span class="cost-count">5 åbne</span></summary>
+              <p class="group-value" hidden></p>
+              
+                <div class="cost-row" data-line="ENERGI-01">
+                  <div class="line-name"><span>ENERGI-01</span> <b>Opvarmning til 20 °C</b></div>
+                  <p id="note-ENERGI-01">Ældre prøve med 3.887 kWh varme, årsvirkningsgrad 3,5 og 2,07 kr./kWh el. Beregn igen med de nye vinduer, døre og luftskift.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Opvarmning til 20 °C · prisgrundlag" aria-describedby="note-ENERGI-01" autocomplete="off">
+                      
+                        <option value="2299" data-high="2299" selected>Luft til luft · 2.299 kr.</option>
+                      
+                        <option value="3289" data-high="3289">Fjernvarme · 3.289 kr.</option>
+                      
+                      <option value="open">Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Opvarmning til 20 °C · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Opvarmning til 20 °C · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Luft til luft · 2.299 kr. Fjernvarme · 3.289 kr. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="ENERGI-02">
+                  <div class="line-name"><span>ENERGI-02</span> <b>Ventilation og fugt</b></div>
+                  <p id="note-ENERGI-02">El til rumventilation, luftbehandling og eventuel affugter. Varmetab ved luftskifte regnes under varme.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Ventilation og fugt · prisgrundlag" aria-describedby="note-ENERGI-02" autocomplete="off">
+                      
+                      <option value="open" selected>Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Ventilation og fugt · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Ventilation og fugt · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="ENERGI-03">
+                  <div class="line-name"><span>ENERGI-03</span> <b>Udsugning og maskiner</b></div>
+                  <p id="note-ENERGI-03">El til to CNC-maskiner, printer, laser, procesudsugning og kompressor. Brug effekt og faktisk driftstid.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Udsugning og maskiner · prisgrundlag" aria-describedby="note-ENERGI-03" autocomplete="off">
+                      
+                      <option value="open" selected>Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Udsugning og maskiner · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Udsugning og maskiner · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="ENERGI-04">
+                  <div class="line-name"><span>ENERGI-04</span> <b>Lys, port og standby</b></div>
+                  <p id="note-ENERGI-04">Inde, ude, styring, værktøj, netværk og øvrig el ud over maskinforbruget.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Lys, port og standby · prisgrundlag" aria-describedby="note-ENERGI-04" autocomplete="off">
+                      
+                      <option value="open" selected>Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Lys, port og standby · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Lys, port og standby · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="ENERGI-05">
+                  <div class="line-name"><span>ENERGI-05</span> <b>Vand, afledning og affald</b></div>
+                  <p id="note-ENERGI-05">Nye forbrugsudgifter, bortskaffelse af spåner, støv og kølemidler samt øvrige forbrugsvarer.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Vand, afledning og affald · prisgrundlag" aria-describedby="note-ENERGI-05" autocomplete="off">
+                      
+                      <option value="open" selected>Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Vand, afledning og affald · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Vand, afledning og affald · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="ENERGI-06">
+                  <div class="line-name"><span>ENERGI-06</span> <b>Ladning og effektbetaling</b></div>
+                  <p id="note-ENERGI-06">Kun nye faste bidrag, abonnementer og merforbrug. Hold normalt strømforbrug til bilen uden for garagens drift.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Ladning og effektbetaling · prisgrundlag" aria-describedby="note-ENERGI-06" autocomplete="off">
+                      
+                      <option value="open" selected>Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Ladning og effektbetaling · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Ladning og effektbetaling · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. </noscript>
+                </div>
+              
+            </details>
+          
+            <details class="cost-group">
+              <summary><span class="cost-name">Service, vedligehold og fornyelse</span><span class="cost-count">6 åbne</span></summary>
+              <p class="group-value" hidden></p>
+              
+                <div class="cost-row" data-line="DRIFT-01">
+                  <div class="line-name"><span>DRIFT-01</span> <b>Service på varmeanlæg</b></div>
+                  <p id="note-DRIFT-01">Varmepumpesyn, ét årligt besøg fra 995 kr. som eksempel. Frekvens og reservedele afhænger af anlægget. Ved skift til fjernvarme kræves nyt serviceoverslag.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Service på varmeanlæg · prisgrundlag" aria-describedby="note-DRIFT-01" autocomplete="off">
+                      
+                        <option value="995" data-high="995" selected>Ét besøg · 995 kr.</option>
+                      
+                      <option value="open">Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Service på varmeanlæg · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Service på varmeanlæg · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Ét besøg · 995 kr. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="DRIFT-02">
+                  <div class="line-name"><span>DRIFT-02</span> <b>Filtre og kanalrens</b></div>
+                  <p id="note-DRIFT-02">Rumventilation, støv, olietåge, laser og printer. Rens og udskift efter belastning og leverandørkrav.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Filtre og kanalrens · prisgrundlag" aria-describedby="note-DRIFT-02" autocomplete="off">
+                      
+                      <option value="open" selected>Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Filtre og kanalrens · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Filtre og kanalrens · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="DRIFT-03">
+                  <div class="line-name"><span>DRIFT-03</span> <b>Service på port og installationer</b></div>
+                  <p id="note-DRIFT-03">Smøring, fjedre, sikkerhedstest, styringer, lys og service på øvrig teknik.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Service på port og installationer · prisgrundlag" aria-describedby="note-DRIFT-03" autocomplete="off">
+                      
+                      <option value="open" selected>Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Service på port og installationer · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Service på port og installationer · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="DRIFT-04">
+                  <div class="line-name"><span>DRIFT-04</span> <b>Tag, regnvand og afløb</b></div>
+                  <p id="note-DRIFT-04">Rens render, sandfang og afløb. Kontrollér tagpap, inddækninger, gitre, musebånd og eventuel faskine.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Tag, regnvand og afløb · prisgrundlag" aria-describedby="note-DRIFT-04" autocomplete="off">
+                      
+                      <option value="open" selected>Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Tag, regnvand og afløb · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Tag, regnvand og afløb · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="DRIFT-05">
+                  <div class="line-name"><span>DRIFT-05</span> <b>Facade, døre og gulv</b></div>
+                  <p id="note-DRIFT-05">Maling, fuger, beslag, tætningslister, vinduer, epoxy og udvendig belægning.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Facade, døre og gulv · prisgrundlag" aria-describedby="note-DRIFT-05" autocomplete="off">
+                      
+                      <option value="open" selected>Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Facade, døre og gulv · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Facade, døre og gulv · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="DRIFT-06">
+                  <div class="line-name"><span>DRIFT-06</span> <b>Forsikring, afgifter og aftaler</b></div>
+                  <p id="note-DRIFT-06">Kun ændringen i årlig forsikring, eventuelle ejendomsudgifter og serviceaftaler.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Forsikring, afgifter og aftaler · prisgrundlag" aria-describedby="note-DRIFT-06" autocomplete="off">
+                      
+                      <option value="open" selected>Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Forsikring, afgifter og aftaler · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Forsikring, afgifter og aftaler · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. </noscript>
+                </div>
+              
+                <div class="cost-row" data-line="DRIFT-07">
+                  <div class="line-name"><span>DRIFT-07</span> <b>Udskiftninger over tid</b></div>
+                  <p id="note-DRIFT-07">Årlig hensættelse til fx varmepumpe, portmotor og teknik. Undlad samme udgift som både afskrivning og nyanskaffelse.</p>
+                  <div class="cost-edit" hidden>
+                    <select aria-label="Udskiftninger over tid · prisgrundlag" aria-describedby="note-DRIFT-07" autocomplete="off">
+                      
+                      <option value="open" selected>Mangler pris</option>
+                      <option value="manual">Eget beløb</option>
+                      <option value="covered">Indgår i en anden post</option>
+                      <option value="out">Udgår af beregningen</option>
+                    </select>
+                    <input type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-label="Udskiftninger over tid · eget beløb i hele kroner" placeholder="Hele kr." hidden>
+                    <select class="covered-by" aria-label="Udskiftninger over tid · dækket af" autocomplete="off" hidden></select>
+                    <p class="line-error" hidden>Brug hele kroner, fx 12500 eller 12.500.</p>
+                  </div>
+                  <noscript>Mangler pris. </noscript>
+                </div>
+              
+            </details>
+          
+          <details class="cost-info">
+            <summary>Sådan bruger du et samlet tilbud</summary>
+            <p>Vælg “Eget beløb” på én post og skriv hele tilbuddet inkl. moms. Vælg “Indgår i en anden post” på hver dækket linje og peg på tilbuddet. Tømmer du beløbet, åbner posterne igen.</p>
+            <p>Brug kun 0 ved en kendt nuludgift. Vælg “Udgår” for fravalg. Søgefeltet ændrer aldrig summen. Eksempler med et interval giver både et lavt og et højt beløb.</p>
+          </details>
+          
+        </div>
+      </div>
+    
   </div>
 </section>
 
@@ -716,7 +3078,7 @@
       <div class="shell">
         <header class="section-heading">
           <h2 id="status-heading">Projektets fremdrift</h2>
-          <p>Seneste status <time datetime="2026-12-15">15. december 2026</time></p>
+          <p>Seneste status <time datetime="2026-12-17">17. december 2026</time></p>
         </header>
         <div class="status-list">
           
@@ -728,8 +3090,8 @@
           
             <article class="status-item">
               <p class="state state-active">I gang</p>
-              <h3>Hvordan skal tagene mødes?</h3>
-              <p>Vi undersøger, hvordan garagen kan bære sit eget tag, mens der stadig er fri passage til huset. Samtidig ser vi på, hvor regnvandet skal løbe hen.</p>
+              <h3>Fra model til byggetegninger</h3>
+              <p>Vi afprøver port, døre, vinduer, el, ventilation og nedløb i 3D. Tagets opbygning og samlingen ved huset skal beregnes.</p>
             </article>
           
             <article class="status-item">
@@ -806,7 +3168,7 @@
   </main>
 
   <footer class="shell site-footer">
-    <span>Garageprojektet</span>
+    <span>Hjemmesidens version · garage-20261217-rc9</span>
     <a href="#top">Til toppen <span aria-hidden="true">↑</span></a>
   </footer>
 </body>

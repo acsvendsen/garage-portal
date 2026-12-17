@@ -15,11 +15,11 @@
   };
   // Human labels, descriptions, detail anchors and suggested viewpoints.
   const parts = {
-    roof: ['Ståltag', 'Valmen skråner ned mod porten. Kipbjælken løber fra valmen tilbage til gavlen.', 'tagvalg', 'start'],
+    roof: ['Ståltag', 'Valmen skråner ned mod porten. Kipbjælken løber fra valmen tilbage til gavlen.', 'taglag', 'start'],
     low: ['Lavt tag', 'Det lave felt giver plads til husets udhæng. Overgangen skal både være tæt og kunne renses.', 'tagvalg', 'corner'],
     rain: ['Tagrender og nedløb', 'To nedløb står ved porten. Det lave tag har sit eget udløb.', 'regnvand', 'start'],
     front: ['Væg ved porten', 'En bjælke over porten skal føre lasten ud til stolperne i siderne.', 'vaeglag', 'front'],
-    gate: ['Garageport', 'Her er der ruder i øverste led. Der skal være plads til skinnerne under loftet.', 'billeder', 'front'],
+    gate: ['Garageport', 'Her er der ruder i øverste led. Der skal være plads til skinnerne under loftet.', 'port', 'front'],
     left: ['Venstre væg', 'To vinduer og glas i døren giver dagslys og efterlader plads til ophæng.', 'vaeglag', 'left'],
     glass: ['Glasdør og sidevinduer', 'Karmene flugter foroven. Vælg Skelet for at se træet omkring åbningerne.', 'karme', 'left'],
     right: ['Højre væg', 'Døren sidder i sidevæggen, så filebænken kan fortsætte langs hele bagvæggen.', 'vaeglag', 'right'],
@@ -28,7 +28,7 @@
     window: ['Gavlvindue', 'Det brede vindue giver dagslys ved filebænken. Stolpen under kippen står ved siden af vinduet.', 'karme', 'rear'],
     rafters: ['Spær og kipbjælke', 'Den blå bjælke bærer spærene langs kippen. Ved porten følger de skrå spær valmen.', 'spaer', 'start'],
     frame: ['Vægskelet', 'Se stolperne ved porten og træet omkring vinduerne. Samlinger og bæreevne skal beregnes.', 'vaeglag', 'start'],
-    floor: ['Gulv', 'Der skal være plads til gulvets afsluttende overflade ved port og døre.', 'billeder', 'work'],
+    floor: ['Gulv', 'Der skal være plads til gulvets afsluttende overflade ved port og døre.', 'fundament', 'work'],
     passage: ['Bryggersåbning', 'Se åbningen under det lave tag. Det grå trin fører ned i garagen. Dørbladet viser åbningsretningen. Huset er udeladt.', 'hjoerne', 'service'],
     notch: ['Indrykket hjørne', 'De lyse stolper følger indhakket i gulvet. Den blågrønne stolpe står under det lave tag.', 'hjoerne', 'recess'],
     brace: ['Forslag til skråstøtte', 'Den skrå støtte er vist med rødt. Den skal undersøges som alternativ til en stolpe uden for gulvet.', 'hjoerne', 'recess'],
@@ -39,11 +39,12 @@
     plug: ['Stik inde', '14 dobbeltstik i forslaget. Fire ved bænken, fire på hver langvæg og to ved porten.', 'el', 'power'],
     external: ['Stik ude', 'Tre udendørs stik. Ét ved hver sidedør og ét ved porten.', 'el', 'power'],
     machinePower: ['Maskiner', 'Tre tilslutningssteder til to fræsere og en printer med laser. Kapacitet og grupper skal beregnes.', 'el', 'workshop'],
-    carPower: ['Ladeboks', 'Forslag mellem bryggersdøren og filebænken. Kontrollér kablets vej ved både bil og trailer.', 'el', 'workshop'],
+    carPower: ['Ladeboks', 'Prøv her først med trailer. Boksen står mellem bryggersdøren og filebænken. Tjek plads til stik og kabel.', 'el', 'workshop'],
     lamp: ['Lys', 'To rækker langs bilen, arbejdslys over bænken og udelys ved port og sidedøre.', 'el', 'power'],
     work: ['Filebænk', 'Den lange bordplade ligger under vinduet mod haven.', 'billeder', 'work']
   };
   const labels = {
+    port: 'Læs om porten', taglag: 'Se tagets lag', skelet: 'Læs om skelettet', fundament: 'Læs om gulvet',
     el: 'Læs om strøm og lys', hjoerne: 'Læs om indhakket', luft: 'Se principper for ventilation',
     vaeglag: 'Se væggens lag', regnvand: 'Læs om regnvand', karme: 'Se karmmål',
     spaer: 'Sammenlign spær', tagvalg: 'Sammenlign tagene A–E', billeder: 'Se billeder og detaljer'
@@ -61,7 +62,11 @@
   };
   const nav = [...document.querySelectorAll('.masthead a[href^="#"]:not(.wordmark)')];
   function markSection() {
-    const current = nav.filter(a => document.querySelector(a.hash).getBoundingClientRect().top <= 155).pop() || nav[0];
+    const edge = document.querySelector('.site-header').getBoundingClientRect().bottom + 45;
+    const active = nav.filter(a => document.querySelector(a.hash).getBoundingClientRect().top <= edge);
+    const inGuide = document.querySelector('#teknik').getBoundingClientRect();
+    const current = inGuide.top <= edge && inGuide.bottom > edge
+      ? nav.find(a => a.hash === '#emner') : active.pop() || nav[0];
     for (const a of nav) {
       if (a === current) a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
@@ -75,11 +80,20 @@
     }
     markSection();
   }
+  const header = document.querySelector('.site-header');
+  function setOffset() {
+    document.documentElement.style.setProperty('--nav-height', (header.offsetHeight+12)+'px');
+    markSection();
+  }
+  setOffset();
+  new ResizeObserver(setOffset).observe(header);
+  for (const link of document.querySelectorAll('a[href^="#"]')) {
+    if (link.hash) link.addEventListener('click', () => {
+      if (location.hash === link.hash) visitDetail();
+    });
+  }
   window.addEventListener('scroll', markSection, {passive: true});
   window.addEventListener('hashchange', visitDetail);
-  more.addEventListener('click', () => {
-    if (location.hash === more.hash) visitDetail();
-  });
   visitDetail();
   if (!window.GarageThree || typeof garageSketch === 'undefined' || !canvas.getContext('webgl2', {alpha:true, antialias:true})) return;
 
@@ -98,12 +112,69 @@
   Object.assign(light.shadow.camera, {left:-9, right:9, top:9, bottom:-9, near:1, far:30});
   light.shadow.normalBias = .012;
   light.shadow.bias = -.00012;
-  scene.add(light, new T.HemisphereLight(0xf4f8ff, 0xf2e5d6, 1.99));
+  const sky = new T.HemisphereLight(0xf4f8ff, 0xf2e5d6, 1.99);
+  scene.add(light, sky);
   const ground = new T.Mesh(new T.PlaneGeometry(60,60), new T.ShadowMaterial({opacity:.15}));
   ground.rotation.x = -Math.PI / 2;
   ground.position.y = -.19;
   ground.receiveShadow = true;
   scene.add(ground);
+
+  // Four exterior lights from E101. Dimensions in metres, relative to the
+  // centred model. The two front housings are already in the Blender export.
+  const dayGround = ground.material;
+  const nightGround = new T.MeshStandardMaterial({color:0x727882, roughness:1});
+  const fittings = [], beams = [];
+  let night = false, illuminated = true;
+  const housing = new T.MeshStandardMaterial({color:0x24292e});
+  const lens = new T.MeshStandardMaterial({color:0xe9e1d1, emissive:0xffc174, emissiveIntensity:0});
+  function downlight(x,y,z,side) {
+    const dx = Math.sign(x) * Number(side), dz = side ? 0 : 1;
+    function fixture(width,height,depth,material,h) {
+      const box = new T.Mesh(new T.BoxGeometry(width,height,depth),material);
+      box.position.set(x+dx*.045,h,z+dz*.045);
+      if (side) box.rotation.y = Math.PI/2;
+      fittings.push(box);
+      scene.add(box);
+    }
+    if (side) fixture(.144,.21,.09,housing,y);
+    fixture(.114,.022,.068,lens,y-.116);
+    const beam = new T.SpotLight(0xffbf79, 24, 4.9, Math.PI*.32, .62, 2);
+    beam.position.set(x+dx*.086,y-.13,z+dz*.086);
+    beam.target.position.set(x+dx*.58,-.19,z+dz*.58);
+    beam.castShadow = true;
+    beam.shadow.mapSize.set(512,512);
+    beam.shadow.camera.near = .025;
+    beam.shadow.normalBias = .002;
+    beam.shadow.bias = -.00012;
+    beam.visible = false;
+    beams.push(beam);
+    scene.add(beam,beam.target);
+  }
+  downlight(-2.48,1.705,3.75,false);
+  downlight(2.48,1.705,3.75,false);
+  downlight(-3,1.82,-.47,true);
+  downlight(3,1.82,-2.92,true);
+  function lighting() {
+    const on = night && illuminated;
+    light.color.set(night ? 0x94baff : 0xfff1de);
+    light.intensity = night ? .34 : 2.15;
+    sky.color.set(night ? 0xa2c3ff : 0xf4f8ff);
+    sky.groundColor.set(night ? 0x566784 : 0xf2e5d6);
+    sky.intensity = night ? .26 : 1.99;
+    for (const beam of beams) beam.visible = on;
+    for (const obj of fittings) obj.visible = mode === 'outside';
+    lens.emissiveIntensity = on ? 3 : 0;
+    ground.material = night ? nightGround : dayGround;
+    get('.model-stage').classList.toggle('night', night);
+    get('#night-note').hidden = !night;
+    get('#sconces').setAttribute('aria-pressed',String(illuminated));
+    get('#sconces').textContent = illuminated ? 'Udelys tændt' : 'Udelys slukket';
+    for (const b of section.querySelectorAll('[data-time]')) {
+      b.setAttribute('aria-pressed', String(night === (b.dataset.time === 'night')));
+    }
+    renderer.shadowMap.needsUpdate = true;
+  }
 
   // Pivots are measured in mm in the same local X, s system as the sketch.
   // Mesh buffers are centred on the garage and use metres above its floor.
@@ -114,7 +185,7 @@
     side10: ['near','glass',-2420,6237,-60], side11: ['near','glass',-2420,7163,60],
     backLight0: ['rear','window',1382,100,60], backLight1: ['rear','window',2858,100,-60]
   };
-  const drainParts = {rainFront:['round','square'], rainRound:['round'], rainSquare:['square'], rainGarden:['garden']};
+  const drainParts = {rainFront:['round','flat'], rainRound:['round'], rainFlat:['flat'], rainGarden:['garden']};
   const items = [];
   const movers = [];
   const panels = Array.from({length:5}, () => []);
@@ -224,10 +295,11 @@
     camera.updateProjectionMatrix();
     draw();
   }
-  let mode = 'outside', drain = 'round', cutaway = false;
+  let charger = 'back';
+  let mode = 'outside', drain = 'flat', cutaway = false;
   const drainage = {
     round: 'To runde nedløb ved porten. Lavtaget har sit eget udløb.',
-    square: 'To firkantede nedløb i mørk zink ved porten. 80 × 80 mm er en formprøve. Overgange og kapacitet skal tjekkes.',
+    flat: 'Flad mørk zink ved porten. Set fra vejen er rørene 100 mm brede og 50 mm dybe. Med 30 mm bag røret ligger forsiden 80 mm fra væggen. Beslag og tragt rager længere ud. Kapaciteten skal kontrolleres.',
     garden: 'Set fra haven står røret til venstre for vinduet. Der er ca. 40 cm mellem karm og lige rør. Højre rende falder nu mod haven.'
   };
   const moves = {
@@ -302,16 +374,22 @@
     if (next === 'air' || isPower || (next !== 'outside' && !get('#drains').hidden)) tools('');
     cutaway = next === 'open' && !get('#motion').hidden;
     get('#power-key').hidden = !isPower;
+    get('#charger').hidden = !isPower || key !== 'carPower';
+    for (const button of section.querySelectorAll('[data-charger]')) {
+      button.setAttribute('aria-pressed',button.dataset.charger === charger);
+    }
     for (const b of section.querySelectorAll('[data-power]')) b.setAttribute('aria-pressed', b.dataset.power === key);
     for (const b of section.querySelectorAll('[data-drain]')) b.setAttribute('aria-pressed', b.dataset.drain === drain);
     mode = next;
+    if (next !== 'outside') night = false;
+    lighting();
     get('#air-key').hidden = mode !== 'air';
     get('#outlets').hidden = mode !== 'air';
     for (const b of section.querySelectorAll('[data-exit]')) b.setAttribute('aria-pressed', b.dataset.exit === exit);
     for (const b of section.querySelectorAll('[data-route]')) b.setAttribute('aria-pressed', b.dataset.route === key);
     const framing = mode === 'frame' || mode === 'air';
     if (mode === 'air' && (!wasAir || !key)) angle(exit === 'wall' ? 'outlets' : 'ducts');
-    if (isPower) angle(key ? parts[key][3] : 'power');
+    if (isPower) angle(key && key !== 'carPower' ? parts[key][3] : 'power');
     selector.value = key;
     for (const b of section.querySelectorAll('[data-mode]')) b.setAttribute('aria-pressed', b.dataset.mode === mode);
     for (const mesh of items) {
@@ -322,6 +400,12 @@
         : shell.includes(name) ? !framing
         : ['frame','brace','notch'].includes(name) ? framing
         : name === 'rafters' ? mode !== 'outside' && !cutaway && !isPower : true;
+      if (name === 'carPower') {
+        // Rotate a 310 × 175 mm symbol from the rear wall to the left-hand wall.
+        const side = charger === 'side';
+        mesh.rotation.y = side ? Math.PI/2 : 0;
+        mesh.position.set(side ? .75 : 0,0,side ? -1.67 : 0);
+      }
       mesh.castShadow = !isPower;
       if (mesh.userData.drain && !mesh.userData.drain.includes(drain)) mesh.visible = false;
       mesh.material.emissive.set(!isPower && name !== 'rain' && name === key && !name.startsWith('air') ? 0x482510 : 0);
@@ -343,6 +427,8 @@
     description.textContent = key ? parts[key][1] : summary[mode];
     if (mode === 'air' && exit === 'wall' && (!key || wallNotes[key])) description.textContent = wallNotes[key || 'all'];
     if (cutaway && !key) description.textContent = 'Tag og spær er skjult, så du kan se bevægelserne. Luk panelet for at se spærene igen.';
+    if (key === 'carPower' && charger === 'side') description.textContent =
+      'Set fra vejen står boksen på venstre væg mellem glasdør og vinduer. Når bilen bakkes ind, vender ladestikket mod denne væg. Traileren kan stå i vejen.';
     if (key === 'rain') description.textContent = drainage[drain];
     const link = key ? parts[key][2] : {outside:'tagvalg',open:'spaer',frame:'hjoerne',air:'luft',power:'el'}[mode];
     more.href = '#' + link;
@@ -360,7 +446,7 @@
       angle(view);
     }
     description.textContent = note;
-    const link = key === 'gate' ? 'billeder' : key === 'utility' ? 'hjoerne' : 'karme';
+    const link = key === 'gate' ? 'port' : key === 'utility' ? 'hjoerne' : 'karme';
     more.href = '#' + link;
     more.textContent = labels[link] + ' →';
   }
@@ -396,6 +482,17 @@
   };
   for (const b of section.querySelectorAll('[data-drain]')) b.onclick = () => chooseDrain(b.dataset.drain);
   for (const b of section.querySelectorAll('[data-power]')) b.onclick = () => show('power',b.dataset.power);
+  for (const b of section.querySelectorAll('[data-charger]')) b.onclick = () => {
+    charger = b.dataset.charger;
+    show('power','carPower');
+  };
+  for (const link of document.querySelectorAll('[data-inspect]')) link.onclick = () => {
+    const key = link.dataset.inspect;
+    if (key === 'gate') focusMove('gate', true);
+    else if (key === 'frame') { tools(''); show('frame'); angle('start'); }
+    else show('power',key);
+    canvas.focus({preventScroll:true});
+  };
   function compare(choice) {
     exit = choice;
     const key = ['airP','airM'].includes(selector.value) ? selector.value : '';
@@ -442,7 +539,14 @@
   };
   get('#bigger').onclick = () => zoom(1.2);
   get('#smaller').onclick = () => zoom(1/1.2);
-  get('#reset').onclick = () => { closeAll(true); drain = 'round'; tools(''); exit = 'roof'; angle('start'); show('outside'); };
+  for (const b of section.querySelectorAll('[data-time]')) b.onclick = () => {
+    night = b.dataset.time === 'night';
+    illuminated = true;
+    if (mode !== 'outside' && night) { tools(''); show('outside'); angle('start'); }
+    else { lighting(); draw(); }
+  };
+  get('#sconces').onclick = () => { illuminated = !illuminated; lighting(); draw(); };
+  get('#reset').onclick = () => { night = false; illuminated = true; closeAll(true); charger = 'back'; drain = 'flat'; tools(''); exit = 'roof'; angle('start'); show('outside'); };
   canvas.onkeydown = event => {
     const key = event.key;
     if (key === 'Home') angle('start');
