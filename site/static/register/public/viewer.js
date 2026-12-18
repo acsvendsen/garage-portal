@@ -8,7 +8,7 @@
   const more = get('#more');
   const views = {
     swing: [12, 8, -8], porch: [-13, 7, 7], workshop: [-6, 9, 15], rail: [-12, 12, 11],
-    rearOpen: [7, 6, -13], step: [6, 14, 8], power: [0, 16, .3], frontPipe: [6, 3, 14], pipe: [4, 2, -15],
+    rearOpen: [7, 6, -13], step: [6, 14, 8], power: [0, 16, .3], lighting: [-11, 9, 13], frontPipe: [6, 3, 14], pipe: [4, 2, -15],
     start: [-10, 7, 14], front: [0, 1, 16], rear: [0, 1, -16],
     left: [-16, 1, 0], right: [16, 1, 0], top: [0, 16, .01], outlets: [4, 5, -14],
     recess: [-15, 5, -8], service: [-5, 1.4, -15], ducts: [-9, 12, 12], corner: [-10, 8, -14], work: [-4, 14, 8]
@@ -40,7 +40,7 @@
     external: ['Stik ude', 'Tre udendørs stik. Ét ved hver sidedør og ét ved porten.', 'el', 'power'],
     machinePower: ['Maskiner', 'Tre tilslutningssteder til to fræsere og en printer med laser. Kapacitet og grupper skal beregnes.', 'el', 'workshop'],
     carPower: ['Ladeboks', 'Prøv her først med trailer. Boksen står mellem bryggersdøren og filebænken. Tjek plads til stik og kabel.', 'el', 'workshop'],
-    lamp: ['Lys', 'To rækker langs bilen, arbejdslys over bænken og udelys ved port og sidedøre.', 'el', 'power'],
+    lamp: ['Lys', 'Rumlyset følger det skrå loft. Skinner og vægbeslag viser en mulig montage; loftopbygning og fastgørelse skal afklares. Arbejdslyset har egne vægbeslag.', 'el', 'lighting'],
     work: ['Filebænk', 'Den lange bordplade ligger under vinduet mod haven.', 'billeder', 'work']
   };
   const labels = {
@@ -385,7 +385,7 @@
     if (key === 'service') controls.target.set(-2.085, 1.44, -3.6);
     if (key === 'outlets') controls.target.set(1.37, 2.4, -3.06);
     const focus = {
-      power: [0,1.3,0,1.02], frontPipe: [2.48,1.45,3.8,2.45], rail: [0,1.25,2.2,1.24],
+      power: [0,1.3,0,1.02], lighting: [0,1.7,0,1.1], frontPipe: [2.48,1.45,3.8,2.45], rail: [0,1.25,2.2,1.24],
       swing: [2.4,1.3,-1.7,1.68], porch: [-2,1.4,.15,1.32], rearOpen: [1.4,1.4,-3.3,1.58],
       step: [-2.08,.97,-3.17,2.25], pipe: [2.2,1.59,-3.7,2], workshop: [.41,1.3,-2.62,1.55]
     }[key];
@@ -477,6 +477,7 @@
   function show(next, key = '') {
     const wasAir = mode === 'air';
     const isPower = next === 'power';
+    const lightSupports = isPower && (!key || key === 'lamp');
     if (next === 'air' || isPower || (next !== 'outside' && !get('#drains').hidden)) tools('');
     cutaway = next === 'open' && !get('#motion').hidden;
     get('#power-key').hidden = !isPower;
@@ -504,8 +505,8 @@
         : roof.includes(name) ? mode === 'outside'
         : name.startsWith('air') ? mode === 'air' && (!mesh.userData.exit || mesh.userData.exit === exit)
         : shell.includes(name) ? !framing
-        : ['frame','brace','notch'].includes(name) ? framing
-        : name === 'rafters' ? mode !== 'outside' && !cutaway && !isPower : true;
+        : ['frame','brace','notch'].includes(name) ? framing || (name === 'frame' && lightSupports)
+        : name === 'rafters' ? mode !== 'outside' && !cutaway && (!isPower || lightSupports) : true;
       if (name === 'carPower') {
         // Rotate a 310 × 175 mm symbol from the rear wall to the left-hand wall.
         const side = charger === 'side';
@@ -517,8 +518,8 @@
       mesh.material.emissive.set(!isPower && name !== 'rain' && name === key && !name.startsWith('air') ? 0x482510 : 0);
       if (isPower) {
         mesh.material.transparent = name !== 'floor' && !power.includes(name);
-        mesh.material.opacity = mesh.material.transparent ? .125 : 1;
-        if (power.includes(name)) mesh.material.emissive.copy(mesh.material.color).multiplyScalar(.28);
+        mesh.material.opacity = mesh.material.transparent ? (lightSupports && ['frame','rafters'].includes(name) ? .24 : .125) : 1;
+        if (power.includes(name) && !(name === 'lamp' && mesh.material.color.getHexString() === '6d7775')) mesh.material.emissive.copy(mesh.material.color).multiplyScalar(.28);
         mesh.material.depthWrite = !mesh.material.transparent;
       } else if (mode === 'air') {
         mesh.material.transparent = name !== 'floor' && (key.startsWith('air') ? key !== name : !name.startsWith('air'));
