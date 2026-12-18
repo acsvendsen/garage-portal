@@ -24,7 +24,7 @@
     glass: ['Glasdør og sidevinduer', 'Karmene flugter foroven. Vælg Skelet for at se træet omkring åbningerne.', 'karme', 'left'],
     right: ['Højre væg', 'Døren sidder i sidevæggen, så filebænken kan fortsætte langs hele bagvæggen.', 'vaeglag', 'right'],
     door: ['Havedør', 'Vi undersøger, om døren kan åbne udad med hængslerne tættest på porten.', 'karme', 'right'],
-    back: ['Gavl mod haven', 'Gavlen bærer enden af kipbjælken. Tilslutningen til huset er forenklet.', 'vaeglag', 'rear'],
+    back: ['Gavl mod haven', 'Gavlen mod haven har gennemgående lodret bræddedeling. Vindskede og kantinddækning ved den skrå tagkant skal projekteres; tagvandet løber til siderenderne.', 'vaeglag', 'rear'],
     window: ['Gavlvindue', 'Det brede vindue giver dagslys ved filebænken. Stolpen under kippen står ved siden af vinduet.', 'karme', 'rear'],
     rafters: ['Spær og kipbjælke', 'Den blå bjælke bærer spærene langs kippen. Ved porten følger de skrå spær valmen.', 'spaer', 'start'],
     frame: ['Vægskelet', 'Se stolperne ved porten og træet omkring vinduerne. Samlinger og bæreevne skal beregnes.', 'vaeglag', 'start'],
@@ -222,9 +222,75 @@
   scene.add(light, sky);
   const ground = new T.Mesh(new T.PlaneGeometry(60,60), new T.ShadowMaterial({opacity:.15}));
   ground.rotation.x = -Math.PI / 2;
-  ground.position.y = -.19;
+  // D169: neutral display plane, not a surveyed terrain elevation.
+  // The chosen building/floor geometry stays unchanged.
+  const displayGroundY = -.005;
+  ground.position.y = displayGroundY;
   ground.receiveShadow = true;
   scene.add(ground);
+
+  // Schematic surroundings only. No private site/fence mesh, road-edge survey
+  // or legal boundary is exported. D163: broad direction from the earlier
+  // trials, not their old placement or M10 as a road edge.
+  const surroundings = {road:[], fence:[]};
+  const surroundingsOn = {road:true, fence:true};
+  function contextBox(kind, size, position, color, opacity) {
+    const material = new T.MeshStandardMaterial({color, roughness:1, transparent:opacity < 1, opacity, depthWrite:opacity === 1, polygonOffset:kind === 'road', polygonOffsetFactor:-1, polygonOffsetUnits:-1});
+    const mesh = new T.Mesh(new T.BoxGeometry(...size), material);
+    mesh.position.set(...position);
+    mesh.renderOrder = kind === 'road' ? -1 : 0;
+    mesh.castShadow = mesh.receiveShadow = kind === 'fence';
+    surroundings[kind].push(mesh);
+    scene.add(mesh);
+    return mesh;
+  }
+  // Separate, unmeasured band in front of the gate. Feathered long edges
+  // deliberately avoid representing a kerb, pavement edge or plot line.
+  const roadBand=contextBox('road',[14,.008,1.8],[0,-.008,5.55],0x7f8888,.25);
+  roadBand.rotation.y=.06;
+  for (const sign of [-1,1]) for (let i=0;i<3;i++) {
+    const offset=sign*(.9+(i+.5)*.12);
+    const mesh=contextBox('road',[14,.008,.12],[Math.sin(.06)*offset,-.008,5.55+Math.cos(.06)*offset],0x7f8888,.18-i*.055);
+    mesh.rotation.y=.06;
+  }
+  // A level visual connection removes the invented step. This is a
+  // circulation principle, not a designed driveway slope or surface.
+  const approachGeometry = new T.BufferGeometry();
+  approachGeometry.setAttribute('position',new T.Float32BufferAttribute([
+    -3,-.004,3.75, 3,-.004,3.75,
+    3,-.004,4.78-Math.tan(.06)*3, -3,-.004,4.78+Math.tan(.06)*3
+  ],3));
+  approachGeometry.setIndex([0,2,1,0,3,2]);
+  approachGeometry.computeVertexNormals();
+  const approach = new T.Mesh(approachGeometry,new T.MeshStandardMaterial({color:0xd9d6cd,roughness:1,side:T.DoubleSide}));
+  approach.receiveShadow=true;
+  surroundings.road.push(approach);
+  scene.add(approach);
+  // D168: retain the earlier white board-fence appearance (A-T23).
+  // Recreate only the garage-side section; no private site mesh is exported.
+  // The inner post face stays on the same assumed line, x=3.92.
+  function fenceBox(x0,x1,s0,s1,z0,z1,color) {
+    contextBox('fence',[(x1-x0)/1000,(z1-z0)/1000,(s1-s0)/1000],
+      [3.92+(x0+x1)/2000,.17+(z0+z1)/2000,(s0+s1)/2000-3.85],color,1);
+  }
+  for (let i=0;i<5;i++) {
+    const s=450+i*1775;
+    fenceBox(0,100,s,s+95,-174,1600,0xfaf9f0);
+    fenceBox(0,100,s-7,s+102,1600,1640,0xf2ede1);
+    if (i===4) continue;
+    for (const z of [125,1380]) fenceBox(6,42,s+95,s+1775,z,z+97,0xfaf9f0);
+    for (let j=0;j<14;j++) {
+      const at=s+98+j*120;
+      fenceBox(42,60,at,at+113,-80,1520,0xf2ede1);
+    }
+  }
+  function contextVisibility() {
+    renderer.shadowMap.needsUpdate = true;
+    for (const key of Object.keys(surroundings)) {
+      for (const mesh of surroundings[key]) mesh.visible=surroundingsOn[key];
+      get('[data-context="'+key+'"]').setAttribute('aria-pressed',String(surroundingsOn[key]));
+    }
+  }
 
   // Four exterior lights from E101. Dimensions in metres, relative to the
   // centred model. The two front housings are already in the Blender export.
@@ -247,7 +313,7 @@
     fixture(.114,.022,.068,lens,y-.116);
     const beam = new T.SpotLight(0xffbf79, 24, 4.9, Math.PI*.32, .62, 2);
     beam.position.set(x+dx*.086,y-.13,z+dz*.086);
-    beam.target.position.set(x+dx*.58,-.19,z+dz*.58);
+    beam.target.position.set(x+dx*.58,displayGroundY,z+dz*.58);
     beam.castShadow = true;
     beam.shadow.mapSize.set(512,512);
     beam.shadow.camera.near = .025;
@@ -385,7 +451,7 @@
     if (key === 'service') controls.target.set(-2.085, 1.44, -3.6);
     if (key === 'outlets') controls.target.set(1.37, 2.4, -3.06);
     const focus = {
-      power: [0,1.3,0,1.02], lighting: [0,1.7,0,1.1], frontPipe: [2.48,1.45,3.8,2.45], rail: [0,1.25,2.2,1.24],
+      start: [0,1.4,.8,.88], top: [0,1.3,.8,.86], power: [0,1.3,0,1.02], lighting: [0,1.7,0,1.1], frontPipe: [2.48,1.45,3.8,2.45], rail: [0,1.25,2.2,1.24],
       swing: [2.4,1.3,-1.7,1.68], porch: [-2,1.4,.15,1.32], rearOpen: [1.4,1.4,-3.3,1.58],
       step: [-2.08,.97,-3.17,2.25], pipe: [2.2,1.59,-3.7,2], workshop: [.41,1.3,-2.62,1.55]
     }[key];
@@ -627,6 +693,14 @@
   for (const button of section.querySelectorAll('[data-angle]')) {
     button.onclick = () => angle(button.dataset.angle);
   }
+  for (const button of section.querySelectorAll('[data-context]')) {
+    button.onclick = () => {
+      const key=button.dataset.context;
+      surroundingsOn[key]=!surroundingsOn[key];
+      contextVisibility();
+      draw();
+    };
+  }
   for (const button of section.querySelectorAll('[data-detail], [data-route]')) {
     button.onclick = () => {
       selector.value = button.dataset.detail || button.dataset.route;
@@ -653,7 +727,7 @@
     else { lighting(); draw(); }
   };
   get('#sconces').onclick = () => { illuminated = !illuminated; lighting(); draw(); };
-  get('#reset').onclick = () => { night = false; illuminated = true; closeAll(true); charger = 'back'; drain = 'flat'; tools(''); exit = 'roof'; angle('start'); show('outside'); };
+  get('#reset').onclick = () => { night = false; illuminated = true; closeAll(true); charger = 'back'; drain = 'flat'; tools(''); exit = 'roof'; surroundingsOn.road=surroundingsOn.fence=true; contextVisibility(); angle('start'); show('outside'); };
   canvas.onkeydown = event => {
     const key = event.key;
     if (key === 'Home') angle('start');

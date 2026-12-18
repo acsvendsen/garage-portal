@@ -383,7 +383,7 @@ nav a[aria-current] { color: var(--accent); box-shadow: inset 0 -2px; }
 .model-panel label { display: block; font-size: .92rem; font-weight: 600; margin: 1.5rem 0 .45rem; }
 .model-panel p { margin-block: .85rem; min-height: 4.7em; color: var(--muted); }
 .model-panel a { color: var(--accent); font-weight: 650; }
-.model:not(.interactive) .ready, .model.interactive .fallback { display: none; }
+.model:not(.interactive) .ready, .model:not(.interactive) .context-footer, .model.interactive .fallback { display: none; }
 .model-stage {
   grid-area: view;
   background: radial-gradient(ellipse at 48% 33%,#fffcf6 10%,#eee9df 90%);
@@ -423,6 +423,11 @@ nav a[aria-current] { color: var(--accent); box-shadow: inset 0 -2px; }
 .model-tools button { background: #fffdf7; border-color: var(--rule); }
 .model-tools button:hover { border-color: var(--ink); }
 .time-switch { display:flex; gap:.15rem; margin-right:auto; }
+.context-tools { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:.35rem; padding:.2rem .8rem 0; }
+.context-tools span { font-size:.88rem; font-weight:650; margin-right:.35rem; }
+.context-tools button { min-width:4rem; min-height:2.75rem; border:1px solid var(--rule); }
+.model .context-note { margin:.5rem auto .85rem; padding:0 1rem; max-width:42rem; font-size:.8rem; line-height:1.45; color:var(--muted); text-align:center; }
+.night .context-note, .night .context-tools { color:#e8eff7; }
 .model-stage { container-type:inline-size; }
 .model-stage.night { background:#151f32; border-color:#243349; color:#e8eff7; }
 .night .angles button, .night .gesture svg { color:#e8eff7; }
