@@ -116,8 +116,8 @@
       if(roofKind<1.5) {
         float tile=roofRandom(vec2(floor(q.x),row));
         tone=.96+.08*tile;
-        tone*=1.0-.38*seamX;
-        tone*=1.0-.48*seamY;
+        tone*=1.0-.20*seamX;
+        tone*=1.0-.30*seamY;
         float foot=roofKind<.5 ? .028 : .085;
         float edge=(1.0-smoothstep(foot,foot+aa.y,f.y))*smoothstep(.012,.024+aa.y,f.y);
         tone+=edge*(roofKind<.5?.055:.10);
@@ -149,17 +149,28 @@
     shader.fragmentShader=shader.fragmentShader.replace('#include <common>','#include <common>\n'+pattern).replace('#include <color_fragment>','#include <color_fragment>\ndiffuseColor.rgb*=roofPattern(vRoofUv).x;');
     // View-space derivative shading only; no displacement and no depth input.
     shader.fragmentShader=shader.fragmentShader.replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
-      vec2 dqdx=dFdx(vRoofUv/roofRepeat),dqdy=dFdy(vRoofUv/roofRepeat);
-      vec3 tx=normalize(dFdx(-vViewPosition));
-      vec3 ty=normalize(dFdy(-vViewPosition));
-      float h=roofPattern(vRoofUv).y;
-      float hx=dFdx(h)/max(length(dqdx),.02);
-      float hy=dFdy(h)/max(length(dqdy),.02);
-      float reliefLight=step(1.5,roofKind)*.35;
-      normal=normalize(normal-tx*hx*reliefLight-ty*hy*reliefLight);
+      vec2 q=vRoofUv/roofRepeat;
+      if(roofKind<1.5)q.x+=mod(floor(q.y),2.0)*.5;
+      vec2 f=fract(q),filterWidth=max(fwidth(q),vec2(.002));
+      vec3 px=dFdx(-vViewPosition),py=dFdy(-vViewPosition);
+      vec2 ux=dFdx(vRoofUv),uy=dFdy(vRoofUv);
+      float handed=sign(ux.x*uy.y-ux.y*uy.x);
+      vec3 tangentU=normalize(px*uy.y-py*ux.y)*handed;
+      vec3 tangentV=normalize(py*ux.x-px*uy.x)*handed;
+      float slopeU=0.0,slopeV=0.0;
+      if(roofKind<1.5){
+        float foot=roofKind<.5?.028:.085;
+        slopeV=(roofKind<.5?.24:.48)*(1.0-smoothstep(foot,foot+filterWidth.y,f.y));
+        slopeU=sign(f.x-.5)*.10*(1.0-smoothstep(.008,.025+filterWidth.x,min(f.x,1.0-f.x)));
+      }else{
+        slopeU=sin(f.x*6.28318530718)*.65;
+        slopeV=.32*(1.0-smoothstep(.02,.07+filterWidth.y,f.y));
+      }
+      float visibleRelief=1.0-smoothstep(.12,.45,max(filterWidth.x,filterWidth.y));
+      normal=normalize(normal-(tangentU*slopeU+tangentV*slopeV)*visibleRelief);
     `);
   };
-  roofMaterial.customProgramCacheKey=()=> 'garage-roof-visual-d219-v1';
+  roofMaterial.customProgramCacheKey=()=> 'garage-roof-visual-d221-v1';
   const surfaceMeshes = [];
   // The exporter supplies top polygons and source-derived surface coordinates.
   for (const [id,plane] of Object.entries(roofReferencePlanes.planes)) {
@@ -173,6 +184,76 @@
     scene.add(m);
     surfaceMeshes.push(m);
   }
+  // D221: exterior product-reference profiles. Not a mounting assembly.
+  // PD: CREATON drawing 16.01.2006, outer envelope 275 x 105 mm.
+  // PI: CREATON drawing 27.08.2015, outer envelope 245 x 85 mm.
+  // Decra: French IKO 01/2025 p16, 205 x 110, cover400 mm;
+  // Danish accessory equivalence is explicitly unconfirmed in the page.
+  const profiles = {
+    domino:{width:.275,height:.105,repeat:.415,outline:[[0,0],[0,84/181],[36/471,84/181],[150/471,1],[318/471,1],[434/471,84/181],[1,84/181],[1,0]]},
+    mikado:{width:.245,height:.085,repeat:.360,outline:[[0,0],[12/408,37/143],[140/408,1],[264/408,1],[394/408,37/143],[1,0]]},
+    decra:{width:.205,height:.110,repeat:.400,outline:Array.from({length:25},(_,i)=>[i/24,Math.sin(Math.PI*i/24)])}
+  };
+  const caps = new T.Scene();scene.add(caps);
+  const roofPlanes=Object.fromEntries(Object.entries(roofReferencePlanes.planes).map(([id,p])=>{const [a,b,c]=p.coords_m.map(v=>new T.Vector3(...v));const n=b.clone().sub(a).cross(c.clone().sub(a)).normalize();if(n.y<0)n.negate();return [id,{...p,normal:n.toArray()}];}));
+  const hip=roofPlanes.hip;
+  const apex=new T.Vector3(...hip.coords_m.reduce((a,b)=>a[1]>b[1]?a:b));
+  const corners=hip.coords_m.filter(p=>p[1]<apex.y-.1).map(p=>new T.Vector3(...p));
+  const farZ=Math.max(...['left','right'].map(id=>Math.min(...roofPlanes[id].coords_m.filter(p=>Math.abs(p[1]-apex.y)<.001).map(p=>p[2]))));
+  const runs=[{start:new T.Vector3(apex.x,apex.y,farZ),end:apex.clone(),faces:['left','right']},...corners.map(p=>({start:p,end:apex.clone(),faces:[p.x>0?'right':'left','hip']}))];
+  function capGeometry(run,profile) {
+    const dir=run.end.clone().sub(run.start).normalize();
+    const up=run.faces.reduce((sum,id)=>sum.add(new T.Vector3(...roofPlanes[id].normal)),new T.Vector3()).normalize();
+    const side=new T.Vector3().crossVectors(dir,up).normalize();
+    const rise=run.faces.map(id=>Math.abs(new T.Vector3(...roofPlanes[id].normal).dot(side)/new T.Vector3(...roofPlanes[id].normal).dot(up)));
+    const base=-Math.max(...rise)*profile.width/2;
+    const length=run.start.distanceTo(run.end),positions=[],indices=[];
+    const outline=profile.outline;
+    // Each cover length is separate: visible seams without invented gaps.
+    for(let d=0;d<length-.0001;d+=profile.repeat){
+      const end=Math.min(d+profile.repeat,length),offset=positions.length/3;
+      for(const at of [d,end])for(const [x,y] of outline){
+        const p=run.start.clone().addScaledVector(dir,at).addScaledVector(side,(x-.5)*profile.width).addScaledVector(up,base+y*profile.height);
+        positions.push(...p.toArray());
+      }
+      for(let j=0;j<outline.length-1;j++){const a=offset+j,b=a+1,c=a+outline.length,e=b+outline.length;indices.push(a,b,c,b,e,c);}
+    }
+    return geometry(positions,indices);
+  }
+  function updateCaps(id) {
+    for(const child of [...caps.children]){caps.remove(child);child.geometry.dispose();child.material.dispose();}
+    const p=profiles[id];
+    runs.forEach((run,i)=>{
+      const mat=new T.MeshStandardMaterial({color:choices[id].color,roughness:id==='decra'?.94:.8,side:T.DoubleSide,flatShading:id!=='decra'});
+      // Cover seams remain subtle, unlike an unbroken extruded rail.
+      mat.onBeforeCompile=shader=>{
+        shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 capPosition;').replace('#include <begin_vertex>','#include <begin_vertex>\ncapPosition=position;');
+        shader.fragmentShader=shader.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 capPosition;').replace('#include <color_fragment>',`#include <color_fragment>
+          float along=dot(capPosition-vec3(${run.start.toArray().join(',')}),vec3(${run.end.clone().sub(run.start).normalize().toArray().join(',')}));
+          float f=fract(along/${p.repeat});float aa=max(fwidth(along/${p.repeat}),.001);
+          diffuseColor.rgb*=1.0-.22*(1.0-smoothstep(0.0,aa*1.5,min(f,1.0-f)));`);
+      };
+      mat.customProgramCacheKey=()=>`d221-cap-${id}-${i}`;
+      const mesh=new T.Mesh(capGeometry(run,p),mat);mesh.name=i===0?'Rygning':'Grat-'+i;mesh.castShadow=mesh.receiveShadow=true;caps.add(mesh);
+    });
+    renderer.shadowMap.needsUpdate=true;
+  }
+  // D218 product example 25-95-95-25 mm. Exterior L-cover and downstand,
+  // aligned to each actual free rear edge, not copied from the road eave.
+  const verges=new T.Scene();scene.add(verges);
+  for(const id of ['left','right']){
+    const plane=roofPlanes[id],z=Math.min(...plane.coords_m.map(p=>p[2]));
+    const pts=plane.coords_m.filter(p=>Math.abs(p[2]-z)<.001);
+    const low=new T.Vector3(...pts.reduce((a,b)=>a[1]<b[1]?a:b)),high=new T.Vector3(...pts.reduce((a,b)=>a[1]>b[1]?a:b));
+    const dir=high.clone().sub(low).normalize(),normal=new T.Vector3(...plane.normal);
+    const across=new T.Vector3(0,0,-1),positions=[],indices=[];
+    const section=[[-.095,-.025],[-.095,0],[0,0],[0,-.095],[.025,-.095]];
+    for(const origin of [low,high])for(const [w,h] of section)positions.push(...origin.clone().addScaledVector(across,w).addScaledVector(normal,h).toArray());
+    for(let j=0;j<section.length-1;j++){const a=j,b=j+1,c=j+section.length,d=c+1;indices.push(a,b,c,b,d,c);}
+    const material=new T.MeshStandardMaterial({color:0x303b3c,roughness:.65,metalness:.25,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-3});
+    const mesh=new T.Mesh(geometry(positions,indices),material);mesh.name='Vindskede-'+id;mesh.castShadow=mesh.receiveShadow=true;verges.add(mesh);
+  }
+
   const controls = new T.OrbitControls(camera,canvas);
   controls.enablePan=false;
   controls.enableZoom=false;
@@ -243,9 +324,9 @@
     camera.position.copy(controls.target).add(new T.Vector3().setFromSpherical(s));controls.update();draw();
   });
   canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fallback();});
-  renderSelection=info=>{uniformState.roofRepeat.value.set(...info.repeat);uniformState.roofKind.value=info.kind;roofMaterial.color.set(info.color);draw();};
+  renderSelection=info=>{updateCaps(selected);uniformState.roofRepeat.value.set(...info.repeat);uniformState.roofKind.value=info.kind;roofMaterial.color.set(info.color);draw();};
   // Read-only QA state: no private sources, persistence, APIs or automatic choice.
-  window.roofStudy={get state(){return {material:selected,view:currentView,camera:camera.position.toArray(),target:controls.target.toArray(),zoom:camera.zoom,light:light.position.toArray(),roofPlanes:surfaceMeshes.length,sourceMeshes:sourceMeshes.length,ready:document.body.classList.contains('webgl-ready')}}};
+  window.roofStudy={get state(){return {material:selected,view:currentView,camera:camera.position.toArray(),target:controls.target.toArray(),zoom:camera.zoom,light:light.position.toArray(),roofPlanes:surfaceMeshes.length,sourceMeshes:sourceMeshes.length,capRuns:caps.children.length,verges:verges.children.length,ready:document.body.classList.contains('webgl-ready')}}};
   document.body.classList.add('webgl-ready');
   view('front');choose('domino');fit();renderer.shadowMap.needsUpdate=true;draw();
   new ResizeObserver(fit).observe(canvas);
