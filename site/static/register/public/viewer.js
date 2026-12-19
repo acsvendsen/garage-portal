@@ -47,7 +47,7 @@
     port: 'Læs om porten', taglag: 'Se tagets lag', skelet: 'Læs om skelettet', fundament: 'Læs om gulvet',
     el: 'Læs om strøm og lys', hjoerne: 'Læs om indhakket', luft: 'Se principper for ventilation',
     vaeglag: 'Se væggens lag', regnvand: 'Læs om regnvand', karme: 'Se karmmål',
-    spaer: 'Sammenlign spær', tagvalg: 'Sammenlign tagene A–E', billeder: 'Se billeder og detaljer'
+    spaer: 'Sammenlign spær', tagvalg: 'Sammenlign tagformerne', billeder: 'Se billeder og detaljer'
   };
   const shell = ['front', 'left', 'right', 'back'];
   const roof = ['roof', 'low', 'rain'];

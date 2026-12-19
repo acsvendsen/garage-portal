@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sammenlign Domino, Mikado og Decra Classic på den samme garagemodel.">
+  <title>Se tagbelægningen på garagen · Garageprojektet</title>
+    <link rel="icon" href="./static/register/public/byg.svg" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="./static/register/public/byg-180.png" sizes="180x180">
+
+  <link rel="stylesheet" href="./static/register/public/roof-choice.css">
+  <script defer src="./static/register/public/three.js"></script>
+  <script defer src="./static/register/public/roof-model.js"></script>
+  <script defer src="./static/register/public/roof-choice.js"></script>
+</head>
+<body>
+  <a class="skip" href="#tagproeve">Gå til tagprøven</a>
+  <header class="topbar"><a class="brand" href="./index.html#garage-3d">Garage<span>.</span></a><a href="./index.html#garage-3d">← Til garagens overblik</a><span class="version">Visuel tagprøve · 19. december 2026</span></header>
+  <main>
+    <header class="intro"><p class="eyebrow">Materialer på hele garagen</p><h1>Hvilket tagudtryk passer bedst?</h1><p>Prøv Domino, Mikado og Decra Classic på det høje tag. Garagen, synsvinklen og lyset bliver stående, når du skifter materiale.</p><p class="role">Du kan sammenligne nu. Et klik er en visuel prøve, ikke en beslutning eller bestilling.</p></header>
+    <section class="comparison" id="tagproeve" aria-label="Interaktiv tagprøve">
+      <div class="stage-column">
+        <div class="stage">
+          <div class="view-caption"><strong id="view-label">Set fra vejen</strong><span>Porten vender mod dig · haven ligger bag garagen</span></div>
+          <canvas id="roof-canvas" tabindex="0" aria-label="Garagen med valgt tagbelægning. Træk for at dreje. Piletaster drejer, plus og minus zoomer. Brug også synsvinkelknapperne nedenfor."></canvas>
+          <img id="roof-fallback" src="./static/register/public/roof-domino.webp" alt="Gemt visning af garagen fra vejen med flade naturrøde Domino-sten.">
+          <span class="material-label" id="material-label">Domino · naturrød tegl</span>
+          <div class="zoom-controls" aria-label="Zoom"><button type="button" id="roof-out" aria-label="Zoom ud">−</button><button type="button" id="roof-in" aria-label="Zoom ind">+</button><button type="button" id="roof-reset">Nulstil udsigt</button></div>
+        </div>
+        <div class="view-controls" aria-label="Synsvinkel"><button type="button" data-roof-view="front" aria-pressed="true">Fra vejen</button><button type="button" data-roof-view="garden" aria-pressed="false">Fra haven</button><button type="button" data-roof-view="above" aria-pressed="false">Ovenfra</button><button type="button" data-roof-view="detail" aria-pressed="false">Tæt på taget</button></div>
+        <p id="render-status" class="status" role="status">Gemt forhåndsvisning. 3D indlæses, hvis din browser understøtter det.</p>
+        <p class="caption">Samme aktuelle garagemodel med den flyttede havedør; huset er udeladt. Farve, glans og profilskygger er vejledende. Stenrytmen følger producenternes middelmål, men kanter og specialdele er ikke færdigprojekteret. Det lave tag ændres ikke.</p>
+      </div>
+      <div class="choices" role="group" aria-label="Tagmateriale">
+        <h2>Vælg et udtryk</h2>
+        <div class="material-choices" role="group" aria-label="Prøv en tagbelægning">
+          <button type="button" disabled data-roof-material="domino" aria-pressed="true"><span class="swatch domino" aria-hidden="true"></span><span><strong>Domino</strong><small>Flad tegl · naturrød</small></span><span class="selected-mark" aria-hidden="true">✓</span></button>
+          <button type="button" disabled data-roof-material="mikado" aria-pressed="false"><span class="swatch mikado" aria-hidden="true"></span><span><strong>Mikado</strong><small>Flad tegl · naturrød</small></span><span class="selected-mark" aria-hidden="true">✓</span></button>
+          <button type="button" disabled data-roof-material="decra" aria-pressed="false"><span class="swatch decra" aria-hidden="true"></span><span><strong>Decra Classic</strong><small>Profileret stål · rød med stengranulat</small></span><span class="selected-mark" aria-hidden="true">✓</span></button>
+        </div>
+        <div class="choice-description" aria-live="polite" aria-atomic="true"><p class="eyebrow">Det ser du</p><h3 id="choice-name">Domino</h3><p id="choice-look">Flade sten og forskudte fuger giver en rolig, vandret rytme.</p><p id="choice-permission" class="permission">Naturrød tegl svarer til lokalplanens materialekrav. Den samlede tagløsning og bæring skal stadig afklares.</p></div>
+        <div class="cost-note"><strong>Hele tagets pris er åben</strong><p id="choice-cost">Stenprisen alene er ikke prisen for et færdigt tag. Specialsten, undertag, lægter, fastgørelse, spild, levering og montage skal med.</p><a href="#hele-tagpakken">Se hvad der skal følge med ↓</a></div>
+      </div>
+    </section>
+    <noscript><section class="information"><h2>De tre tage uden interaktiv 3D</h2><p>JavaScript er slået fra. Her er de samme tre visninger gemt som billeder.</p><div class="info-grid saved-views"><figure><img src="./static/register/public/roof-domino.webp" alt="Garagen med Domino i naturrød."><figcaption>Domino · flad naturrød tegl</figcaption></figure><figure><img src="./static/register/public/roof-mikado.webp" alt="Garagen med Mikado i naturrød."><figcaption>Mikado · flad naturrød tegl</figcaption></figure><figure><img src="./static/register/public/roof-decra.webp" alt="Garagen med rødt Decra Classic."><figcaption>Decra Classic · profileret stål med stengranulat. Kræver dispensation.</figcaption></figure></div></section></noscript>
+    <section class="information" id="hele-tagpakken">
+      <header><p class="eyebrow">Fra udtryk til en hel løsning</p><h2>Tagets kanter skal også passe</h2><p>Rygningen er den vandrette top. Valmen er den skrå tagflade mod porten; dens skrå hjørner kaldes grater. Ved gavlen mod haven afsluttes den frie skrå tagkant.</p></header>
+      <div class="info-grid"><article><span class="step">01</span><h3>Rygning og valm</h3><p>Hver tagpakke skal have sine egne ryg-/gratdele, start- og slutdele samt ventilation og fastgørelse. De er endnu ikke projekteret eller mængdeberegnet på denne garage. 3D viser belægningens rytme, ikke færdige specialstenssamlinger.</p></article><article><span class="step">02</span><h3>Kanten mod haven</h3><p>En <b>vindskedeinddækning</b> beskytter den skrå gavlkant. Metalinddækning eller producentens gavlsten skal samordnes med den valgte belægning. Denne detalje mangler stadig i tegningerne.</p></article><article><span class="step">03</span><h3>Samlet pris og anbefaling</h3><p>Konfiguratoren skal senere sammenligne billigste, dyreste og anbefalede <b>komplette, kompatible</b> pakke. Ukendte priser er åbne poster. Stål holdes særskilt, fordi det kræver dispensation.</p></article></div>
+      <p class="next"><strong>Næste arbejde · koordinatoren:</strong> Afstem specialdele, gavlafslutning, undertag og bæring for hver mulighed, og indhent et sammenligneligt prisgrundlag. Du skal ikke vælge en konstruktionsdetalje nu.</p>
+    </section>
+    <section class="information" id="kildegrundlag">
+      <header><p class="eyebrow">Se de virkelige produkter</p><h2>Produktkilder og prøvens grænser</h2><p>Se producenternes produkt- og tagfotos før et endeligt valg. En fysisk prøve er nødvendig for at vurdere farven på stedet.</p></header>
+      <div class="info-grid source-links"><article><h3>Domino · Creaton</h3><p>Dansk brochure, maj 2026. Normalsten, læggerytme og specialdele.</p><a href="https://vmeyer.dk/wp-content/uploads/2021/01/Domino-Brochurer-2026_Web.pdf">Åbn Domino-brochuren med produkt- og tagfotos ↗</a></article><article><h3>Mikado · Creaton</h3><p>Producentens naturrøde variant. Egne produktmål og tagfotos.</p><a href="https://www.wienerberger.de/produkte/dach/dachziegel/mikado-naturrot.html">Se Mikado naturrot hos producenten ↗</a></article><article><h3>Decra Classic · rød</h3><p>Stål med stengranulat og bølgeprofil. Det er ikke en glat stålplade.</p><a href="https://www.decra.dk/produkter/decra-classic/">Se Decra Classic og farver hos producenten ↗</a></article></div>
+      <details><summary>Hvad er præcist, og hvad er en visuel tilnærmelse?</summary><div class="detail-body"><p id="source-detail">Tagfladerne kommer fra den aktuelle model. Domino vises med det danske katalogs middelmodul 224 × 348 mm, Mikado med producentens 229 × 357 mm. Begge vises i halvt forbandt: hver anden række forskydes en halv sten. Decra bruger dansk dæklængde 369 mm og en afledt bølgerytme på 180 mm (1260 mm delt med syv synlige bølgefelter). Det beskriver udtrykket, ikke pladernes faktiske samlingsplan.</p><p>Lægteafstand, tilpasning ved kanterne, tagtykkelse og specialdele er ikke projekteret; farve og overfladelys er illustrationer. De to teglprøver bruger samme vejledende røde farve for at vise formforskellen; de er ikke farveprøver. Ingen visualisering efterviser garagens bæreevne.</p><p>Skift af materiale ændrer hverken byggeprojektets beslutninger, budget, lastberegning eller tilladelsesstatus. Produktkilderne er kontrolleret 19. december 2026.</p></div></details>
+    </section>
+    <footer><a href="./index.html#garage-3d">← Til garagens overblik</a><span>Visuel sammenligning · ikke en montagevejledning</span></footer>
+  </main>
+</body>
+</html>
