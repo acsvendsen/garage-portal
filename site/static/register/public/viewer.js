@@ -3,6 +3,12 @@
   const section = document.querySelector('#garage-3d');
   const get = selector => section.querySelector(selector);
   const canvas = get('canvas');
+  const savedQuery=new URLSearchParams(location.search),savedImage=section.querySelector('.fallback img');
+  const savedMaterial=['domino','domino-copper','mikado','decra'].includes(savedQuery.get('roof'))?savedQuery.get('roof'):'domino';
+  const roofChoice=savedMaterial,roofLaying=savedQuery.get('laying')==='straight'?'straight':'staggered';
+  for(const link of document.querySelectorAll('a[href*="tagvalg.html"]')){const url=new URL(link.href);url.searchParams.set('roof',roofChoice);url.searchParams.set('laying',roofLaying);link.href=url.href;}
+  savedImage.src=savedImage.src.replace(/roof-domino\.webp$/, 'roof-'+savedMaterial+(savedMaterial!=='decra'&&savedQuery.get('laying')==='straight'?'-straight':'')+'.webp');
+  get('#current-roof-label').textContent='Tagvisning: '+(window.GarageRoof?.choices[savedMaterial]?.label||'gemt tagprøve')+(savedMaterial==='decra'?'':savedQuery.get('laying')==='straight'?' · lige fuger':' · forskudte fuger')+'.';
   const selector = get('#part');
   const description = get('#explanation');
   const more = get('#more');
@@ -15,24 +21,24 @@
   };
   // Human labels, descriptions, detail anchors and suggested viewpoints.
   const parts = {
-    roof: ['Ståltag', 'Valmen skråner ned mod porten. Kipbjælken løber fra valmen tilbage til gavlen.', 'taglag', 'start'],
-    low: ['Lavt tag', 'Det lave felt giver plads til husets udhæng. Overgangen skal både være tæt og kunne renses.', 'tagvalg', 'corner'],
+    roof: ['Tagbelægning', 'Valmen skråner ned mod porten. Kipbjælken løber fra valmen tilbage til gavlen.', 'taglag', 'start'],
+    low: ['Lavt tag', 'Feltet ved bryggersdøren undersøges for plads under husets udhæng. Lag, bæring, tætning og rensning skal afstemmes.', 'taglag', 'corner'],
     rain: ['Tagrender og nedløb', 'To nedløb står ved porten. Det lave tag har sit eget udløb.', 'regnvand', 'start'],
     front: ['Væg ved porten', 'En bjælke over porten skal føre lasten ud til stolperne i siderne.', 'vaeglag', 'front'],
     gate: ['Garageport', 'Her er der ruder i øverste led. Der skal være plads til skinnerne under loftet.', 'port', 'front'],
     left: ['Venstre væg', 'To vinduer og glas i døren giver dagslys og efterlader plads til ophæng.', 'vaeglag', 'left'],
     glass: ['Glasdør og sidevinduer', 'Karmene flugter foroven. Vælg Skelet for at se træet omkring åbningerne.', 'karme', 'left'],
     right: ['Højre væg', 'Døren sidder i sidevæggen, så filebænken kan fortsætte langs hele bagvæggen.', 'vaeglag', 'right'],
-    door: ['Havedør', 'Vi undersøger, om døren kan åbne udad med hængslerne tættest på porten.', 'karme', 'right'],
+    door: ['Havedør', 'Døren er flyttet 88 cm mod porten. Modellen viser udadgående åbning; produkt, fastgørelse og passage ved hegnet skal afklares.', 'karme', 'right'],
     back: ['Gavl mod haven', 'Gavlen mod haven har gennemgående lodret bræddedeling. Vindskede og kantinddækning ved den skrå tagkant skal projekteres; tagvandet løber til siderenderne.', 'vaeglag', 'rear'],
     window: ['Gavlvindue', 'Det brede vindue giver dagslys ved filebænken. Stolpen under kippen står ved siden af vinduet.', 'karme', 'rear'],
-    rafters: ['Spær og kipbjælke', 'Den blå bjælke bærer spærene langs kippen. Ved porten følger de skrå spær valmen.', 'spaer', 'start'],
-    frame: ['Vægskelet', 'Se stolperne ved porten og træet omkring vinduerne. Samlinger og bæreevne skal beregnes.', 'vaeglag', 'start'],
+    rafters: ['Spær og kipbjælke', 'Den blå del er den tegnede kipbjælke. Ved porten følger de skrå trædele valmen. Lastoverførsel, samlinger og bæreevne er endnu ikke eftervist.', 'skelet', 'start'],
+    frame: ['Vægskelet', 'Se det tegnede træ omkring åbningerne. Samlinger, afstivning og lastvej til fundamentet skal eftervises; dette er ikke en montageanvisning.', 'skelet', 'start'],
     floor: ['Gulv', 'Der skal være plads til gulvets afsluttende overflade ved port og døre.', 'fundament', 'work'],
     passage: ['Bryggersåbning', 'Se åbningen under det lave tag. Det grå trin fører ned i garagen. Dørbladet viser åbningsretningen. Huset er udeladt.', 'hjoerne', 'service'],
     notch: ['Indrykket hjørne', 'De lyse stolper følger indhakket i gulvet. Den blågrønne stolpe står under det lave tag.', 'hjoerne', 'recess'],
-    brace: ['Forslag til skråstøtte', 'Den skrå støtte er vist med rødt. Den skal undersøges som alternativ til en stolpe uden for gulvet.', 'hjoerne', 'recess'],
-    airI: ['Tilluft', 'Blå viser et muligt luftindtag i væggen med to vinduer. Det tredje vindue ville optage samme plads.', 'luft', 'ducts'],
+    brace: ['Indhak · tegnet skråstøtte', 'Rødt viser den tidligere afprøvede trædel ved indhakket. Den er ikke dokumenteret som en brugbar støtte. Næste kontrol omfatter kræfter, samlinger og fundament.', 'hjoerne', 'recess'],
+    airI: ['Tilluft', 'Blå viser den tidligere indtagsplacering. Ved et tredje vindue undersøges en højere placering eller et felt ved siden af døren. Ingen ny placering er fastlagt.', 'luft', 'ducts'],
     airG: ['Rumudsugning', 'Grøn viser et muligt afkast for garagens rumluft. Luft fra garagen skal holdes adskilt fra boligen.', 'luft', 'ducts'],
     airP: ['Printer og laser', 'Lilla viser en mulig føring fra et lukket printerkabinet til et separat afkast.', 'luft', 'ducts'],
     airM: ['Metalbearbejdning', 'Orange viser en mulig separat føring fra CNC-maskinen. Behovet afhænger af spåner, støv og kølemiddel.', 'luft', 'ducts'],
@@ -41,13 +47,13 @@
     machinePower: ['Maskiner', 'Tre tilslutningssteder til to fræsere og en printer med laser. Kapacitet og grupper skal beregnes.', 'el', 'workshop'],
     carPower: ['Ladeboks', 'Prøv her først med trailer. Boksen står mellem bryggersdøren og filebænken. Tjek plads til stik og kabel.', 'el', 'workshop'],
     lamp: ['Lys', 'Rumlyset følger det skrå loft. Skinner og vægbeslag viser en mulig montage; loftopbygning og fastgørelse skal afklares. Arbejdslyset har egne vægbeslag.', 'el', 'lighting'],
-    work: ['Filebænk', 'Den lange bordplade ligger under vinduet mod haven.', 'billeder', 'work']
+    work: ['Filebænk', 'Den hele egetræsplade er 4 m lang, 80 cm dyb og 38 mm tyk. Den ligger mod haven. Underbygning og maskinplads skal projekteres.', 'indretning', 'work']
   };
   const labels = {
     port: 'Læs om porten', taglag: 'Se tagets lag', skelet: 'Læs om skelettet', fundament: 'Læs om gulvet',
     el: 'Læs om strøm og lys', hjoerne: 'Læs om indhakket', luft: 'Se principper for ventilation',
     vaeglag: 'Se væggens lag', regnvand: 'Læs om regnvand', karme: 'Se karmmål',
-    spaer: 'Sammenlign spær', tagvalg: 'Sammenlign tagformerne', billeder: 'Se billeder og detaljer'
+    spaer: 'Sammenlign spærprincipper', tagvalg: 'Se tidligere tagstudier', billeder: 'Se billedhistorikken', indretning: 'Læs om arbejdspladsen'
   };
   const shell = ['front', 'left', 'right', 'back'];
   const roof = ['roof', 'low', 'rain'];
@@ -58,7 +64,7 @@
     air: 'Lilla og orange går op gennem taget. Vælg Via gavl for at se de korte rør.',
     outside: 'Tryk på porten, en dør eller et vindue for at åbne og lukke. Træk for at dreje garagen.',
     open: 'Taget og tagrenderne er skjult. Vælg Ovenfra for at se kipbjælken og det lave tag.',
-    frame: 'Her er beklædningen fjernet. Træet viser princippet for bæringen. Dimensionerne er foreløbige.'
+    frame: 'Her ses de tegnede trædele. Samlinger, stabilitet og lastvej til fundamentet er ikke færdigberegnet. Den projekterende skal rette model og beregninger sammen.'
   };
   const nav = [...document.querySelectorAll('.masthead a[href^="#"]:not(.wordmark)')];
   for (const draft of document.querySelectorAll('.contact-guide blockquote')) {
@@ -201,7 +207,7 @@
   window.addEventListener('scroll', markSection, {passive: true});
   window.addEventListener('hashchange', visitDetail);
   visitDetail();
-  if (!window.GarageThree || typeof garageSketch === 'undefined' || !canvas.getContext('webgl2', {alpha:true, antialias:true})) return;
+  if (!window.GarageThree || !window.GarageNavigation || !window.GarageRoof || typeof roofProducts === 'undefined' || typeof garageSharedModel === 'undefined' || !canvas.getContext('webgl2', {alpha:true, antialias:true})) return;
 
   const T = window.GarageThree;
   const scene = new T.Scene();
@@ -326,7 +332,7 @@
   downlight(-2.48,1.705,3.75,false);
   downlight(2.48,1.705,3.75,false);
   downlight(-3,1.82,-.47,true);
-  downlight(3,1.82,-2.92,true);
+  downlight(...garageSharedModel.fixtureAnchors.gardenWall,true);
   function lighting() {
     const on = night && illuminated;
     light.color.set(night ? 0x94baff : 0xfff1de);
@@ -350,18 +356,10 @@
 
   // Pivots are measured in mm in the same local X, s system as the sketch.
   // Mesh buffers are centred on the garage and use metres above its floor.
-  const swings = {
-    gardenLeaf: ['garden','door',3580,2200,-90], entryLeaf: ['entry','glass',-2420,2237,-90],
-    serviceLeaf: ['utility','passage',-1055,0,90],
-    side00: ['middle','glass',-2420,4812,-60], side01: ['middle','glass',-2420,5738,60],
-    side10: ['near','glass',-2420,6237,-60], side11: ['near','glass',-2420,7163,60],
-    backLight0: ['rear','window',1382,100,60], backLight1: ['rear','window',2858,100,-60]
-  };
-  const drainParts = {rainFront:['round','flat'], rainRound:['round'], rainFlat:['flat'], rainGarden:['garden']};
   const items = [];
   const movers = [];
-  const panels = Array.from({length:5}, () => []);
-  const panelHeight = .425, vertical = panelHeight * panels.length, radius = .24, railZ = 3.44;
+  const panels = Array.from({length:garageSharedModel.motion.panels}, () => []);
+  const panelHeight = garageSharedModel.motion.panelHeight, vertical = panelHeight * panels.length, radius = garageSharedModel.motion.railRadius, railZ = garageSharedModel.motion.railZ;
   const bendEnd = vertical + radius * Math.PI / 2;
   function rail(t) {
     if (t <= vertical) return [t, railZ];
@@ -394,48 +392,30 @@
   }
   for (const [key, [title]] of Object.entries(parts)) selector.add(new Option(title, key));
   // Both alternatives select the same machine. Only one pair is visible.
-  for (const [id, buffers] of Object.entries(garageSketch)) {
-    const swing = swings[id], panel = id.startsWith('panel') ? Number(id.slice(5)) : -1;
-    const key = swing ? swing[1] : panel >= 0 ? 'gate' : drainParts[id] ? 'rain' : id.replace(/^wall/, 'air');
-    const pivot = swing ? [(swing[2]-580)/1000,0,(swing[3]-3850)/1000]
-      : panel >= 0 ? [0,(panel+.5)*panelHeight,railZ] : null;
-    for (const [color, points, indices] of buffers) {
-      const geometry = new T.BufferGeometry();
-      const p = Float32Array.from(unpack(points, Int16Array), v => v / 487);
-      if (pivot) for (let i=0; i<p.length; i++) p[i] -= pivot[i%3];
-      geometry.setAttribute('position', new T.Float32BufferAttribute(p, 3));
-      geometry.setIndex(Array.from(unpack(indices, Uint16Array)));
-      const material = new T.MeshStandardMaterial({
-        color: '#' + color, flatShading:true, side:T.DoubleSide, roughness:.84
-      });
-      const obj = new T.Mesh(geometry, material);
-      obj.name = key;
-      obj.userData.drain = drainParts[id];
-      obj.userData.move = swing ? swing[0] : panel >= 0 ? 'gate' : '';
-      if (pivot) obj.position.set(...pivot);
-      if (panel >= 0) panels[panel].push(obj);
-      if (swing) movers.push([obj,swing[0],swing[4]*Math.PI/180]);
-      if (key === 'airP' || key === 'airM') obj.userData.exit = id === key ? 'roof' : 'wall';
-      obj.castShadow = obj.receiveShadow = true;
-      items.push(obj);
-      scene.add(obj);
+  for (const [id, buffers] of Object.entries(garageSharedModel.objects)) {
+    const binding=garageSharedModel.bindings[id], panel=binding.panel ?? -1;
+    const key=binding.role, pivot=binding.pivot_m || (panel>=0?[0,(panel+.5)*panelHeight,railZ]:null);
+    for (const [row,[color,points,indices]] of buffers.entries()) {
+      if(id!=='C_low' && (garageSharedModel.roofReferencePlanes.replace_model_rows[id]||[]).includes(row))continue;
+      const geometry=new T.BufferGeometry(), p=unpack(points,Float32Array);
+      if(pivot)for(let i=0;i<p.length;i++)p[i]-=pivot[i%3];
+      geometry.setAttribute('position',new T.Float32BufferAttribute(p,3));
+      geometry.setIndex(Array.from(unpack(indices,Uint32Array)));
+      const material=new T.MeshStandardMaterial({color:'#'+color,flatShading:true,side:T.DoubleSide,roughness:.84});
+      const obj=new T.Mesh(geometry,material);obj.name=key;
+      Object.assign(obj.userData,{source:id,drain:binding.drain,move:binding.move||'',exit:binding.exit,closedOnly:binding.closedOnly});
+      if(pivot)obj.position.set(...pivot);
+      if(panel>=0)panels[panel].push(obj);
+      if(binding.pivot_m)movers.push([obj,binding.move,binding.angle_radians]);
+      obj.castShadow=obj.receiveShadow=true;items.push(obj);scene.add(obj);
     }
   }
-  const controls = new T.OrbitControls(camera, canvas);
-  controls.minPolarAngle = .0001;
-  controls.maxPolarAngle = Math.PI / 2;
-  controls.minZoom = .65;
-  controls.maxZoom = 4;
-  controls.enableZoom = false;
-  controls.rotateSpeed = .65;
+  const roofVisual=window.GarageRoof.create({T,renderer,reference:garageSharedModel.roofReferencePlanes,products:roofProducts});
+  roofVisual.update(roofChoice,roofLaying);scene.add(roofVisual.root);
+  for(const mesh of roofVisual.activeMeshes()){mesh.name='roof';mesh.userData.source='product-roof';items.push(mesh);}
   const draw = () => renderer.render(scene, camera);
-  controls.addEventListener('change', draw);
-  canvas.addEventListener('focus', () => controls.enableZoom = true);
-  canvas.addEventListener('blur', () => controls.enableZoom = false);
-  canvas.addEventListener('pointerdown', () => {
-    canvas.focus({preventScroll:true});
-    controls.enableZoom = true;
-  }, true);
+  const navigation = window.GarageNavigation.create({T,camera,canvas,onChange:draw,onReset:()=>angle('start')});
+  const controls = navigation.controls;
   function fit() {
     const w = canvas.clientWidth, h = canvas.clientHeight;
     if (!w || !h) return;
@@ -452,7 +432,7 @@
     if (key === 'outlets') controls.target.set(1.37, 2.4, -3.06);
     const focus = {
       start: [0,1.4,.8,.88], top: [0,1.3,.8,.86], power: [0,1.3,0,1.02], lighting: [0,1.7,0,1.1], frontPipe: [2.48,1.45,3.8,2.45], rail: [0,1.25,2.2,1.24],
-      swing: [2.4,1.3,-1.7,1.68], porch: [-2,1.4,.15,1.32], rearOpen: [1.4,1.4,-3.3,1.58],
+      swing: [2.4,1.3,-.82,1.68], porch: [-2,1.4,.15,1.32], rearOpen: [1.4,1.4,-3.3,1.58],
       step: [-2.08,.97,-3.17,2.25], pipe: [2.2,1.59,-3.7,2], workshop: [.41,1.3,-2.62,1.55]
     }[key];
     if (focus) controls.target.set(...focus.slice(0,3));
@@ -462,11 +442,7 @@
     controls.update();
     draw();
   }
-  function zoom(factor) {
-    camera.zoom = Math.max(controls.minZoom, Math.min(controls.maxZoom, camera.zoom * factor));
-    camera.updateProjectionMatrix();
-    draw();
-  }
+  function zoom(factor) { navigation.zoom(factor); }
   let charger = 'back';
   let mode = 'outside', drain = 'flat', cutaway = false;
   const drainage = {
@@ -495,6 +471,7 @@
   let frame, last;
   function pose() {
     lift(amounts.gate);
+    for(const obj of items)if(obj.userData.closedOnly)obj.visible=obj.userData.modeVisible && obj.userData.closedOnly.every(key=>amounts[key]===0);
     for (const [object,key,angle] of movers) object.rotation.y = amounts[key]*angle;
     for (const b of motionButtons) b.setAttribute('aria-pressed',targets[b.dataset.move] > 0);
     const percent = Math.round(amounts.gate*100);
@@ -597,6 +574,7 @@
         mesh.material.depthWrite = true;
       }
     }
+    for(const obj of items){obj.userData.modeVisible=obj.visible;if(obj.userData.closedOnly)obj.visible=obj.visible && obj.userData.closedOnly.every(k=>amounts[k]===0);}
     description.textContent = key ? parts[key][1] : summary[mode];
     if (mode === 'air' && exit === 'wall' && (!key || wallNotes[key])) description.textContent = wallNotes[key || 'all'];
     if (cutaway && !key) description.textContent = 'Tag og spær er skjult, så du kan se bevægelserne. Luk panelet for at se spærene igen.';
@@ -728,27 +706,6 @@
   };
   get('#sconces').onclick = () => { illuminated = !illuminated; lighting(); draw(); };
   get('#reset').onclick = () => { night = false; illuminated = true; closeAll(true); charger = 'back'; drain = 'flat'; tools(''); exit = 'roof'; surroundingsOn.road=surroundingsOn.fence=true; contextVisibility(); angle('start'); show('outside'); };
-  canvas.onkeydown = event => {
-    const key = event.key;
-    if (key === 'Home') angle('start');
-    else if (['+', '=', '-'].includes(key)) zoom(key === '-' ? 1/1.2 : 1.2);
-    else if (key.startsWith('Arrow')) {
-      const x = Number(key === 'ArrowRight') - Number(key === 'ArrowLeft');
-      const y = Number(key === 'ArrowUp') - Number(key === 'ArrowDown');
-      if (event.shiftKey) {
-        const step = new T.Vector3(x, y, 0).applyQuaternion(camera.quaternion).multiplyScalar(.35);
-        camera.position.add(step);
-        controls.target.add(step);
-      } else {
-        const orbit = new T.Spherical().setFromVector3(camera.position.clone().sub(controls.target));
-        orbit.theta += x * Math.PI / 12;
-        orbit.phi = Math.min(Math.PI / 2, Math.max(.001, orbit.phi - y * .14));
-        camera.position.setFromSpherical(orbit).add(controls.target);
-      }
-      controls.update();
-    } else return;
-    event.preventDefault();
-  };
   const ray = new T.Raycaster();
   let start;
   canvas.addEventListener('pointerdown', e => start = e.isPrimary && [e.clientX,e.clientY]);
@@ -774,6 +731,7 @@
   });
   angle('start');
   show('outside');
+  window.garageModelQA={get state(){return {revision:garageSharedModel.revision,roofChoice,roofLaying,roofGeometry:roofVisual.state,mode,night,amounts:{...amounts},surroundings:{...surroundingsOn},panelMeshes:panels.map(a=>a.map(m=>m.userData.source)),items:items.map(m=>({source:m.userData.source,role:m.name,move:m.userData.move,visible:m.visible,position:m.position.toArray(),rotation:m.rotation.toArray().slice(0,3),closedOnly:m.userData.closedOnly})),fittings:fittings.map(m=>m.position.toArray())}}};
   section.classList.add('interactive');
   fit();
   new ResizeObserver(fit).observe(canvas);
