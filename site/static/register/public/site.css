@@ -913,3 +913,9 @@ section[id], .study-notes details, main { scroll-margin-block-start:var(--nav-he
 }
 
 .model-stage > .navigation-help{margin:0;padding:14px 18px;font-size:.85rem;line-height:1.55;}
+
+/* Keep complete menu labels apart on narrow screens. */
+@media (max-width:46rem) {
+  .masthead nav { display:flex; flex-wrap:wrap; justify-content:flex-start; gap:.15rem .8rem; }
+  .masthead nav a { min-height:2rem; font-size:.8rem; line-height:1.3; white-space:nowrap; }
+}
