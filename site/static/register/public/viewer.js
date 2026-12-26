@@ -26,8 +26,8 @@
     rain: ['Tagrender og nedløb', 'To nedløb står ved porten. Det lave tag har sit eget udløb.', 'regnvand', 'start'],
     front: ['Væg ved porten', 'En bjælke over porten skal føre lasten ud til stolperne i siderne.', 'vaeglag', 'front'],
     gate: ['Garageport', 'Her er der ruder i øverste led. Der skal være plads til skinnerne under loftet.', 'port', 'front'],
-    left: ['Venstre væg', 'To vinduer og glas i døren giver dagslys og efterlader plads til ophæng.', 'vaeglag', 'left'],
-    glass: ['Glasdør og sidevinduer', 'Karmene flugter foroven. Vælg Skelet for at se træet omkring åbningerne.', 'karme', 'left'],
+    left: ['Venstre væg', 'Tre bondehusvinduer med sprosser og hoveddør med glas øverst. Det tredje vindue er nærmest indgangen.', 'karme', 'left'],
+    glass: ['Hoveddør og tre sidevinduer', 'Forslag: vinduesmodul 10×10 og dørmodul 10×21. Modulmål er ikke karmmål. Træet ved åbningerne skal tilpasses; dette er en udseendeprøve.', 'karme', 'left'],
     right: ['Højre væg', 'Døren sidder i sidevæggen, så filebænken kan fortsætte langs hele bagvæggen.', 'vaeglag', 'right'],
     door: ['Havedør', 'Døren er flyttet 88 cm mod porten. Modellen viser udadgående åbning; produkt, fastgørelse og passage ved hegnet skal afklares.', 'karme', 'right'],
     back: ['Gavl mod haven', 'Gavlen mod haven har gennemgående lodret bræddedeling. Vindskede og kantinddækning ved den skrå tagkant skal projekteres; tagvandet løber til siderenderne.', 'vaeglag', 'rear'],
@@ -452,10 +452,11 @@
   };
   const moves = {
     gate: ['rail','Fem led følger skinnerne ind under loftet. Træk i skyderen for at standse undervejs. Beslag og motor er uafklarede.'],
-    garden: ['swing','Havedøren åbner ud med hængsler ved porten. Kun 20 mm til det antagne stakit ved 90°. Pladsen skal efterprøves.'],
-    entry: ['porch','Forslag til glasdøren i venstre væg. Den åbner ud med hængsler mod huset. Trappen skal kontrolleres.'],
+    garden: ['swing','Havedør: hængsler til venstre set udefra, åbner udad. Samme størrelse og udtryk som hoveddøren. Fri plads mod hegn og passage mangler kontrol.'],
+    entry: ['porch','Hoveddør: hængsler til højre set udefra, åbner udad. Samme størrelse og udtryk som havedøren. Trappen og passagen skal kontrolleres.'],
     utility: ['step','Bryggersdøren åbner ind i garagen med hængsler til højre, set fra garagen. Bladbredden er et skøn.'],
-    middle: ['porch','Vinduet nærmest glasdøren. Begge rammer åbner ud til 60° i dette forslag.'],
+    third: ['porch','Det nye tredje sidevindue nærmest hoveddøren. Begge rammer åbner ud til 60° i skitsen. Friskluftindtaget skal flyttes fra sit gamle prøvefelt.'],
+    middle: ['porch','Det midterste af de tre sidevinduer. Begge rammer åbner ud til 60° i dette forslag.'],
     near: ['porch','Vinduet nærmest porten. Begge rammer åbner ud til 60° i dette forslag.'],
     rear: ['rearOpen','Forslag til gavlvinduet. Begge rammer åbner ud til 60°. Undgå røgafkast tæt ved vinduet.']
   };
