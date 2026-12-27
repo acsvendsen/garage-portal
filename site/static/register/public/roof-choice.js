@@ -144,7 +144,7 @@
     let title,note;
     if(Math.abs(p.x)>Math.abs(p.z)) {
       title=p.x>0?'ved havedøren':'ved indgangen';
-      note=p.x>0?'Havedøren er i denne langside · porten vender mod vejen':'Glasdør og to vinduer er på indgangssiden · porten vender mod vejen';
+      note=p.x>0?'Havedøren er i denne langside · porten vender mod vejen':'Glasdør og tre vinduer er på indgangssiden · porten vender mod vejen';
     } else {
       title=p.z>0?'fra vejen':'fra haven';
       note=p.z>0?'Porten vender mod vejen · gavlvinduet er på modsatte side':'Gavlvinduet sidder over arbejdsbænken · porten er på modsatte side';

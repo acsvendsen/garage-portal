@@ -3,18 +3,18 @@
   const section = document.querySelector('#garage-3d');
   const get = selector => section.querySelector(selector);
   const canvas = get('canvas');
-  const savedQuery=new URLSearchParams(location.search),savedImage=section.querySelector('.fallback img');
+  const savedQuery=new URLSearchParams(location.search),savedRoof=section.querySelector('[data-saved-roof]');
   const savedMaterial=['domino','domino-copper','mikado','decra'].includes(savedQuery.get('roof'))?savedQuery.get('roof'):'domino';
   const roofChoice=savedMaterial,roofLaying=savedQuery.get('laying')==='straight'?'straight':'staggered';
   for(const link of document.querySelectorAll('a[href*="tagvalg.html"]')){const url=new URL(link.href);url.searchParams.set('roof',roofChoice);url.searchParams.set('laying',roofLaying);link.href=url.href;}
-  savedImage.src=savedImage.src.replace(/roof-domino\.webp$/, 'roof-'+savedMaterial+(savedMaterial!=='decra'&&savedQuery.get('laying')==='straight'?'-straight':'')+'.webp');
+  if(savedRoof)savedRoof.href=savedRoof.href.replace(/roof-domino\.webp$/, 'roof-'+savedMaterial+(savedMaterial!=='decra'&&savedQuery.get('laying')==='straight'?'-straight':'')+'.webp');
   get('#current-roof-label').textContent='Tagvisning: '+(window.GarageRoof?.choices[savedMaterial]?.label||'gemt tagprøve')+(savedMaterial==='decra'?'':savedQuery.get('laying')==='straight'?' · lige fuger':' · forskudte fuger')+'.';
   const selector = get('#part');
   const description = get('#explanation');
   const more = get('#more');
   const views = {
     swing: [12, 8, -8], porch: [-13, 7, 7], workshop: [-6, 9, 15], rail: [-12, 12, 11],
-    rearOpen: [7, 6, -13], step: [6, 14, 8], power: [0, 16, .3], lighting: [-11, 9, 13], frontPipe: [6, 3, 14], pipe: [4, 2, -15],
+    rearOpen: [7, 6, -13], step: [6, 14, 8], power: [0, 16, .3], lighting: [3, 17, 8], frontPipe: [6, 3, 14], pipe: [4, 2, -15],
     start: [-10, 7, 14], front: [0, 1, 16], rear: [0, 1, -16],
     left: [-16, 1, 0], right: [16, 1, 0], top: [0, 16, .01], outlets: [4, 5, -14],
     recess: [-15, 5, -8], service: [-5, 1.4, -15], ducts: [-9, 12, 12], corner: [-10, 8, -14], work: [-4, 14, 8]
@@ -35,10 +35,10 @@
     rafters: ['Spær og kipbjælke', 'Den blå del er den tegnede kipbjælke. Ved porten følger de skrå trædele valmen. Lastoverførsel, samlinger og bæreevne er endnu ikke eftervist.', 'skelet', 'start'],
     frame: ['Vægskelet', 'Se det tegnede træ omkring åbningerne. Samlinger, afstivning og lastvej til fundamentet skal eftervises; dette er ikke en montageanvisning.', 'skelet', 'start'],
     floor: ['Gulv', 'Der skal være plads til gulvets afsluttende overflade ved port og døre.', 'fundament', 'work'],
-    passage: ['Bryggersåbning', 'Se åbningen under det lave tag. Det grå trin fører ned i garagen. Dørbladet viser åbningsretningen. Huset er udeladt.', 'hjoerne', 'service'],
+    passage: ['Bryggersåbning', 'Se åbningen under det lave tag. Det grå trin fører ned i garagen. Dørbladet viser åbningsretningen.', 'hjoerne', 'service'],
     notch: ['Indrykket hjørne', 'De lyse stolper følger indhakket i gulvet. Den blågrønne stolpe under lavtaget hører til en tidligere støtteprøve.', 'hjoerne', 'recess'],
     brace: ['Indhak · tegnet skråstøtte', 'Rødt viser den tidligere afprøvede trædel ved indhakket. Den er ikke dokumenteret som en brugbar støtte. Næste kontrol omfatter kræfter, samlinger og fundament.', 'hjoerne', 'recess'],
-    airI: ['Tilluft', 'Blå viser den tidligere indtagsplacering. Ved et tredje vindue undersøges en højere placering eller et felt ved siden af døren. Ingen ny placering er fastlagt.', 'luft', 'ducts'],
+    airI: ['Tilluft', 'Blå viser den tidligere indtagsplacering. Det tredje sidevindue optager det gamle felt. Vi undersøger en højere placering eller feltet ved siden af døren. Ingen ny placering er fastlagt.', 'luft', 'ducts'],
     airG: ['Rumudsugning', 'Grøn viser et muligt afkast for garagens rumluft. Luft fra garagen skal holdes adskilt fra boligen.', 'luft', 'ducts'],
     airP: ['Printer og laser', 'Lilla viser en mulig føring fra et lukket printerkabinet til et separat afkast.', 'luft', 'ducts'],
     airM: ['Metalbearbejdning', 'Orange viser en mulig separat føring fra CNC-maskinen. Behovet afhænger af spåner, støv og kølemiddel.', 'luft', 'ducts'],
@@ -46,7 +46,7 @@
     external: ['Stik ude', 'Tre udendørs stik. Ét ved hver sidedør og ét ved porten.', 'el', 'power'],
     machinePower: ['Maskiner', 'Tre tilslutningssteder til to fræsere og en printer med laser. Kapacitet og grupper skal beregnes.', 'el', 'workshop'],
     carPower: ['Ladeboks', 'Prøv her først med trailer. Boksen står mellem bryggersdøren og filebænken. Tjek plads til stik og kabel.', 'el', 'workshop'],
-    lamp: ['Lys', 'Rumlyset følger det skrå loft. Skinner og vægbeslag viser en mulig montage; loftopbygning og fastgørelse skal afklares. Arbejdslyset har egne vægbeslag.', 'el', 'lighting'],
+    lamp: ['Lys', 'De seks blå loftarmaturer følger det skrå loft. Gult viser skinner og afstandsstykker under spærene. De to arbejdslys over bænken har egne vægbeslag. Fastgørelsen skal projekteres.', 'el', 'lighting'],
     work: ['Filebænk', 'Den hele egetræsplade er 4 m lang, 80 cm dyb og 38 mm tyk. Den ligger mod haven. Underbygning og maskinplads skal projekteres.', 'indretning', 'work']
   };
   const labels = {
@@ -391,24 +391,17 @@
   function unpack(data, type) {
     return new type(Uint8Array.from(atob(data), c => c.charCodeAt(0)).buffer);
   }
-  // Optional private orientation layer. The public Garage asset and its
-  // allowlist stay separate. Reject the entire layer if any row is invalid.
-  function loadPrivateHouse(data) {
-    if(data == null)return {status:'absent'};
+  const contextData = typeof garageSurroundings === 'undefined' ? null : garageSurroundings;
+  const houseParts = ['bay','house','houseRoof','porch'];
+  function loadHouse(objects, source = {}) {
+    if(objects == null)return {status:'absent'};
     const staged=[];
     try {
-      const names=['house','houseRoof','bay','porch'];
-      const fields=['schema','units','coordinates','revision','sourceSha256','objects'];
-      if(typeof data!=='object' || Object.keys(data).sort().join()!==fields.sort().join()
-        || data.schema!=='garage-private-house-context-v1' || data.units!=='m' || data.coordinates!=='garage-web'
-        || typeof data.revision!=='string' || !data.revision.length || data.revision.length>80
-        || typeof data.sourceSha256!=='string' || !/^[a-f0-9]{64}$/.test(data.sourceSha256)
-        || !data.objects || typeof data.objects!=='object'
-        || Object.keys(data.objects).sort().join()!==names.sort().join())throw new Error('schema');
+      if(Object.keys(objects).sort().join()!==houseParts.join())throw new Error('house parts');
       let totalBytes=0;
       const rows=[];
-      for(const name of names) {
-        const buffers=data.objects[name];
+      for(const name of houseParts) {
+        const buffers=objects[name];
         if(!Array.isArray(buffers) || !buffers.length || buffers.length>32)throw new Error('rows');
         for(const row of buffers) {
           if(!Array.isArray(row) || row.length!==3)throw new Error('row');
@@ -432,7 +425,7 @@
         geometry.setIndex(Array.from(faces));
         const material=new T.MeshStandardMaterial({color:'#'+color,flatShading:true,side:T.DoubleSide,roughness:.84});
         const mesh=new T.Mesh(geometry,material);
-        mesh.name='private-context-'+name;
+        mesh.name='context-'+name;
         mesh.userData.source=name;
         mesh.castShadow=mesh.receiveShadow=true;
         staged.push(mesh);
@@ -443,17 +436,25 @@
       const button=get('[data-context="house"]'), note=get('#house-context-note');
       if(button)button.hidden=false;
       if(note)note.hidden=false;
-      return {status:'loaded',revision:data.revision,sourceSha256:data.sourceSha256};
+      return {status:'loaded',...source};
     } catch(error) {
       for(const mesh of staged){mesh.geometry.dispose();mesh.material.dispose();}
       return {status:'invalid'};
     }
   }
-  const houseContext=loadPrivateHouse(window.GarageContextModel);
-  if(houseContext.status==='loaded')parts.passage[1]=parts.passage[1].replace('Huset er udeladt.','Hus-knappen viser eller skjuler den eksisterende husmodel som orientering.');
-  // Optional private planar position. No trunk height, ground elevation,
-  // crown or root zone is inferred. Display Y is not a measured tree datum.
-  function loadTreePosition(data) {
+  function loadPrivateHouse(data) {
+    if(data == null)return {status:'absent'};
+    const fields=['coordinates','objects','revision','schema','sourceSha256','units'];
+    if(Object.keys(data).sort().join()!==fields.join() || data.schema!=='garage-private-house-context-v1'
+      || data.units!=='m' || data.coordinates!=='garage-web' || typeof data.revision!=='string'
+      || !data.revision.length || data.revision.length>80 || !data.objects
+      || typeof data.sourceSha256!=='string' || !/^[a-f0-9]{64}$/.test(data.sourceSha256))return {status:'invalid'};
+    return loadHouse(data.objects,{revision:data.revision,sourceSha256:data.sourceSha256});
+  }
+  const houseContext=contextData ? loadHouse(contextData.house) : loadPrivateHouse(window.GarageContextModel);
+
+  // The marker lies on the display plane. Its Y is not a measured ground level.
+  function loadPrivateTree(data) {
     if(data == null)return {status:'absent'};
     try {
       const fields=['schema','revision','nativeSha256','units','ownerInputs','datum','webXZFromNativeXY_m','interpretation','unknown'];
@@ -474,37 +475,45 @@
       const nativeX=(d.leftWallX+m.leftWallToCentre)/1000,nativeY=(d.frontWallY-m.wallToNearSurface-m.diameter/2)/1000;
       const [x,z]=transform.map(row=>row[0]*nativeX+row[1]*nativeY+row[2]);
       if(![x,z].every(value=>finite(value,1000)))throw new Error('projection bounds');
-      const radius=m.diameter/2000, displayY=displayGroundY+.012;
-      // The stroke is drawn inside the stated circle. Its width and crosshair
-      // are graphic styling only; they add no physical clearance/zone.
-      const positions=[],indices=[];
-      for(let i=0;i<96;i++) {
-        if(i%8===7)continue;
-        const n=positions.length/3;
-        for(const [a,r] of [[i,radius*.84],[i,radius],[i+1,radius],[i+1,radius*.84]])
-          positions.push(x+Math.cos(a*Math.PI/48)*r,displayY,z+Math.sin(a*Math.PI/48)*r);
-        indices.push(n,n+1,n+2,n,n+2,n+3);
-      }
-      for(const [dx,dz] of [[.11,.012],[.012,.11]]){
-        const n=positions.length/3;
-        positions.push(x-dx,displayY,z-dz,x+dx,displayY,z-dz,x+dx,displayY,z+dz,x-dx,displayY,z+dz);
-        indices.push(n,n+1,n+2,n,n+2,n+3);
-      }
-      const geometry=new T.BufferGeometry();
-      geometry.setAttribute('position',new T.Float32BufferAttribute(positions,3));
-      geometry.setIndex(indices);geometry.computeVertexNormals();
-      const material=new T.MeshStandardMaterial({color:0x5c1440,emissive:0x5c1440,emissiveIntensity:.15,roughness:1,side:T.DoubleSide,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
-      const mesh=new T.Mesh(geometry,material);mesh.name='tree-plan-projection';mesh.userData.source=data.revision+'-plan-projection';mesh.renderOrder=2;
-      surroundings.tree=[mesh];surroundingsOn.tree=true;scene.add(mesh);
-      for(const selector of ['[data-context="tree"]','#tree-position-note','#tree-overview']){const el=get(selector);if(el)el.hidden=false;}
       const format=value=>value.toLocaleString('da-DK',{maximumFractionDigits:2});
-      const measurements=get('#tree-position-measurements'),label=get('#tree-position-label');
-      if(measurements)measurements.textContent='Ejerens omtrentlige mål: '+format(m.wallToNearSurface/1000)+' m fra husmur til stammeflade, centrum '+format(m.leftWallToCentre/10)+' cm inden for venstre husmur og diameter '+format(m.diameter/10)+' cm.';
-      if(label)label.textContent='Træposition · ca. Ø '+format(m.diameter/10)+' cm (projektion)';
-      return {status:'loaded',revision:data.revision,centerXZ_m:[x,z],diameter_m:m.diameter/1000,displayPlaneY_m:displayY,measurementHeight_m:null,groundElevation_m:null,treeHeight_m:null,crown:null,roots:null,tiltVector:null};
+      const measurements=get('#tree-position-measurements');
+      if(measurements)measurements.textContent='Ca. '+format(m.wallToNearSurface/1000)+' m fra husmuren til nærmeste side af stammen. Stammens midte ligger ca. '+format(m.leftWallToCentre/10)+' cm inden for husets venstre kant.';
+      return loadTreeMarker({x,z,diameter:m.diameter/1000},data.revision);
     }catch(error){return {status:'invalid'};}
   }
-  const treeContext=loadTreePosition(window.GarageTreePosition);
+  function loadTreeMarker(point,revision='surroundings') {
+    if(!point || Object.keys(point).sort().join()!=='diameter,x,z')return {status:'invalid'};
+    const {x,z,diameter}=point;
+    if(![x,z,diameter].every(Number.isFinite) || Math.max(Math.abs(x),Math.abs(z))>1000
+      || diameter<=0 || diameter>100)return {status:'invalid'};
+    const radius=diameter/2, displayY=displayGroundY+.012;
+    // The stroke is drawn inside the stated circle. Its width and crosshair
+    // are graphic styling only; they add no physical clearance/zone.
+    const positions=[],indices=[];
+    for(let i=0;i<96;i++) {
+      if(i%8===7)continue;
+      const n=positions.length/3;
+      for(const [a,r] of [[i,radius*.84],[i,radius],[i+1,radius],[i+1,radius*.84]])
+        positions.push(x+Math.cos(a*Math.PI/48)*r,displayY,z+Math.sin(a*Math.PI/48)*r);
+      indices.push(n,n+1,n+2,n,n+2,n+3);
+    }
+    for(const [dx,dz] of [[.11,.012],[.012,.11]]){
+      const n=positions.length/3;
+      positions.push(x-dx,displayY,z-dz,x+dx,displayY,z-dz,x+dx,displayY,z+dz,x-dx,displayY,z+dz);
+      indices.push(n,n+1,n+2,n,n+2,n+3);
+    }
+    const geometry=new T.BufferGeometry();
+    geometry.setAttribute('position',new T.Float32BufferAttribute(positions,3));
+    geometry.setIndex(indices);geometry.computeVertexNormals();
+    const material=new T.MeshStandardMaterial({color:0x5c1440,emissive:0x5c1440,emissiveIntensity:.15,roughness:1,side:T.DoubleSide,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
+    const mesh=new T.Mesh(geometry,material);mesh.name='tree-plan-projection';mesh.userData.source=revision+'-plan-projection';mesh.renderOrder=2;
+    surroundings.tree=[mesh];surroundingsOn.tree=true;scene.add(mesh);
+    for(const selector of ['[data-context="tree"]','#tree-position-note','#tree-overview']){const el=get(selector);if(el)el.hidden=false;}
+    const label=get('#tree-position-label');
+    if(label)label.textContent='Bevaret træ · ca. Ø '+(diameter*100).toLocaleString('da-DK',{maximumFractionDigits:1})+' cm';
+    return {status:'loaded',revision,centerXZ_m:[x,z],diameter_m:diameter,displayPlaneY_m:displayY,measurementHeight_m:null,groundElevation_m:null,treeHeight_m:null,crown:null,roots:null,tiltVector:null};
+  }
+  const treeContext=contextData ? loadTreeMarker(contextData.tree) : loadPrivateTree(window.GarageTreePosition);
   const treeLabel=get('#tree-position-label');
   if(treeContext.status==='loaded')canvas.parentElement.style.position='relative';
   function updateTreeLabel(){
@@ -520,8 +529,10 @@
 
   for (const [key, [title]] of Object.entries(parts)) selector.add(new Option(title, key));
   // Both alternatives select the same machine. Only one pair is visible.
-  for (const [id, buffers] of Object.entries(garageSharedModel.objects)) {
-    const binding=garageSharedModel.bindings[id], panel=binding.panel ?? -1;
+  const roomLights = typeof garageRoomLighting === 'undefined' ? {} : garageRoomLighting;
+  for (const [id, buffers] of Object.entries({...garageSharedModel.objects,...roomLights})) {
+    const binding=Object.hasOwn(roomLights,id) ? {role:'lamp'} : garageSharedModel.bindings[id];
+    const panel=binding.panel ?? -1;
     const key=binding.role, pivot=binding.pivot_m || (panel>=0?[0,(panel+.5)*panelHeight,railZ]:null);
     for (const [row,[color,points,indices]] of buffers.entries()) {
       if(id!=='C_low' && (garageSharedModel.roofReferencePlanes.replace_model_rows[id]||[]).includes(row))continue;
@@ -532,6 +543,10 @@
       const material=new T.MeshStandardMaterial({color:'#'+color,flatShading:true,side:T.DoubleSide,roughness:.84});
       const obj=new T.Mesh(geometry,material);obj.name=key;
       Object.assign(obj.userData,{source:id,drain:binding.drain,move:binding.move||'',exit:binding.exit,closedOnly:binding.closedOnly});
+      if(Object.hasOwn(roomLights,id)){
+        obj.userData.lightHardware=!id.startsWith('room diffuser');
+        obj.userData.lightColor=color;
+      }
       if(pivot)obj.position.set(...pivot);
       if(panel>=0)panels[panel].push(obj);
       if(binding.pivot_m)movers.push([obj,binding.move,binding.angle_radians]);
@@ -545,7 +560,7 @@
   const navigation = window.GarageNavigation.create({T,camera,canvas,onChange:draw,onReset:()=>angle(treeContext.status==='loaded'?'tree':'start')});
   const controls = navigation.controls;
   let contextFraming=false,contextCorners=[];
-  function frameTreeContext(){
+  function frameTreeContext(fromAbove){
     // Bounds are used only to frame the camera, never as the wall datum.
     const corners=[];
     for(const mesh of [...items,...(surroundings.house||[]),...surroundings.tree]){
@@ -556,35 +571,42 @@
     }
     contextCorners=corners;
     const mid=[0,1,2].map(i=>{const key=['x','y','z'][i],values=corners.map(p=>p[key]);return (Math.min(...values)+Math.max(...values))/2;});
-    controls.target.set(...mid);camera.position.set(-15,18,24).add(controls.target);camera.zoom=1;
+    controls.target.set(...mid);
+    camera.position.set(...(fromAbove ? views.top : [-15,18,24])).add(controls.target);
+    camera.zoom=1;
     controls.update();fit();
   }
   function contextHalf(w,h){
     camera.updateMatrixWorld(true);
     let x=0,y=0;
     for(const point of contextCorners){const p=point.clone().applyMatrix4(camera.matrixWorldInverse);x=Math.max(x,Math.abs(p.x));y=Math.max(y,Math.abs(p.y));}
-    return Math.max(y,x*h/w)*1.4;
+    return Math.max(y,x*h/w)*1.23;
   }
   const treeOverview=get('#tree-overview');
-  if(treeOverview)treeOverview.onclick=()=>{if(treeContext.status==='loaded')angle('tree');};
+  if(treeOverview)treeOverview.onclick=()=>{
+    if(treeContext.status!=='loaded')return;
+    surroundingsOn.tree=true;
+    contextVisibility();
+    angle('treeTop');
+  };
   function fit() {
     const w = canvas.clientWidth, h = canvas.clientHeight;
     if (!w || !h) return;
     const half = contextFraming ? contextHalf(w,h) : Math.max(4.5, 5.95 * h / w);
-    Object.assign(camera, {left:-half*w/h, right:half*w/h, top:half*(contextFraming?.78:1), bottom:-half*(contextFraming?1.22:1)});
+    Object.assign(camera, {left:-half*w/h, right:half*w/h, top:half, bottom:-half});
     camera.updateProjectionMatrix();
     renderer.setSize(w,h,false);
     draw();
   }
   function angle(key) {
-    contextFraming=key==='tree' && treeContext.status==='loaded';
-    if(contextFraming){frameTreeContext();return;}
+    contextFraming=(key==='tree' || key==='treeTop') && treeContext.status==='loaded';
+    if(contextFraming){frameTreeContext(key==='treeTop');return;}
     controls.target.set(0, 1.82, 0);
     if (key === 'recess') controls.target.set(-2.51, 1.49, -2.04);
     if (key === 'service') controls.target.set(-2.085, 1.44, -3.6);
     if (key === 'outlets') controls.target.set(1.37, 2.4, -3.06);
     const focus = {
-      start: [0,1.4,.8,.88], top: [0,1.3,.8,.86], power: [0,1.3,0,1.02], lighting: [0,1.7,0,1.1], frontPipe: [2.48,1.45,3.8,2.45], rail: [0,1.25,2.2,1.24],
+      start: [0,1.4,.8,.88], top: [0,1.3,.8,.86], power: [0,1.3,0,1.02], lighting: [0,1.75,0,1.0], frontPipe: [2.48,1.45,3.8,2.45], rail: [0,1.25,2.2,1.24],
       swing: [2.4,1.3,-.82,1.68], porch: [-2,1.4,.15,1.32], rearOpen: [1.4,1.4,-3.3,1.58],
       step: [-2.08,.97,-3.17,2.25], pipe: [2.2,1.59,-3.7,2], workshop: [.41,1.3,-2.62,1.55]
     }[key];
@@ -713,10 +735,14 @@
       mesh.castShadow = !isPower;
       if (mesh.userData.drain && !mesh.userData.drain.includes(drain)) mesh.visible = false;
       mesh.material.emissive.set(!isPower && name !== 'rain' && name === key && !name.startsWith('air') ? 0x482510 : 0);
+      if (mesh.userData.lightColor) {
+        const schematic = mesh.userData.source.includes(' rail') || mesh.userData.source.includes(' pad') ? 'e8a441' : '006b83';
+        mesh.material.color.set('#' + (key === 'lamp' ? schematic : mesh.userData.lightColor));
+      }
       if (isPower) {
         mesh.material.transparent = name !== 'floor' && !power.includes(name);
         mesh.material.opacity = mesh.material.transparent ? (lightSupports && ['frame','rafters'].includes(name) ? .24 : .125) : 1;
-        if (power.includes(name) && !(name === 'lamp' && mesh.material.color.getHexString() === '6d7775')) mesh.material.emissive.copy(mesh.material.color).multiplyScalar(.28);
+        if (power.includes(name) && !mesh.userData.lightHardware && !(name === 'lamp' && mesh.material.color.getHexString() === '6d7775')) mesh.material.emissive.copy(mesh.material.color).multiplyScalar(.28);
         mesh.material.depthWrite = !mesh.material.transparent;
       } else if (mode === 'air') {
         mesh.material.transparent = name !== 'floor' && (key.startsWith('air') ? key !== name : !name.startsWith('air'));
@@ -824,7 +850,7 @@
     };
   }
   for (const button of section.querySelectorAll('[data-angle]')) {
-    button.onclick = () => angle(button.dataset.angle);
+    button.onclick = () => angle(button.dataset.angle==='top' && mode==='outside' && surroundingsOn.tree ? 'treeTop' : button.dataset.angle);
   }
   for (const button of section.querySelectorAll('[data-context]')) {
     button.onclick = () => {
