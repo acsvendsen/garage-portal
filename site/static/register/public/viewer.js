@@ -22,8 +22,8 @@
   // Human labels, descriptions, detail anchors and suggested viewpoints.
   const parts = {
     roof: ['Tagbelægning', 'Valmen skråner ned mod porten. Kipbjælken løber fra valmen tilbage til gavlen.', 'taglag', 'start'],
-    low: ['Lavt tag', 'Feltet ved bryggersdøren undersøges for plads under husets udhæng. Lag, bæring, tætning og rensning skal afstemmes.', 'taglag', 'corner'],
-    rain: ['Tagrender og nedløb', 'To nedløb står ved porten. Det lave tag har sit eget udløb.', 'regnvand', 'start'],
+    low: ['Lavt tag', 'Her ses placeringen. I den senere beregning bærer seks bjælker taget. Under sne kan et stykke af renden hælde væk fra afløbet.', 'lavtag', 'corner'],
+    rain: ['Tagrender og nedløb', 'To nedløb står ved porten. Ved lavtaget undersøges et hovedafløb og et synligt nødafløb.', 'regnvand', 'start'],
     front: ['Væg ved porten', 'En bjælke over porten skal føre lasten ud til stolperne i siderne.', 'vaeglag', 'front'],
     gate: ['Garageport', 'Her er der ruder i øverste led. Der skal være plads til skinnerne under loftet.', 'port', 'front'],
     left: ['Venstre væg', 'Tre bondehusvinduer med sprosser og hoveddør med glas øverst. Det tredje vindue er nærmest indgangen.', 'karme', 'left'],
@@ -36,7 +36,7 @@
     frame: ['Vægskelet', 'Se det tegnede træ omkring åbningerne. Samlinger, afstivning og lastvej til fundamentet skal eftervises; dette er ikke en montageanvisning.', 'skelet', 'start'],
     floor: ['Gulv', 'Der skal være plads til gulvets afsluttende overflade ved port og døre.', 'fundament', 'work'],
     passage: ['Bryggersåbning', 'Se åbningen under det lave tag. Det grå trin fører ned i garagen. Dørbladet viser åbningsretningen. Huset er udeladt.', 'hjoerne', 'service'],
-    notch: ['Indrykket hjørne', 'De lyse stolper følger indhakket i gulvet. Den blågrønne stolpe står under det lave tag.', 'hjoerne', 'recess'],
+    notch: ['Indrykket hjørne', 'De lyse stolper følger indhakket i gulvet. Den blågrønne stolpe under lavtaget hører til en tidligere støtteprøve.', 'hjoerne', 'recess'],
     brace: ['Indhak · tegnet skråstøtte', 'Rødt viser den tidligere afprøvede trædel ved indhakket. Den er ikke dokumenteret som en brugbar støtte. Næste kontrol omfatter kræfter, samlinger og fundament.', 'hjoerne', 'recess'],
     airI: ['Tilluft', 'Blå viser den tidligere indtagsplacering. Ved et tredje vindue undersøges en højere placering eller et felt ved siden af døren. Ingen ny placering er fastlagt.', 'luft', 'ducts'],
     airG: ['Rumudsugning', 'Grøn viser et muligt afkast for garagens rumluft. Luft fra garagen skal holdes adskilt fra boligen.', 'luft', 'ducts'],
@@ -50,7 +50,7 @@
     work: ['Filebænk', 'Den hele egetræsplade er 4 m lang, 80 cm dyb og 38 mm tyk. Den ligger mod haven. Underbygning og maskinplads skal projekteres.', 'indretning', 'work']
   };
   const labels = {
-    port: 'Læs om porten', taglag: 'Se tagets lag', skelet: 'Læs om skelettet', fundament: 'Læs om gulvet',
+    port: 'Læs om porten', taglag: 'Se tagets lag', lavtag: 'Se den aktuelle principskitse og næste prøve', skelet: 'Læs om skelettet', fundament: 'Læs om gulvet',
     el: 'Læs om strøm og lys', hjoerne: 'Læs om indhakket', luft: 'Se principper for ventilation',
     vaeglag: 'Se væggens lag', regnvand: 'Læs om regnvand', karme: 'Se karmmål',
     spaer: 'Sammenlign spærprincipper', tagvalg: 'Se tidligere tagstudier', billeder: 'Se billedhistorikken', indretning: 'Læs om arbejdspladsen'
@@ -294,7 +294,8 @@
     renderer.shadowMap.needsUpdate = true;
     for (const key of Object.keys(surroundings)) {
       for (const mesh of surroundings[key]) mesh.visible=surroundingsOn[key];
-      get('[data-context="'+key+'"]').setAttribute('aria-pressed',String(surroundingsOn[key]));
+      const button=get('[data-context="'+key+'"]');
+      if(button)button.setAttribute('aria-pressed',String(surroundingsOn[key]));
     }
   }
 
@@ -390,6 +391,133 @@
   function unpack(data, type) {
     return new type(Uint8Array.from(atob(data), c => c.charCodeAt(0)).buffer);
   }
+  // Optional private orientation layer. The public Garage asset and its
+  // allowlist stay separate. Reject the entire layer if any row is invalid.
+  function loadPrivateHouse(data) {
+    if(data == null)return {status:'absent'};
+    const staged=[];
+    try {
+      const names=['house','houseRoof','bay','porch'];
+      const fields=['schema','units','coordinates','revision','sourceSha256','objects'];
+      if(typeof data!=='object' || Object.keys(data).sort().join()!==fields.sort().join()
+        || data.schema!=='garage-private-house-context-v1' || data.units!=='m' || data.coordinates!=='garage-web'
+        || typeof data.revision!=='string' || !data.revision.length || data.revision.length>80
+        || typeof data.sourceSha256!=='string' || !/^[a-f0-9]{64}$/.test(data.sourceSha256)
+        || !data.objects || typeof data.objects!=='object'
+        || Object.keys(data.objects).sort().join()!==names.sort().join())throw new Error('schema');
+      let totalBytes=0;
+      const rows=[];
+      for(const name of names) {
+        const buffers=data.objects[name];
+        if(!Array.isArray(buffers) || !buffers.length || buffers.length>32)throw new Error('rows');
+        for(const row of buffers) {
+          if(!Array.isArray(row) || row.length!==3)throw new Error('row');
+          const [color,points,indices]=row;
+          if(typeof color!=='string' || !/^[a-f0-9]{6}$/.test(color))throw new Error('color');
+          for(const encoded of [points,indices]) {
+            if(typeof encoded!=='string' || !encoded.length || encoded.length%4
+              || (totalBytes+=encoded.length)>8000000
+              || /[^A-Za-z0-9+/=]/.test(encoded))throw new Error('buffer');
+          }
+          const positions=unpack(points,Float32Array), faces=unpack(indices,Uint32Array);
+          if(!positions.length || positions.length%3 || !faces.length || faces.length%3
+            || positions.some(v=>!Number.isFinite(v) || Math.abs(v)>100)
+            || faces.some(v=>v>=positions.length/3))throw new Error('geometry');
+          rows.push({name,color,positions,faces});
+        }
+      }
+      for(const {name,color,positions,faces} of rows) {
+        const geometry=new T.BufferGeometry();
+        geometry.setAttribute('position',new T.Float32BufferAttribute(positions,3));
+        geometry.setIndex(Array.from(faces));
+        const material=new T.MeshStandardMaterial({color:'#'+color,flatShading:true,side:T.DoubleSide,roughness:.84});
+        const mesh=new T.Mesh(geometry,material);
+        mesh.name='private-context-'+name;
+        mesh.userData.source=name;
+        mesh.castShadow=mesh.receiveShadow=true;
+        staged.push(mesh);
+      }
+      surroundings.house=staged;
+      surroundingsOn.house=true;
+      scene.add(...staged);
+      const button=get('[data-context="house"]'), note=get('#house-context-note');
+      if(button)button.hidden=false;
+      if(note)note.hidden=false;
+      return {status:'loaded',revision:data.revision,sourceSha256:data.sourceSha256};
+    } catch(error) {
+      for(const mesh of staged){mesh.geometry.dispose();mesh.material.dispose();}
+      return {status:'invalid'};
+    }
+  }
+  const houseContext=loadPrivateHouse(window.GarageContextModel);
+  if(houseContext.status==='loaded')parts.passage[1]=parts.passage[1].replace('Huset er udeladt.','Hus-knappen viser eller skjuler den eksisterende husmodel som orientering.');
+  // Optional private planar position. No trunk height, ground elevation,
+  // crown or root zone is inferred. Display Y is not a measured tree datum.
+  function loadTreePosition(data) {
+    if(data == null)return {status:'absent'};
+    try {
+      const fields=['schema','revision','nativeSha256','units','ownerInputs','datum','webXZFromNativeXY_m','interpretation','unknown'];
+      if(typeof data!=='object' || Object.keys(data).sort().join()!==fields.sort().join()
+        || data.schema!=='garage-private-tree-position-v1' || data.units!=='mm'
+        || typeof data.revision!=='string' || !/^[A-Za-z0-9._-]{1,60}$/.test(data.revision)
+        || typeof data.nativeSha256!=='string' || !/^[a-f0-9]{64}$/.test(data.nativeSha256)
+        || (houseContext.status==='loaded' && data.nativeSha256!==houseContext.sourceSha256)
+        || data.interpretation!=='normal-distance-and-circular-section-at-common-unknown-height')throw new Error('schema');
+      const m=data.ownerInputs,d=data.datum,u=data.unknown,transform=data.webXZFromNativeXY_m;
+      const finite=(value,limit)=>typeof value==='number' && Number.isFinite(value) && Math.abs(value)<=limit;
+      if(!m || Object.keys(m).sort().join()!=='diameter,leftWallToCentre,wallToNearSurface'
+        || !Object.values(m).every(value=>finite(value,100000)) || m.wallToNearSurface<0 || m.leftWallToCentre<0 || m.diameter<=0
+        || !d || Object.keys(d).sort().join()!=='frontWallY,leftWallX' || !Object.values(d).every(value=>finite(value,100000))
+        || !Array.isArray(transform) || transform.length!==2 || transform.some(row=>!Array.isArray(row) || row.length!==3 || !row.every(value=>finite(value,1000)))
+        || !u || Object.keys(u).sort().join()!=='crown,groundElevation,measurementHeight,roots,tiltVector,treeHeight'
+        || Object.values(u).some(value=>value!==null))throw new Error('source contract');
+      const nativeX=(d.leftWallX+m.leftWallToCentre)/1000,nativeY=(d.frontWallY-m.wallToNearSurface-m.diameter/2)/1000;
+      const [x,z]=transform.map(row=>row[0]*nativeX+row[1]*nativeY+row[2]);
+      if(![x,z].every(value=>finite(value,1000)))throw new Error('projection bounds');
+      const radius=m.diameter/2000, displayY=displayGroundY+.012;
+      // The stroke is drawn inside the stated circle. Its width and crosshair
+      // are graphic styling only; they add no physical clearance/zone.
+      const positions=[],indices=[];
+      for(let i=0;i<96;i++) {
+        if(i%8===7)continue;
+        const n=positions.length/3;
+        for(const [a,r] of [[i,radius*.84],[i,radius],[i+1,radius],[i+1,radius*.84]])
+          positions.push(x+Math.cos(a*Math.PI/48)*r,displayY,z+Math.sin(a*Math.PI/48)*r);
+        indices.push(n,n+1,n+2,n,n+2,n+3);
+      }
+      for(const [dx,dz] of [[.11,.012],[.012,.11]]){
+        const n=positions.length/3;
+        positions.push(x-dx,displayY,z-dz,x+dx,displayY,z-dz,x+dx,displayY,z+dz,x-dx,displayY,z+dz);
+        indices.push(n,n+1,n+2,n,n+2,n+3);
+      }
+      const geometry=new T.BufferGeometry();
+      geometry.setAttribute('position',new T.Float32BufferAttribute(positions,3));
+      geometry.setIndex(indices);geometry.computeVertexNormals();
+      const material=new T.MeshStandardMaterial({color:0x5c1440,emissive:0x5c1440,emissiveIntensity:.15,roughness:1,side:T.DoubleSide,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
+      const mesh=new T.Mesh(geometry,material);mesh.name='tree-plan-projection';mesh.userData.source=data.revision+'-plan-projection';mesh.renderOrder=2;
+      surroundings.tree=[mesh];surroundingsOn.tree=true;scene.add(mesh);
+      for(const selector of ['[data-context="tree"]','#tree-position-note','#tree-overview']){const el=get(selector);if(el)el.hidden=false;}
+      const format=value=>value.toLocaleString('da-DK',{maximumFractionDigits:2});
+      const measurements=get('#tree-position-measurements'),label=get('#tree-position-label');
+      if(measurements)measurements.textContent='Ejerens omtrentlige mål: '+format(m.wallToNearSurface/1000)+' m fra husmur til stammeflade, centrum '+format(m.leftWallToCentre/10)+' cm inden for venstre husmur og diameter '+format(m.diameter/10)+' cm.';
+      if(label)label.textContent='Træposition · ca. Ø '+format(m.diameter/10)+' cm (projektion)';
+      return {status:'loaded',revision:data.revision,centerXZ_m:[x,z],diameter_m:m.diameter/1000,displayPlaneY_m:displayY,measurementHeight_m:null,groundElevation_m:null,treeHeight_m:null,crown:null,roots:null,tiltVector:null};
+    }catch(error){return {status:'invalid'};}
+  }
+  const treeContext=loadTreePosition(window.GarageTreePosition);
+  const treeLabel=get('#tree-position-label');
+  if(treeContext.status==='loaded')canvas.parentElement.style.position='relative';
+  function updateTreeLabel(){
+    if(!treeLabel)return;
+    if(treeContext.status!=='loaded' || !surroundingsOn.tree){treeLabel.hidden=true;return;}
+    const [x,z]=treeContext.centerXZ_m,p=new T.Vector3(x,treeContext.displayPlaneY_m,z).project(camera);
+    treeLabel.hidden=Math.abs(p.x)>1 || Math.abs(p.y)>1 || p.z<-1 || p.z>1;
+    if(treeLabel.hidden)return;
+    const width=canvas.clientWidth;
+    treeLabel.style.left=Math.max(83,Math.min(width-83,(p.x+1)*width/2))+'px';
+    treeLabel.style.top=canvas.offsetTop+(1-p.y)*canvas.clientHeight/2+12+'px';
+  }
+
   for (const [key, [title]] of Object.entries(parts)) selector.add(new Option(title, key));
   // Both alternatives select the same machine. Only one pair is visible.
   for (const [id, buffers] of Object.entries(garageSharedModel.objects)) {
@@ -413,19 +541,44 @@
   const roofVisual=window.GarageRoof.create({T,renderer,reference:garageSharedModel.roofReferencePlanes,products:roofProducts});
   roofVisual.update(roofChoice,roofLaying);scene.add(roofVisual.root);
   for(const mesh of roofVisual.activeMeshes()){mesh.name='roof';mesh.userData.source='product-roof';items.push(mesh);}
-  const draw = () => renderer.render(scene, camera);
-  const navigation = window.GarageNavigation.create({T,camera,canvas,onChange:draw,onReset:()=>angle('start')});
+  const draw = () => {renderer.render(scene, camera);updateTreeLabel();};
+  const navigation = window.GarageNavigation.create({T,camera,canvas,onChange:draw,onReset:()=>angle(treeContext.status==='loaded'?'tree':'start')});
   const controls = navigation.controls;
+  let contextFraming=false,contextCorners=[];
+  function frameTreeContext(){
+    // Bounds are used only to frame the camera, never as the wall datum.
+    const corners=[];
+    for(const mesh of [...items,...(surroundings.house||[]),...surroundings.tree]){
+      mesh.geometry.computeBoundingBox();mesh.updateMatrixWorld(true);
+      const b=mesh.geometry.boundingBox;if(!b)continue;
+      for(const x of [b.min.x,b.max.x])for(const y of [b.min.y,b.max.y])for(const z of [b.min.z,b.max.z])
+        corners.push(new T.Vector3(x,y,z).applyMatrix4(mesh.matrixWorld));
+    }
+    contextCorners=corners;
+    const mid=[0,1,2].map(i=>{const key=['x','y','z'][i],values=corners.map(p=>p[key]);return (Math.min(...values)+Math.max(...values))/2;});
+    controls.target.set(...mid);camera.position.set(-15,18,24).add(controls.target);camera.zoom=1;
+    controls.update();fit();
+  }
+  function contextHalf(w,h){
+    camera.updateMatrixWorld(true);
+    let x=0,y=0;
+    for(const point of contextCorners){const p=point.clone().applyMatrix4(camera.matrixWorldInverse);x=Math.max(x,Math.abs(p.x));y=Math.max(y,Math.abs(p.y));}
+    return Math.max(y,x*h/w)*1.4;
+  }
+  const treeOverview=get('#tree-overview');
+  if(treeOverview)treeOverview.onclick=()=>{if(treeContext.status==='loaded')angle('tree');};
   function fit() {
     const w = canvas.clientWidth, h = canvas.clientHeight;
     if (!w || !h) return;
-    const half = Math.max(4.5, 5.95 * h / w);
-    Object.assign(camera, {left:-half*w/h, right:half*w/h, top:half, bottom:-half});
+    const half = contextFraming ? contextHalf(w,h) : Math.max(4.5, 5.95 * h / w);
+    Object.assign(camera, {left:-half*w/h, right:half*w/h, top:half*(contextFraming?.78:1), bottom:-half*(contextFraming?1.22:1)});
     camera.updateProjectionMatrix();
     renderer.setSize(w,h,false);
     draw();
   }
   function angle(key) {
+    contextFraming=key==='tree' && treeContext.status==='loaded';
+    if(contextFraming){frameTreeContext();return;}
     controls.target.set(0, 1.82, 0);
     if (key === 'recess') controls.target.set(-2.51, 1.49, -2.04);
     if (key === 'service') controls.target.set(-2.085, 1.44, -3.6);
@@ -440,15 +593,15 @@
     camera.zoom = focus ? focus[3] : key === 'recess' ? 2.45 : key === 'service' ? 2.15 : key === 'outlets' ? 1.55 : 1;
     camera.updateProjectionMatrix();
     controls.update();
-    draw();
+    fit();
   }
   function zoom(factor) { navigation.zoom(factor); }
   let charger = 'back';
   let mode = 'outside', drain = 'flat', cutaway = false;
   const drainage = {
-    round: 'To runde nedløb ved porten. Lavtaget har sit eget udløb.',
+    round: 'To runde nedløb ved porten. Lavtagets hoved- og nødafløb undersøges særskilt.',
     flat: 'Ønsket form i skitsen er ca. 100 mm bred og 50 mm dyb. Vi mangler en dansk vare med dokumenteret kapacitet og mål inklusive beslag.',
-    garden: 'Venstre rør bliver ved porten. Det højre flyttes om på gavlen, til venstre for vinduet set fra haven. Lavtaget har sit eget udløb.'
+    garden: 'Venstre rør bliver ved porten. Det højre flyttes om på gavlen, til venstre for vinduet set fra haven. Lavtagets hoved- og nødafløb undersøges særskilt.'
   };
   const moves = {
     gate: ['rail','Fem led følger skinnerne ind under loftet. Træk i skyderen for at standse undervejs. Beslag og motor er uafklarede.'],
@@ -641,6 +794,7 @@
   for (const link of document.querySelectorAll('[data-inspect]')) link.onclick = () => {
     const key = link.dataset.inspect;
     if (key === 'gate') focusMove('gate', true);
+    else if (key === 'low') { selector.value = key; selector.onchange(); }
     else if (key === 'frame') { tools(''); show('frame'); angle('start'); }
     else show('power',key);
     canvas.focus({preventScroll:true});
@@ -675,9 +829,11 @@
   for (const button of section.querySelectorAll('[data-context]')) {
     button.onclick = () => {
       const key=button.dataset.context;
+      if(!surroundings[key] || button.hidden)return;
       surroundingsOn[key]=!surroundingsOn[key];
       contextVisibility();
-      draw();
+      if(key==='tree' && surroundingsOn.tree)angle('tree');
+      else draw();
     };
   }
   for (const button of section.querySelectorAll('[data-detail], [data-route]')) {
@@ -706,7 +862,7 @@
     else { lighting(); draw(); }
   };
   get('#sconces').onclick = () => { illuminated = !illuminated; lighting(); draw(); };
-  get('#reset').onclick = () => { night = false; illuminated = true; closeAll(true); charger = 'back'; drain = 'flat'; tools(''); exit = 'roof'; surroundingsOn.road=surroundingsOn.fence=true; contextVisibility(); angle('start'); show('outside'); };
+  get('#reset').onclick = () => { night = false; illuminated = true; closeAll(true); charger = 'back'; drain = 'flat'; tools(''); exit = 'roof'; for(const key of Object.keys(surroundingsOn))surroundingsOn[key]=true; contextVisibility(); show('outside'); angle(treeContext.status==='loaded'?'tree':'start'); };
   const ray = new T.Raycaster();
   let start;
   canvas.addEventListener('pointerdown', e => start = e.isPrimary && [e.clientX,e.clientY]);
@@ -730,9 +886,10 @@
     show(mode,selector.value);
     fit();
   });
-  angle('start');
+  contextVisibility();
   show('outside');
-  window.garageModelQA={get state(){return {revision:garageSharedModel.revision,roofChoice,roofLaying,roofGeometry:roofVisual.state,mode,night,amounts:{...amounts},surroundings:{...surroundingsOn},panelMeshes:panels.map(a=>a.map(m=>m.userData.source)),items:items.map(m=>({source:m.userData.source,role:m.name,move:m.userData.move,visible:m.visible,position:m.position.toArray(),rotation:m.rotation.toArray().slice(0,3),closedOnly:m.userData.closedOnly})),fittings:fittings.map(m=>m.position.toArray())}}};
+  angle(treeContext.status==='loaded'?'tree':'start');
+  window.garageModelQA={get state(){return {revision:garageSharedModel.revision,roofChoice,roofLaying,roofGeometry:roofVisual.state,mode,night,amounts:{...amounts},surroundings:{...surroundingsOn},privateContext:{...houseContext},treePosition:{...treeContext},contextFraming,contextMeshes:Object.fromEntries(Object.entries(surroundings).map(([key,meshes])=>[key,meshes.map(m=>({source:m.userData.source,visible:m.visible,position:m.position.toArray(),rotation:m.rotation.toArray().slice(0,3)}))])),panelMeshes:panels.map(a=>a.map(m=>m.userData.source)),items:items.map(m=>({source:m.userData.source,role:m.name,move:m.userData.move,visible:m.visible,position:m.position.toArray(),rotation:m.rotation.toArray().slice(0,3),closedOnly:m.userData.closedOnly})),fittings:fittings.map(m=>m.position.toArray())}}};
   section.classList.add('interactive');
   fit();
   new ResizeObserver(fit).observe(canvas);

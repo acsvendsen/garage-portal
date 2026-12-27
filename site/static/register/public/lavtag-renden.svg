@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1040" viewBox="0 0 720 1040" role="img" aria-labelledby="tit desc">
+  <title id="tit">Vandets vej ved hovedafløbet</title>
+  <desc id="desc">Hovedafløbet sidder i renden ved garagens høje tag. To ophæng bærer renden omkring afløbet. Når hovedafløbet er blokeret, skal det stigende vand nå en hævet bakke til venstre med eget udløb.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="3" markerHeight="3" orient="auto-start-reverse">
+      <path d="M0 0L8 4L0 8Z" fill="#196477" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="720" height="1040" rx="0" fill="#fbfaf6" stroke="none" stroke-width="1" />
+  <text x="30" y="40" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#43594f" font-weight="700">LAVTAGET OVER BRYGGERSDØREN</text>
+  <text x="30" y="92" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="41" fill="#18372e" font-weight="700">Vandets vej ved hovedafløbet</text>
+  <rect x="26" y="121" width="668" height="201" rx="10" fill="#eff2eb" stroke="none" stroke-width="1" />
+  <text x="46" y="156" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#18372e" font-weight="700">Set ovenfra</text>
+  <text x="79" y="192" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#43594f" font-weight="400">Husmur ved bryggersdøren</text>
+  <rect x="78" y="202" width="310" height="8" rx="0" fill="#6a7165" stroke="none" stroke-width="1" />
+  <rect x="82" y="210" width="302" height="63" rx="0" fill="#e1e9df" stroke="none" stroke-width="1" />
+  <rect x="82" y="271" width="302" height="10" rx="0" fill="#7c9386" stroke="none" stroke-width="1" />
+  <text x="83" y="305" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#43594f" font-weight="400">Mod garagens høje tag</text>
+  <rect x="47.42" y="269" width="34.58" height="13" rx="0" fill="#c7dce0" stroke="none" stroke-width="1" />
+  <rect x="82" y="268" width="302" height="14" rx="0" fill="#a8cbd2" stroke="none" stroke-width="1" />
+  <circle cx="57.51" cy="275" r="4" fill="#196477" stroke="none" stroke-width="1" />
+  <circle cx="118.65" cy="275" r="8" fill="#196477" stroke="white" stroke-width="2" />
+  <path d="M126.65 269L163.65 241H410" fill="none" stroke="#196477" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" />
+  <text x="425" y="233" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#18372e" font-weight="700">Her sidder hovedafløbet.</text>
+  <text x="425" y="261" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#18372e" font-weight="400">Renden går langs</text>
+  <text x="425" y="286" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#18372e" font-weight="400">kanten ved garagen.</text>
+  <text x="30" y="369" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#18372e" font-weight="700">Hvorfor undersøge netop det sted?</text>
+  <text x="30" y="401" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#43594f" font-weight="400">Renden set fra siden. Højdeforskellene er overdrevet.</text>
+  <path d="M98 456L185 488H356L441 466" fill="none" stroke="#62776b" stroke-linejoin="round" stroke-linecap="round" stroke-width="7" />
+  <path d="M243 489H275" fill="none" stroke="#fbfaf6" stroke-linejoin="round" stroke-linecap="round" stroke-width="9" />
+  <path d="M245 493V509 M273 493V509" fill="none" stroke="#62776b" stroke-linejoin="round" stroke-linecap="round" stroke-width="4" />
+  <path d="M125 451L173 469" fill="none" stroke="#196477" stroke-linejoin="round" stroke-linecap="round" stroke-width="4" marker-end="url(#arrow)" />
+  <path d="M421 453L368 472" fill="none" stroke="#196477" stroke-linejoin="round" stroke-linecap="round" stroke-width="4" marker-end="url(#arrow)" />
+  <path d="M88 481L98 463L108 481Z" fill="#acbca8" stroke="#52725d" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" />
+  <path d="M431 491L441 473L451 491Z" fill="#acbca8" stroke="#52725d" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" />
+  <text x="98" y="521" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#43594f" font-weight="400">Ophæng</text>
+  <text x="441" y="521" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#43594f" font-weight="400">Ophæng</text>
+  <text x="258" y="540" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#18372e" font-weight="700">Hovedafløb</text>
+  <text x="488" y="451" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#18372e" font-weight="700">Uden rettelsen kan</text>
+  <text x="488" y="477" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#18372e" font-weight="700">sne vende faldet</text>
+  <text x="488" y="503" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#18372e" font-weight="700">på dette stykke.</text>
+  <path d="M479 472H458L406 479" fill="none" stroke="#a74021" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" />
+  <text x="31" y="586" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#18372e" font-weight="400">I sneberegningen er der kun 0,185 mm fald på de 18,5 mm</text>
+  <text x="31" y="614" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#18372e" font-weight="400">fra højre ophæng til kanten af det flade sæde omkring afløbet.</text>
+  <text x="30" y="666" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#18372e" font-weight="700">Hvor skal vandet hen?</text>
+  <text x="30" y="692" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#43594f" font-weight="400">Renden set ovenfra</text>
+  <text x="33" y="733" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#18372e" font-weight="700">Når afløbet er åbent</text>
+  <text x="371" y="733" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#18372e" font-weight="700">Når afløbet er stoppet</text>
+  <rect x="36" y="768" width="75" height="31" rx="0" fill="#e4d8c8" stroke="#705e48" stroke-width="2" />
+  <rect x="111" y="768" width="211" height="31" rx="0" fill="#d7e8eb" stroke="#507681" stroke-width="2" />
+  <circle cx="72" cy="784" r="6" fill="#196477" stroke="none" stroke-width="1" />
+  <circle cx="162" cy="784" r="8" fill="#fff" stroke="#196477" stroke-width="2" />
+  <path d="M292 784H178" fill="none" stroke="#196477" stroke-linejoin="round" stroke-linecap="round" stroke-width="4" marker-end="url(#arrow)" />
+  <rect x="374" y="768" width="75" height="31" rx="0" fill="#e4d8c8" stroke="#705e48" stroke-width="2" />
+  <rect x="449" y="768" width="211" height="31" rx="0" fill="#d7e8eb" stroke="#507681" stroke-width="2" />
+  <circle cx="410" cy="784" r="6" fill="#196477" stroke="none" stroke-width="1" />
+  <circle cx="500" cy="784" r="8" fill="#fff" stroke="#196477" stroke-width="2" />
+  <path d="M495 779l10 10m0 -10l-10 10" fill="none" stroke="#a74021" stroke-linejoin="round" stroke-linecap="round" stroke-width="3" />
+  <path d="M619 784H547Q525 784 515 775H471Q458 775 444 782L422 784" fill="none" stroke="#196477" stroke-linejoin="round" stroke-linecap="round" stroke-width="4" marker-end="url(#arrow)" />
+  <text x="37" y="834" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#18372e" font-weight="400">Vandet løber gennem</text>
+  <text x="37" y="860" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#18372e" font-weight="400">hovedafløbet til nedløbet.</text>
+  <text x="374" y="834" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#18372e" font-weight="400">Vandet stiger og løber til den</text>
+  <text x="374" y="860" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#18372e" font-weight="400">hævede bakke til venstre.</text>
+  <text x="374" y="886" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#18372e" font-weight="400">Den har sit eget nødafløb.</text>
+  <text x="30" y="935" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#18372e" font-weight="700">Vandprøven skal omfatte hele vejen ud til sidebakken.</text>
+  <text x="30" y="966" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#18372e" font-weight="400">Vandet fra de to udløb opsamles hver for sig. Prøven udestår.</text>
+  <path d="M30 997L690 997" fill="none" stroke="#b7bfb4" stroke-width="1" stroke-dasharray="" />
+  <text x="32" y="1023" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#43594f" font-weight="400">Principskitse uden målestok · D278 · 27. december 2026</text>
+</svg>

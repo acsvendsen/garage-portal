@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="822" viewBox="0 0 720 822" role="img" aria-labelledby="tit desc">
+  <title id="tit">Hvordan skal bjælken sidde fast?</title>
+  <desc id="desc">Den tredje bjælke fra venstre ender ved højtaget. En nitte på hver side forbinder bjælken med det orange beslag. To bolte forbinder beslaget med kantrøret. Fysisk prøve udestår.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="3" markerHeight="3" orient="auto-start-reverse">
+      <path d="M0 0L8 4L0 8Z" fill="#196477" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="720" height="822" rx="0" fill="#fbfaf6" stroke="none" stroke-width="1" />
+  <text x="30" y="40" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#43594f" font-weight="700">LAVTAGET OVER BRYGGERSDØREN</text>
+  <text x="30" y="92" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="41" fill="#18372e" font-weight="700">Hvordan skal bjælken sidde fast?</text>
+  <rect x="26" y="121" width="668" height="201" rx="10" fill="#eff2eb" stroke="none" stroke-width="1" />
+  <text x="46" y="156" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#18372e" font-weight="700">Set ovenfra</text>
+  <text x="79" y="192" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#43594f" font-weight="400">Husmur ved bryggersdøren</text>
+  <rect x="78" y="202" width="310" height="8" rx="0" fill="#6a7165" stroke="none" stroke-width="1" />
+  <rect x="82" y="210" width="302" height="63" rx="0" fill="#e1e9df" stroke="none" stroke-width="1" />
+  <rect x="82" y="271" width="302" height="10" rx="0" fill="#7c9386" stroke="none" stroke-width="1" />
+  <text x="83" y="305" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#43594f" font-weight="400">Mod garagens høje tag</text>
+  <path d="M88.57 209L88.57 273" fill="none" stroke="#889e90" stroke-width="4" stroke-dasharray="" />
+  <path d="M148.74 209L148.74 273" fill="none" stroke="#889e90" stroke-width="4" stroke-dasharray="" />
+  <path d="M210.18 209L210.18 273" fill="none" stroke="#a74021" stroke-width="7" stroke-dasharray="" />
+  <path d="M271.73 209L271.73 273" fill="none" stroke="#889e90" stroke-width="4" stroke-dasharray="" />
+  <path d="M333.28 209L333.28 273" fill="none" stroke="#889e90" stroke-width="4" stroke-dasharray="" />
+  <path d="M377.43 209L377.43 273" fill="none" stroke="#889e90" stroke-width="4" stroke-dasharray="" />
+  <circle cx="210.18" cy="275" r="9" fill="#a74021" stroke="#fff" stroke-width="2" />
+  <path d="M220.18 275L249.18 252H411" fill="none" stroke="#a74021" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" />
+  <text x="425" y="231" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#18372e" font-weight="700">Tredje bjælke fra venstre.</text>
+  <text x="425" y="259" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#18372e" font-weight="400">Prøven gælder enden</text>
+  <text x="425" y="284" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#18372e" font-weight="400">ved det høje tag.</text>
+  <text x="30" y="369" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#18372e" font-weight="700">Forslaget til samlingen</text>
+  <text x="30" y="400" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#43594f" font-weight="400">Set ovenfra. Bjælkens overside er gjort gennemsigtig.</text>
+  <rect x="43" y="596" width="330" height="66" rx="0" fill="#cad7cd" stroke="#516a5b" stroke-width="2" />
+  <rect x="141.0" y="423.5" width="138.0" height="150.42" rx="0" fill="#e6ede7" stroke="#779080" stroke-width="2" />
+  <path d="M141.0 423.5L279.0 423.5" fill="none" stroke="#fbfaf6" stroke-width="3" stroke-dasharray="" />
+  <rect x="136.86" y="458.0" width="4.14" height="138.0" rx="0" fill="#a74021" stroke="none" stroke-width="1" />
+  <rect x="279.0" y="458.0" width="4.14" height="138.0" rx="0" fill="#a74021" stroke="none" stroke-width="1" />
+  <rect x="141.0" y="582.2" width="138.0" height="13.8" rx="0" fill="#c46c47" stroke="#a74021" stroke-width="2" />
+  <text x="210" y="455" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#18372e" font-weight="700">Stålbjælke</text>
+  <rect x="133.0" y="511.96" width="16" height="8" rx="0" fill="#3b4e45" stroke="#233b31" stroke-width="1" />
+  <path d="M176.88 579.44L176.88 626.36" fill="none" stroke="#334e40" stroke-width="4" stroke-dasharray="5 3" />
+  <rect x="168.88" y="575.3" width="16" height="6.9" rx="0" fill="#627c6b" stroke="#354e41" stroke-width="1" />
+  <rect x="271.0" y="511.96" width="16" height="8" rx="0" fill="#3b4e45" stroke="#233b31" stroke-width="1" />
+  <path d="M243.12 579.44L243.12 626.36" fill="none" stroke="#334e40" stroke-width="4" stroke-dasharray="5 3" />
+  <rect x="235.12" y="575.3" width="16" height="6.9" rx="0" fill="#627c6b" stroke="#354e41" stroke-width="1" />
+  <text x="208" y="648" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#18372e" font-weight="700">Kantrør på tværs</text>
+  <path d="M287.14 515.96L340 463H392" fill="none" stroke="#52665b" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" />
+  <text x="405" y="460" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#18372e" font-weight="700">En nitte på hver side</text>
+  <text x="405" y="487" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#18372e" font-weight="400">fæster bjælken til beslaget.</text>
+  <path d="M287.14 547.7H390" fill="none" stroke="#a74021" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" />
+  <text x="405" y="552" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#a74021" font-weight="700">Det orange beslag</text>
+  <text x="405" y="577" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#18372e" font-weight="400">griber om bjælkens sider.</text>
+  <path d="M249.12 579.44L345 611H392" fill="none" stroke="#52665b" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" />
+  <text x="405" y="619" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#18372e" font-weight="700">To bolte</text>
+  <text x="405" y="644" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#18372e" font-weight="400">fæster beslaget til kantrøret.</text>
+  <text x="31" y="705" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="25" fill="#18372e" font-weight="700">Hvad skal værkstedet prøve?</text>
+  <text x="31" y="736" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#18372e" font-weight="400">Kan boltene spændes fra undersiden? Hvor meget bevæger</text>
+  <text x="31" y="763" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#18372e" font-weight="400">samlingen sig under belastning? Prøven er endnu ikke udført.</text>
+  <path d="M30 780L690 780" fill="none" stroke="#b7bfb4" stroke-width="1" stroke-dasharray="" />
+  <text x="32" y="806" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#43594f" font-weight="400">Principskitse uden målestok · D278 · 27. december 2026</text>
+</svg>
