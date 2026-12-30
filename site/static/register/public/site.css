@@ -338,7 +338,9 @@ h3, dt { font-size: clamp(1.15rem, 1.75vw, 1.55rem); line-height: 1.2; letter-sp
 .low-roof-plan svg { display:block; width:100%; height:auto; }
 .low-roof-plan text { font:600 14px system-ui,sans-serif; fill:#263b32; }
 .low-roof-plan figcaption { margin-top:.4rem; color:var(--muted); line-height:1.45; }
-.low-roof-sheet { max-width: 45rem; margin: 1rem 0; }
+.drawing-routes ul { padding-inline-start: 1.25rem; }
+.drawing-routes li + li { margin-top: .5rem; }
+.low-roof-sheet { max-width: 32rem; margin: 1rem 0; }
 .low-roof-sheet img { display: block; width: 100%; height: auto; }
 .study-notes table { border-collapse: collapse; width: 100%; text-align: left; }
 .study-notes caption { text-align: left; margin-bottom: .5rem; }
@@ -402,6 +404,12 @@ nav a[aria-current] { color: var(--accent); box-shadow: inset 0 -2px; }
 }
 .fallback img { width: 100%; height: auto; display: block; }
 .fallback p { padding: .8rem 1rem; }
+.joint-guide { padding: .85rem 1.15rem; background: #f5f6ef; border-bottom: 1px solid var(--rule); color: var(--ink); }
+.joint-guide h2 { font-size: 1.15rem; margin: 0; }
+.joint-guide p { margin: .25rem 0 .45rem; font-size: .9rem; line-height: 1.4; }
+.joint-actions { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: .3rem; }
+.joint-actions button { min-height: 2.75rem; border: 1px solid var(--rule); }
+.joint-guide a { color: var(--accent); font-size: .88rem; font-weight: 650; }
 .model-stage > div.ready { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; height: clamp(33rem,43vw,40rem); }
 .model canvas { display: block; width: 100%; height: 100%; cursor: grab; }
 .model canvas:active { cursor: grabbing; }
@@ -928,8 +936,9 @@ section[id], .study-notes details, main { scroll-margin-block-start:var(--nav-he
 
 .layer-cut { max-width: 53rem; margin-block: 1.3rem; padding: 1rem 1.2rem; border: 1px solid var(--rule,#cbc5b7); border-radius: .45rem; color: var(--ink,#20201d); background: #fcfaf4; }
 .layer-cut h3 { margin: 0 0 .45rem; font-size: 1.35rem; line-height: 1.2; }
-.layer-cut__place { display: flex; align-items: center; gap: .75rem; }
-.layer-cut__place svg { flex: 0 0 6.7rem; width: 6.7rem; height: auto; }
+.layer-cut__place { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+.layer-cut__place svg { flex: 0 1 19rem; width: 19rem; max-width: 100%; height: auto; }
+.layer-cut__place p { flex: 1 1 14rem; }
 .layer-cut .layer-cut__place p, .layer-cut .layer-cut__readout p { margin: 0; color: #414841; }
 .layer-cut__stage { display: grid; grid-template-columns: minmax(0,1.3fr) minmax(0,1fr); align-items: center; gap: 1rem; margin-top: .75rem; background: #f0eee4; border-radius: .2rem; }
 .layer-cut__diagram { display: block; width: 100%; height: auto; }
@@ -954,7 +963,6 @@ section[id], .study-notes details, main { scroll-margin-block-start:var(--nav-he
 @media (max-width: 42rem) {
   .layer-cut { padding: .8rem; }
   .layer-cut__place { gap: .35rem; }
-  .layer-cut__place svg { flex-basis: 4.8rem; width: 4.8rem; }
   .layer-cut__stage { display: block; }
   .layer-cut__readout { padding: 0 .7rem .75rem; }
   .layer-cut__actions { gap: .35rem; }
@@ -962,3 +970,44 @@ section[id], .study-notes details, main { scroll-margin-block-start:var(--nav-he
 }
 
 .historical-wall img { height: auto; }
+
+/* The stair study is also readable directly from a printed page. */
+.drain-study { padding-block: 36px; scroll-margin-top: 85px; color: #173c38; max-width: 1080px; }
+.drain-study h2 { font-size:clamp(1.7rem,4vw,2.85rem); line-height:1.13; margin:.3em 0; }
+.drain-study p { max-width:78ch; margin:.7em 0; }
+.drain-study a { color:#075952; font-weight:650; }
+.drain-result { border-left:4px solid #1d6456; padding:.75rem 1rem; background:#e4efe8; }
+.drain-interactive { margin:20px auto; border:1px solid #becac1; border-radius:9px; background:white; overflow:hidden; }
+.drain-study [hidden] { display:none!important; }
+.drain-buttons,.drain-steps:not([hidden]) { display:flex; flex-wrap:wrap; gap:5px; padding:7px; }
+.drain-study button { color:#114a40; border:1px solid #afbeb6; border-radius:5px; background:#fff; font:inherit; font-weight:680; flex:1 1 124px; padding:9px 5px; cursor:pointer; }
+.drain-study button:hover { border-color:#17483d; background:#ebf4f0; }
+.drain-study button[aria-pressed=true] { color:white; background:#205b50; }
+.drain-stage { position:relative; height:clamp(310px,49vh,510px); background:#e6eee9; overflow:hidden; }
+.drain-stage canvas { display:block; width:100%; height:100%; touch-action:none; }
+.drain-labels { position:absolute; inset:0; pointer-events:none; font-size:13px; }
+.drain-labels span,.drain-labels i,.drain-labels b { position:absolute; }
+.drain-labels i { height:1.5px; background:#124c60; transform-origin:0 50%; }
+.drain-labels span:after { content:""; position:absolute; left:-5px; top:-5px; width:7px; height:7px; border-radius:50%; background:#124c60; border:2px solid white; }
+.drain-labels b { padding:2px 6px; white-space:nowrap; border:1px solid #124c60; border-radius:4px; background:white; color:#124c60; }
+.drain-info { padding:12px; }
+.drain-zoom { float:right; margin:0 0 8px 8px; }
+.drain-zoom button { padding:3px; width:38px; min-height:38px; }
+.drain-help { font-size:.86rem; }
+.drain-plans,.drain-text { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(16px,3vw,34px); margin-block:24px; }
+.drain-plans figure { background:#fff; border:1px solid #c5ccc7; border-radius:8px; }
+.drain-plans svg { font-size:14px; fill:#173c38; display:block; width:100%; max-width:460px; margin:auto; }
+.drain-plans figcaption { padding:12px 16px; border-top:1px solid #d5dad6; color:#384c43; font-size:.96rem; }
+.drain-study h3 { font-size:1.18rem; line-height:1.24; }
+@media(max-width:700px){
+  .drain-plans,.drain-text { grid-template-columns:1fr; }
+  .drain-buttons,.drain-steps { font-size:.87rem; }
+  .drain-steps button { flex-basis:70px; }
+  .drain-stage { height:320px; }
+}
+@media print{.drain-interactive,.drain-off{display:none}.drain-plans figure{break-inside:avoid}}
+.drain-location { position:absolute; top:6px; left:7px; color:#173c38; font-size:.8rem; font-weight:700; padding:2px 6px; background:#fffE; border-radius:4px; pointer-events:none; }
+.drain-steps [data-joint-close] { flex-basis:100%; padding:5px; background:#eff5f3; }
+.drain-plans figcaption {font-family:inherit}
+.drain-labels .drain-block:after,.drain-labels .drain-block i { background:#b92816; }
+.drain-labels .drain-block b { color:#a51b0a; border-color:#a51b0a; }

@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="1448" viewBox="0 0 420 1448"
+  role="document" lang="da" aria-labelledby="titel forklaring" style="display:block;width:100%;max-width:560px;height:auto;margin:0 auto">
+  <style>@media (pointer: coarse) and (max-device-width: 600px) {svg {max-width:none !important}}</style>
+  <title id="titel">Spæret over garageporten</title>
+  <desc id="forklaring">Reserveforslag til samlingen en halv meter inde fra højre portkarm. Tagplanen viser stedet. De næste billeder viser spæret med to lige snit, ni huller i endefladen og skruernes retning. Ingeniørens kontrol udestår.</desc>
+  <rect width="420" height="1448" fill="#fbfaf6"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#18372e">
+    <text x="20" y="33" font-size="16" fill="#46615a">Reserveforslag ved ét spær · 28. december 2026</text>
+    <text x="20" y="75" font-size="30" font-weight="700">Spæret over garageporten</text>
+    <text x="20" y="105" font-size="18">Ni ens skruer forbinder det korte spær med</text>
+    <text x="20" y="128" font-size="18">den skrå hjørnebjælke, som kaldes graten.</text>
+
+    <rect x="14" y="148" width="392" height="236" rx="8" fill="#edf2eb"/>
+    <text x="29" y="178" font-size="19" font-weight="700">Hele taget set ovenfra</text>
+    <g id="tagplan" transform="translate(21 146) scale(.96)">
+<path d="M 86.000 64.000 L 146.000 64.000 L 146.000 214.000 L 86.000 154.000 Z" fill="#f1f5f0" stroke="#b3c4b8" stroke-width=".8" stroke-linejoin="round"/>
+<path d="M 26.000 98.000 L 86.000 98.000 L 86.000 154.000 L 26.000 214.000 Z" fill="#f1f5f0" stroke="#b3c4b8" stroke-width=".8" stroke-linejoin="round"/>
+<path d="M 26.000 92.000 L 86.000 92.000 L 86.000 98.000 L 26.000 98.000 Z" fill="#f1f5f0" stroke="#b3c4b8" stroke-width=".8" stroke-linejoin="round"/>
+<path d="M 26.000 214.000 L 86.000 154.000 L 146.000 214.000 Z" fill="#f1f5f0" stroke="#b3c4b8" stroke-width=".8" stroke-linejoin="round"/>
+<path d="M 76.000 213.000 L 76.000 165.280" fill="none" stroke="#b3c4b8" stroke-width=".8" stroke-linejoin="round"/>
+<path d="M 66.000 213.000 L 66.000 175.280" fill="none" stroke="#b3c4b8" stroke-width=".8" stroke-linejoin="round"/>
+<path d="M 56.000 213.000 L 56.000 185.280" fill="none" stroke="#b3c4b8" stroke-width=".8" stroke-linejoin="round"/>
+<path d="M 46.000 213.000 L 46.000 195.280" fill="none" stroke="#b3c4b8" stroke-width=".8" stroke-linejoin="round"/>
+<path d="M 36.000 213.000 L 36.000 205.280" fill="none" stroke="#b3c4b8" stroke-width=".8" stroke-linejoin="round"/>
+<path d="M 96.000 213.000 L 96.000 165.280" fill="none" stroke="#b3c4b8" stroke-width=".8" stroke-linejoin="round"/>
+<path d="M 106.000 213.000 L 106.000 175.280" fill="none" stroke="#b3c4b8" stroke-width=".8" stroke-linejoin="round"/>
+<path d="M 126.000 213.000 L 126.000 195.280" fill="none" stroke="#b3c4b8" stroke-width=".8" stroke-linejoin="round"/>
+<path d="M 136.000 213.000 L 136.000 205.280" fill="none" stroke="#b3c4b8" stroke-width=".8" stroke-linejoin="round"/>
+<path d="M 86.000 213.000 L 86.000 154.000" fill="none" stroke="#b3c4b8" stroke-width=".8" stroke-linejoin="round"/>
+<path d="M 86.000 154.000 L 28.500 211.500" fill="none" stroke="#936831" stroke-width="0.65" stroke-linejoin="round"/>
+<path d="M 28.500 127.200 L 143.500 127.200" fill="none" stroke="#46615a" stroke-width=".8" stroke-linejoin="round" stroke-dasharray="2 1"/>
+<path d="M 28.500 154.000 L 143.500 154.000" fill="none" stroke="#46615a" stroke-width=".8" stroke-linejoin="round" stroke-dasharray="2 1"/>
+<path d="M 86.000 154.000 L 143.500 211.500" fill="none" stroke="#936831" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M 46.000 212.000 L 126.000 212.000" fill="none" stroke="#993e2e" stroke-width="1.7" stroke-linejoin="round"/>
+<path d="M 116.000 185.280 L 116.000 210.400" fill="none" stroke="#137059" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="116.000" cy="210.400" r="1.6" fill="#993e2e" stroke="white" stroke-width=".45"/>
+<circle cx="116.000" cy="185.280" r="1.9" fill="#137059" stroke="white" stroke-width=".45"/>
+    </g>
+    <text x="124" y="202" font-size="16" fill="#46615a">Husmur</text>
+    <text x="65" y="374" font-size="16" font-weight="700" fill="#993e2e">Port / vej</text>
+    <path d="M132.36 323.87 L184 296 H198" fill="none" stroke="#137059" stroke-width="1.8"/>
+    <circle cx="132.36" cy="323.87" r="4" fill="#137059" stroke="#fff" stroke-width="1"/>
+    <text x="207" y="296" font-size="17" font-weight="700" fill="#137059">Her sidder samlingen</text>
+    <text x="207" y="321" font-size="17">Spæret sidder 500 mm</text>
+    <text x="207" y="342" font-size="17">inde fra højre portkarm,</text>
+    <text x="207" y="363" font-size="17">set fra vejen.</text>
+
+    <text x="20" y="423" font-size="23" font-weight="700">Ét stykke træ fra grat til port</text>
+    <text x="20" y="451" font-size="17">Spæret set ovenfra. Den brede ende til venstre</text>
+    <text x="20" y="472" font-size="17">giver plads til skruerne. To lige snit gør foden</text>
+    <text x="20" y="493" font-size="17">smal nok til at ligge på bjælken over porten.</text>
+    <text x="46" y="526" font-size="17" font-weight="700" fill="#765026">160 mm ved graten</text>
+    <text x="248" y="526" font-size="17" font-weight="700" fill="#765026">60 mm ved porten</text>
+    <g id="spaerplan" transform="translate(-19 418) scale(1.13)">
+<path d="M 41.770 148.840 L 77.450 113.160 L 246.038 113.160 L 312.938 124.310 L 368.688 124.310 L 368.688 137.690 L 312.938 137.690 L 246.038 148.840 Z" fill="#efd6ad" stroke="#936831" stroke-width="0.65" stroke-linejoin="round"/>
+<path d="M 41.770 148.840 L 77.450 113.160" fill="none" stroke="#137059" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M 41.770 131.000 L 373.148 131.000" fill="none" stroke="#46615a" stroke-width="0.35" stroke-linejoin="round" stroke-dasharray="2 1"/>
+<path d="M 39.644 138.136 L 83.999 138.136" fill="none" stroke="#146683" stroke-width="1.15" stroke-linejoin="round"/>
+<circle cx="52.474" cy="138.136" r="1.2" fill="#137059" stroke="white" stroke-width=".45"/>
+<path d="M 46.780 131.000 L 91.135 131.000" fill="none" stroke="#146683" stroke-width="1.15" stroke-linejoin="round"/>
+<circle cx="59.610" cy="131.000" r="1.2" fill="#137059" stroke="white" stroke-width=".45"/>
+<path d="M 53.916 123.864 L 98.271 123.864" fill="none" stroke="#146683" stroke-width="1.15" stroke-linejoin="round"/>
+<circle cx="66.746" cy="123.864" r="1.2" fill="#137059" stroke="white" stroke-width=".45"/>
+    </g>
+
+    <path d="M20 613H400" stroke="#a9beb0"/>
+    <text x="20" y="654" font-size="23" font-weight="700">De ni huller i spærets ende</text>
+    <text x="20" y="682" font-size="17">Se lige ind på den skrå endeflade. Højderne</text>
+    <text x="20" y="703" font-size="17">måles lodret fra overkanten ved hver kolonne.</text>
+    <g id="endeflade" transform="translate(-21 583) scale(1.43)">
+<path d="M 38.694 101.094 L 147.306 136.906 L 147.306 230.506 L 38.694 194.694 Z" fill="#efd6ad" stroke="#936831" stroke-width="0.65" stroke-linejoin="round"/>
+<path d="M 38.694 101.094 L 147.306 136.906" fill="none" stroke="#137059" stroke-width="1.1" stroke-linejoin="round"/>
+<circle cx="71.278" cy="155.278" r="2.2" fill="#146683" stroke="white" stroke-width=".45"/>
+<circle cx="71.278" cy="173.278" r="2.2" fill="#146683" stroke="white" stroke-width=".45"/>
+<circle cx="71.278" cy="191.278" r="2.2" fill="#146683" stroke="white" stroke-width=".45"/>
+<circle cx="93.000" cy="162.440" r="2.2" fill="#146683" stroke="white" stroke-width=".45"/>
+<circle cx="93.000" cy="180.440" r="2.2" fill="#146683" stroke="white" stroke-width=".45"/>
+<circle cx="93.000" cy="198.440" r="2.2" fill="#146683" stroke="white" stroke-width=".45"/>
+<circle cx="114.722" cy="169.602" r="2.2" fill="#146683" stroke="white" stroke-width=".45"/>
+<circle cx="114.722" cy="187.602" r="2.2" fill="#146683" stroke="white" stroke-width=".45"/>
+<circle cx="114.722" cy="205.602" r="2.2" fill="#146683" stroke="white" stroke-width=".45"/>
+    </g>
+    <g fill="none" stroke="#146683" stroke-width="1.2">
+      <path d="M149 825.53H212"/><path d="M149 851.27H212"/><path d="M149 877.01H212"/>
+    </g>
+    <g fill="#146683" font-weight="700" font-size="17">
+      <text x="220" y="831">90,5 mm</text><text x="220" y="857">128 mm</text><text x="220" y="883">165,5 mm</text>
+    </g>
+    <text x="20" y="945" font-size="17">Fra kolonne til kolonne er der 32 mm på tværs</text>
+    <text x="20" y="967" font-size="17">af træet. Vandret på den skrå endeflade</text>
+    <text x="20" y="989" font-size="17">svarer det til 45,25 mm.</text>
+    <path d="M20 1010H400" stroke="#a9beb0"/>
+
+    <text x="20" y="1048" font-size="23" font-weight="700">Skruerne set fra siden</text>
+    <text x="20" y="1075" font-size="17">Tre skruer i samme kolonne går gennem den</text>
+    <text x="20" y="1096" font-size="17">første gratplanke og 6° opad mod vejen.</text>
+    <g id="sidesnit" transform="translate(-144 1024) scale(.90)">
+<path d="M 210.000 101.078 L 242.000 101.078 L 242.000 218.578 L 210.000 218.578 Z" fill="#f3f1e9" stroke-dasharray="4 3" stroke="#936831" stroke-width="0.49" stroke-linejoin="round"/>
+<path d="M 242.000 101.078 L 274.000 116.000 L 274.000 233.500 L 242.000 218.578 Z" fill="#ba8952" stroke="#936831" stroke-width="0.49" stroke-linejoin="round"/>
+<path d="M 274.000 116.000 L 357.500 154.937 L 357.500 252.437 L 274.000 213.500 Z" fill="#efd6ad" stroke="#936831" stroke-width="0.49" stroke-linejoin="round"/>
+<path d="M 274.000 116.000 L 274.000 213.500" fill="none" stroke="#137059" stroke-width="1.1" stroke-linejoin="round"/>
+<path d="M 245.232 164.274 L 344.684 153.821" fill="none" stroke="#146683" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M 341.256 152.773 L 344.684 153.821 L 341.549 155.558" fill="none" stroke="#146683" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="245.232" cy="164.274" r="1.65" fill="#146683" stroke="white" stroke-width=".45"/>
+<path d="M 245.232 183.024 L 344.684 172.571" fill="none" stroke="#146683" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M 341.256 171.523 L 344.684 172.571 L 341.549 174.308" fill="none" stroke="#146683" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="245.232" cy="183.024" r="1.65" fill="#146683" stroke="white" stroke-width=".45"/>
+<path d="M 245.232 201.774 L 344.684 191.321" fill="none" stroke="#146683" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M 341.256 190.273 L 344.684 191.321 L 341.549 193.058" fill="none" stroke="#146683" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="245.232" cy="201.774" r="1.65" fill="#146683" stroke="white" stroke-width=".45"/>
+    </g>
+    <path d="M88 1128 L101 1116 H200" stroke="#936831" stroke-width="1.15" fill="none"/>
+    <text x="206" y="1121" font-size="16" fill="#765026">Første gratplanke</text>
+    <text x="229" y="1147" font-size="17" font-weight="700" fill="#146683">Mod vejen →</text>
+    <text x="229" y="1173" font-size="16" fill="#46615a">Skruerne er</text>
+    <text x="229" y="1194" font-size="16" fill="#46615a">6 × 200 mm.</text>
+    <text x="20" y="1280" font-size="17">Skruerne sættes i, før den anden gratplanke</text>
+    <text x="20" y="1301" font-size="17">og det modstående spær monteres.</text>
+
+    <rect x="14" y="1320" width="392" height="77" rx="8" fill="#edf2eb"/>
+    <text x="25" y="1345" font-size="17" font-weight="700">Åben kontrol ved reserveforslaget</text>
+    <text x="25" y="1367" font-size="16">Ingeniøren skal eftervise skruernes bæreevne</text>
+    <text x="25" y="1387" font-size="16">og hjørnets afstivning. Ejer har ingen opgave nu.</text>
+    <a href="../../../index.html#garage-3d" aria-label="Tilbage til den interaktive garagemodel">
+      <rect x="14" y="1399" width="392" height="48" rx="5" fill="#fbfaf6"/>
+      <text x="20" y="1431" font-size="18" font-weight="700" text-decoration="underline" fill="#126154">← Tilbage til den interaktive model</text>
+    </a>
+  </g>
+</svg>

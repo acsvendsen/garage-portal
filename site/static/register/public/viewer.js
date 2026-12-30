@@ -22,8 +22,8 @@
   // Human labels, descriptions, detail anchors and suggested viewpoints.
   const parts = {
     roof: ['Tagbelægning', 'Valmen skråner ned mod porten. Kipbjælken løber fra valmen tilbage til gavlen.', 'taglag', 'start'],
-    low: ['Lavt tag', 'Her ses placeringen. I den senere beregning bærer seks bjælker taget. Under sne kan et stykke af renden hælde væk fra afløbet.', 'lavtag', 'corner'],
-    rain: ['Tagrender og nedløb', 'To nedløb står ved porten. Ved lavtaget undersøges et hovedafløb og et synligt nødafløb.', 'regnvand', 'start'],
+    low: ['Lavt tag', 'Garagens rende falder mod trappen. Et lige rør kan stå ved trinnet i modellen. Nødoverløb, fastgørelse og bæring er stadig åbne.', 'lavtag', 'corner'],
+    rain: ['Tagrender og nedløb', 'To nedløb står ved porten. Ved trappen vises et kort hovedafløb. Nødoverløbet og røret videre fra den viste ende er stadig åbne.', 'regnvand', 'start'],
     front: ['Væg ved porten', 'En bjælke over porten skal føre lasten ud til stolperne i siderne.', 'vaeglag', 'front'],
     gate: ['Garageport', 'Her er der ruder i øverste led. Der skal være plads til skinnerne under loftet.', 'port', 'front'],
     left: ['Venstre væg', 'Tre bondehusvinduer med sprosser og hoveddør med glas øverst. Det tredje vindue er nærmest indgangen.', 'karme', 'left'],
@@ -32,6 +32,7 @@
     door: ['Havedør', 'Døren er flyttet 88 cm mod porten. Modellen viser udadgående åbning; produkt, fastgørelse og passage ved hegnet skal afklares.', 'karme', 'right'],
     back: ['Gavl mod haven', 'Gavlen mod haven har gennemgående lodret bræddedeling. Vindskede og kantinddækning ved den skrå tagkant skal projekteres; tagvandet løber til siderenderne.', 'vaeglag', 'rear'],
     window: ['Gavlvindue', 'Det brede vindue giver dagslys ved filebænken. Stolpen under kippen står ved siden af vinduet.', 'karme', 'rear'],
+    portJoint: ['Spæret over portens højre side', 'Reserveforslag med ét bredere spær og ni fuldgevindsskruer. Bæreevnen ved de skrå indføringer og hjørnebjælkens fastholdelse skal dokumenteres.', 'portspaer', 'front'],
     rafters: ['Spær og kipbjælke', 'Den blå del er den tegnede kipbjælke. Ved porten følger de skrå trædele valmen. Lastoverførsel, samlinger og bæreevne er endnu ikke eftervist.', 'skelet', 'start'],
     frame: ['Vægskelet', 'Se det tegnede træ omkring åbningerne. Samlinger, afstivning og lastvej til fundamentet skal eftervises; dette er ikke en montageanvisning.', 'skelet', 'start'],
     floor: ['Gulv', 'Der skal være plads til gulvets afsluttende overflade ved port og døre.', 'fundament', 'work'],
@@ -50,7 +51,7 @@
     work: ['Filebænk', 'Den hele egetræsplade er 4 m lang, 80 cm dyb og 38 mm tyk. Den ligger mod haven. Underbygning og maskinplads skal projekteres.', 'indretning', 'work']
   };
   const labels = {
-    port: 'Læs om porten', taglag: 'Se tagets lag', lavtag: 'Se den aktuelle principskitse og næste prøve', skelet: 'Læs om skelettet', fundament: 'Læs om gulvet',
+    portspaer: 'Undersøg det korte spær', port: 'Læs om porten', taglag: 'Se tagets lag', lavtag: 'Se det lave tag og den nye rende', skelet: 'Læs om skelettet', fundament: 'Læs om gulvet',
     el: 'Læs om strøm og lys', hjoerne: 'Læs om indhakket', luft: 'Se principper for ventilation',
     vaeglag: 'Se væggens lag', regnvand: 'Læs om regnvand', karme: 'Se karmmål',
     spaer: 'Sammenlign spærprincipper', tagvalg: 'Se tidligere tagstudier', billeder: 'Se billedhistorikken', indretning: 'Læs om arbejdspladsen'
@@ -64,7 +65,7 @@
     air: 'Lilla og orange går op gennem taget. Vælg Via gavl for at se de korte rør.',
     outside: 'Tryk på porten, en dør eller et vindue for at åbne og lukke. Træk for at dreje garagen.',
     open: 'Taget og tagrenderne er skjult. Vælg Ovenfra for at se kipbjælken og det lave tag.',
-    frame: 'Her ses de tegnede trædele. Samlinger, stabilitet og lastvej til fundamentet er ikke færdigberegnet. Den projekterende skal rette model og beregninger sammen.'
+    frame: 'Det grønne spær over højre side af porten viser reserveforslaget med ni skruer. Vælg spæret for at se samlingen. Samlinger, stabilitet og lastvej til fundamentet er ikke færdigberegnet. Den projekterende skal rette model og beregninger sammen.'
   };
   const nav = [...document.querySelectorAll('.masthead a[href^="#"]:not(.wordmark)')];
   for (const draft of document.querySelectorAll('.contact-guide blockquote')) {
@@ -290,10 +291,12 @@
       fenceBox(42,60,at,at+113,-80,1520,0xf2ede1);
     }
   }
+  let mode = 'outside';
+  const isJoint = value => value === 'jointLocation' || value === 'jointFasteners';
   function contextVisibility() {
     renderer.shadowMap.needsUpdate = true;
     for (const key of Object.keys(surroundings)) {
-      for (const mesh of surroundings[key]) mesh.visible=surroundingsOn[key];
+      for (const mesh of surroundings[key]) mesh.visible=surroundingsOn[key] && mode !== 'jointFasteners';
       const button=get('[data-context="'+key+'"]');
       if(button)button.setAttribute('aria-pressed',String(surroundingsOn[key]));
     }
@@ -518,19 +521,25 @@
   if(treeContext.status==='loaded')canvas.parentElement.style.position='relative';
   function updateTreeLabel(){
     if(!treeLabel)return;
-    if(treeContext.status!=='loaded' || !surroundingsOn.tree){treeLabel.hidden=true;return;}
+    if(treeContext.status!=='loaded' || !surroundingsOn.tree || mode === 'jointFasteners'){treeLabel.hidden=true;return;}
     const [x,z]=treeContext.centerXZ_m,p=new T.Vector3(x,treeContext.displayPlaneY_m,z).project(camera);
     treeLabel.hidden=Math.abs(p.x)>1 || Math.abs(p.y)>1 || p.z<-1 || p.z>1;
     if(treeLabel.hidden)return;
-    const width=canvas.clientWidth;
-    treeLabel.style.left=Math.max(83,Math.min(width-83,(p.x+1)*width/2))+'px';
-    treeLabel.style.top=canvas.offsetTop+(1-p.y)*canvas.clientHeight/2+12+'px';
+    const width=canvas.clientWidth, height=canvas.clientHeight;
+    const labelWidth=treeLabel.offsetWidth, labelHeight=treeLabel.offsetHeight;
+    const markerX=(1+p.x)*width/2, markerY=(1-p.y)*height/2;
+    const below=markerY+12, above=markerY-labelHeight-12;
+    const top=below+labelHeight+4<=height ? below : Math.max(4,above);
+    const center=Math.max(labelWidth/2+4,Math.min(width-labelWidth/2-4,markerX));
+    treeLabel.style.left=(canvas.offsetLeft+center)+'px';
+    treeLabel.style.top=(canvas.offsetTop+top)+'px';
   }
 
   for (const [key, [title]] of Object.entries(parts)) selector.add(new Option(title, key));
   // Both alternatives select the same machine. Only one pair is visible.
   const roomLights = typeof garageRoomLighting === 'undefined' ? {} : garageRoomLighting;
   for (const [id, buffers] of Object.entries({...garageSharedModel.objects,...roomLights})) {
+    if (GarageOutlet.omit(id)) continue;
     const binding=Object.hasOwn(roomLights,id) ? {role:'lamp'} : garageSharedModel.bindings[id];
     const panel=binding.panel ?? -1;
     const key=binding.role, pivot=binding.pivot_m || (panel>=0?[0,(panel+.5)*panelHeight,railZ]:null);
@@ -553,11 +562,21 @@
       obj.castShadow=obj.receiveShadow=true;items.push(obj);scene.add(obj);
     }
   }
+  items.push(...GarageOutlet.create(T,scene));
+  const portJoint = window.GaragePortJoint.create(T, scene, garagePortJointData,
+    items.find(mesh => mesh.userData.source === 'frontJacks'));
+  let jointAssembled = false;
+  const jointNote = get('#joint-note'), defaultJointNote = jointNote.textContent;
+  const jointNotes = {
+    jointLocation: 'Reserveforslag set fra vejen. Det grønne spær sidder en halv meter inde fra højre portkarm. Vælg spæret eller “Se de ni skruer” for at komme tæt på.',
+    jointFasteners: 'Reserveforslaget ses fra siden. Blå viser de ni skruer i det gennemsigtige træ. Den anden planke og spæret fra den anden tagflade sættes på bagefter.',
+    assembled: 'Reserveforslagets samlede træ. Den anden planke og det modstående spær er på plads. Gennemlys træet for at se skruerne igen.'
+  };
   const roofVisual=window.GarageRoof.create({T,renderer,reference:garageSharedModel.roofReferencePlanes,products:roofProducts});
   roofVisual.update(roofChoice,roofLaying);scene.add(roofVisual.root);
   for(const mesh of roofVisual.activeMeshes()){mesh.name='roof';mesh.userData.source='product-roof';items.push(mesh);}
   const draw = () => {renderer.render(scene, camera);updateTreeLabel();};
-  const navigation = window.GarageNavigation.create({T,camera,canvas,onChange:draw,onReset:()=>angle(treeContext.status==='loaded'?'tree':'start')});
+  const navigation = window.GarageNavigation.create({T,camera,canvas,onChange:draw,onReset:()=>{if (isJoint(mode)) show('outside'); angle(treeContext.status==='loaded'?'tree':'start');}});
   const controls = navigation.controls;
   let contextFraming=false,contextCorners=[];
   function frameTreeContext(fromAbove){
@@ -592,7 +611,8 @@
   function fit() {
     const w = canvas.clientWidth, h = canvas.clientHeight;
     if (!w || !h) return;
-    const half = contextFraming ? contextHalf(w,h) : Math.max(4.5, 5.95 * h / w);
+    let half = contextFraming ? contextHalf(w,h) : Math.max(4.5, 5.95 * h / w);
+    if (mode === 'jointFasteners') half = Math.max(.15, .20 * h / w);
     Object.assign(camera, {left:-half*w/h, right:half*w/h, top:half, bottom:-half});
     camera.updateProjectionMatrix();
     renderer.setSize(w,h,false);
@@ -601,6 +621,15 @@
   function angle(key) {
     contextFraming=(key==='tree' || key==='treeTop') && treeContext.status==='loaded';
     if(contextFraming){frameTreeContext(key==='treeTop');return;}
+    if (mode === 'jointFasteners') {
+      controls.target.copy(portJoint.center);
+      const direction = key === 'jointFasteners' ? [.42, .42, -2.94] : views[key];
+      camera.position.set(...direction).add(controls.target);
+      camera.zoom = 1;
+      controls.update();
+      fit();
+      return;
+    }
     controls.target.set(0, 1.82, 0);
     if (key === 'recess') controls.target.set(-2.51, 1.49, -2.04);
     if (key === 'service') controls.target.set(-2.085, 1.44, -3.6);
@@ -611,15 +640,16 @@
       step: [-2.08,.97,-3.17,2.25], pipe: [2.2,1.59,-3.7,2], workshop: [.41,1.3,-2.62,1.55]
     }[key];
     if (focus) controls.target.set(...focus.slice(0,3));
-    camera.position.set(...views[key]).add(controls.target);
-    camera.zoom = focus ? focus[3] : key === 'recess' ? 2.45 : key === 'service' ? 2.15 : key === 'outlets' ? 1.55 : 1;
+    if (key === 'jointLocation') controls.target.set(.5, 2, 1.8);
+    camera.position.set(...(key === 'jointLocation' ? [3, 5, 10] : views[key])).add(controls.target);
+    camera.zoom = key === 'jointLocation' ? 1.25 : focus ? focus[3] : key === 'recess' ? 2.45 : key === 'service' ? 2.15 : key === 'outlets' ? 1.55 : 1;
     camera.updateProjectionMatrix();
     controls.update();
     fit();
   }
   function zoom(factor) { navigation.zoom(factor); }
   let charger = 'back';
-  let mode = 'outside', drain = 'flat', cutaway = false;
+  let drain = 'flat', cutaway = false;
   const drainage = {
     round: 'To runde nedløb ved porten. Lavtagets hoved- og nødafløb undersøges særskilt.',
     flat: 'Ønsket form i skitsen er ca. 100 mm bred og 50 mm dyb. Vi mangler en dansk vare med dokumenteret kapacitet og mål inklusive beslag.',
@@ -694,6 +724,7 @@
     all: 'De korte rør ender tæt på vinduet, hvor luften kan komme ind igen.'
   };
   function show(next, key = '') {
+    const leavingJoint = isJoint(mode) && !isJoint(next);
     const wasAir = mode === 'air';
     const isPower = next === 'power';
     const lightSupports = isPower && (!key || key === 'lamp');
@@ -713,7 +744,7 @@
     get('#outlets').hidden = mode !== 'air';
     for (const b of section.querySelectorAll('[data-exit]')) b.setAttribute('aria-pressed', b.dataset.exit === exit);
     for (const b of section.querySelectorAll('[data-route]')) b.setAttribute('aria-pressed', b.dataset.route === key);
-    const framing = mode === 'frame' || mode === 'air';
+    const framing = mode === 'frame' || mode === 'air' || mode === 'jointLocation';
     if (mode === 'air' && (!wasAir || !key)) angle(exit === 'wall' ? 'outlets' : 'ducts');
     if (isPower) angle(key && key !== 'carPower' ? parts[key][3] : 'power');
     selector.value = key;
@@ -754,6 +785,21 @@
         mesh.material.depthWrite = true;
       }
     }
+    if (mode === 'jointFasteners') for (const mesh of items) mesh.visible = false;
+    portJoint.show(mode, jointAssembled);
+    for (const button of section.querySelectorAll('[data-joint-view]')) {
+      button.setAttribute('aria-pressed', String(mode === button.dataset.jointView));
+    }
+    get('#joint-back').hidden = !isJoint(mode);
+    const assemble = get('#joint-assembled');
+    assemble.hidden = mode !== 'jointFasteners';
+    assemble.setAttribute('aria-pressed', String(jointAssembled));
+    assemble.textContent = jointAssembled ? 'Gennemlys træet' : 'Vis samlet træ';
+    jointNote.textContent = mode === 'jointFasteners' && jointAssembled ? jointNotes.assembled : jointNotes[mode] || defaultJointNote;
+    get('.context-footer').hidden = mode === 'jointFasteners';
+    ground.visible = mode !== 'jointFasteners';
+    contextVisibility();
+    if (leavingJoint && !isPower && mode !== 'air') angle('start');
     for(const obj of items){obj.userData.modeVisible=obj.visible;if(obj.userData.closedOnly)obj.visible=obj.visible && obj.userData.closedOnly.every(k=>amounts[k]===0);}
     description.textContent = key ? parts[key][1] : summary[mode];
     if (mode === 'air' && exit === 'wall' && (!key || wallNotes[key])) description.textContent = wallNotes[key || 'all'];
@@ -767,6 +813,24 @@
     renderer.shadowMap.needsUpdate = true;
     draw();
   }
+  function inspectJoint(view) {
+    tools('');
+    jointAssembled = false;
+    show(view, 'portJoint');
+    angle(view);
+  }
+  for (const button of section.querySelectorAll('[data-joint-view]')) {
+    button.onclick = () => inspectJoint(button.dataset.jointView);
+  }
+  get('#joint-assembled').onclick = () => {
+    jointAssembled = !jointAssembled;
+    show('jointFasteners', 'portJoint');
+  };
+  get('#joint-back').onclick = () => {
+    show('outside');
+    angle(treeContext.status === 'loaded' ? 'tree' : 'start');
+    get('[data-joint-view="jointLocation"]').focus({preventScroll:true});
+  };
   function focusMove(key, changeAngle) {
     tools('motion');
     if (!changeAngle && mode === 'open' && !cutaway) show(mode);
@@ -797,7 +861,7 @@
   get('#movement').onclick = () => {
     const open = get('#motion').hidden;
     tools(open ? 'motion' : '');
-    if (['air','power'].includes(mode)) { show('outside'); angle('start'); }
+    if (isJoint(mode) || ['air','power'].includes(mode)) { show('outside'); angle('start'); }
     else show(mode);
     description.textContent = open ? 'Vælg en del for at åbne den. Tryk igen for at lukke. Du kan også trykke direkte på døre, vinduer og port.' : summary[mode];
   };
@@ -820,7 +884,7 @@
   for (const link of document.querySelectorAll('[data-inspect]')) link.onclick = () => {
     const key = link.dataset.inspect;
     if (key === 'gate') focusMove('gate', true);
-    else if (key === 'low') { selector.value = key; selector.onchange(); }
+    else if (key === 'low' || key === 'left') { selector.value = key; selector.onchange(); }
     else if (key === 'frame') { tools(''); show('frame'); angle('start'); }
     else show('power',key);
     canvas.focus({preventScroll:true});
@@ -870,12 +934,13 @@
   }
   selector.onchange = () => {
     const key = selector.value;
-    if (!key) return show(mode);
+    if (key === 'portJoint') return inspectJoint('jointLocation');
+    if (!key) return show(isJoint(mode) ? 'outside' : mode);
     if (key === 'rafters' || key === 'frame') tools('');
     if (power.includes(key)) return show('power',key);
     if (key === 'rain') return chooseDrain(drain);
     const next = key.startsWith('air') ? 'air' : key === 'passage' ? 'outside' : ['notch','brace','frame'].includes(key) ? 'frame' : inside.includes(key) ? 'open'
-      : shell.includes(key) || roof.includes(key) ? 'outside' : ['power','air'].includes(mode) ? 'outside' : mode;
+      : shell.includes(key) || roof.includes(key) ? 'outside' : isJoint(mode) || ['power','air'].includes(mode) ? 'outside' : mode;
     show(next,key);
     angle(['airP','airM'].includes(key) ? 'outlets' : parts[key][3]);
   };
@@ -898,7 +963,14 @@
     ray.setFromCamera(new T.Vector2(
       2*(e.clientX-box.left)/box.width-1, 1-2*(e.clientY-box.top)/box.height
     ),camera);
-    const hit = ray.intersectObjects(items.filter(m => m.visible && (mode !== 'air' || m.name.startsWith('air')) && (mode !== 'power' || power.includes(m.name))), false)[0];
+    if (isJoint(mode)) {
+      if (mode === 'jointLocation' && ray.intersectObject(portJoint.jack, false).length) inspectJoint('jointFasteners');
+      return;
+    }
+    const pickable = items.filter(m => m.visible && (mode !== 'air' || m.name.startsWith('air')) && (mode !== 'power' || power.includes(m.name)));
+    if (portJoint.jack.visible && (mode === 'frame' || mode === 'open')) pickable.push(portJoint.jack);
+    const hit = ray.intersectObjects(pickable, false)[0];
+    if (hit?.object === portJoint.jack) return inspectJoint('jointFasteners');
     const mesh = hit?.object;
     if (mesh?.userData.move) {
       show(mode,mesh.name);
@@ -915,8 +987,12 @@
   contextVisibility();
   show('outside');
   angle(treeContext.status==='loaded'?'tree':'start');
-  window.garageModelQA={get state(){return {revision:garageSharedModel.revision,roofChoice,roofLaying,roofGeometry:roofVisual.state,mode,night,amounts:{...amounts},surroundings:{...surroundingsOn},privateContext:{...houseContext},treePosition:{...treeContext},contextFraming,contextMeshes:Object.fromEntries(Object.entries(surroundings).map(([key,meshes])=>[key,meshes.map(m=>({source:m.userData.source,visible:m.visible,position:m.position.toArray(),rotation:m.rotation.toArray().slice(0,3)}))])),panelMeshes:panels.map(a=>a.map(m=>m.userData.source)),items:items.map(m=>({source:m.userData.source,role:m.name,move:m.userData.move,visible:m.visible,position:m.position.toArray(),rotation:m.rotation.toArray().slice(0,3),closedOnly:m.userData.closedOnly})),fittings:fittings.map(m=>m.position.toArray())}}};
+  window.garageModelQA={get state(){return {revision:garageSharedModel.revision,roofChoice,roofLaying,roofGeometry:roofVisual.state,mode,night,amounts:{...amounts},surroundings:{...surroundingsOn},portJoint:{revision:garagePortJointData.revision,assembled:jointAssembled,...portJoint.state},privateContext:{...houseContext},treePosition:{...treeContext},contextFraming,contextMeshes:Object.fromEntries(Object.entries(surroundings).map(([key,meshes])=>[key,meshes.map(m=>({source:m.userData.source,visible:m.visible,position:m.position.toArray(),rotation:m.rotation.toArray().slice(0,3)}))])),panelMeshes:panels.map(a=>a.map(m=>m.userData.source)),items:items.map(m=>({source:m.userData.source,role:m.name,move:m.userData.move,visible:m.visible,position:m.position.toArray(),rotation:m.rotation.toArray().slice(0,3),closedOnly:m.userData.closedOnly})),fittings:fittings.map(m=>m.position.toArray())}}};
   section.classList.add('interactive');
+  function openLinkedJoint() { if (location.hash === '#portspaer') inspectJoint('jointLocation'); }
+  window.addEventListener('hashchange', openLinkedJoint);
+  for (const link of document.querySelectorAll('a[href="#portspaer"]')) link.addEventListener('click', openLinkedJoint);
+  openLinkedJoint();
   fit();
   new ResizeObserver(fit).observe(canvas);
 })();

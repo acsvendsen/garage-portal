@@ -115,6 +115,7 @@
   }
   const sourceMeshes = [];
   for (const [object,rows] of Object.entries(roofGarageModel)) {
+    if (GarageOutlet.omit(object)) continue;
     for (const [row,[color,points,indices]] of rows.entries()) {
       if(object!=='C_low' && (roofReferencePlanes.replace_model_rows[object]||[]).includes(row)) continue;
       const rawIndices=decode(indices,Uint32Array);
@@ -126,6 +127,10 @@
       sourceMeshes.push(m);
     }
   }
+  sourceMeshes.push(...GarageOutlet.create(T,scene));
+  const portJack = window.GaragePortJoint.create(T, scene, garagePortJointData,
+    sourceMeshes.find(mesh => mesh.name === 'frontJacks'), false);
+  sourceMeshes.push(portJack);
   // Same exterior illustrations as the main viewer; garden fixture follows D178.
   for(const [x,z] of [[-3,-.47],[3,-2.04]]){
     const house=new T.Mesh(new T.BoxGeometry(.09,.21,.144),new T.MeshStandardMaterial({color:0x24292e}));
@@ -194,7 +199,7 @@
   canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fallback();});
   renderSelection=()=>{roofVisual.update(selected,laying);draw();};
   // Read-only QA state: no private sources, persistence, APIs or automatic choice.
-  window.roofStudy={get state(){return {revision:shared.revision,material:selected,laying,view:currentView,camera:camera.position.toArray(),target:controls.target.toArray(),zoom:camera.zoom,light:light.position.toArray(),...roofVisual.state,sourceMeshes:sourceMeshes.length,ready:document.body.classList.contains('webgl-ready')}}};
+  window.roofStudy={get state(){return {revision:shared.revision,portJoint:garagePortJointData.revision,material:selected,laying,view:currentView,camera:camera.position.toArray(),target:controls.target.toArray(),zoom:camera.zoom,light:light.position.toArray(),...roofVisual.state,sourceMeshes:sourceMeshes.length,ready:document.body.classList.contains('webgl-ready')}}};
   document.body.classList.add('webgl-ready');
   view(Object.hasOwn(viewpoints,query.get('view'))?query.get('view'):'front');choose(selected);fit();renderer.shadowMap.needsUpdate=true;draw();
   new ResizeObserver(fit).observe(canvas);
